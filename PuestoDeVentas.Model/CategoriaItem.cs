@@ -19,5 +19,6 @@ namespace PuestoDeVentas.Model
         laClaseC = 3,
 
        
+
     }
 }
