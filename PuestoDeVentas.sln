@@ -5,6 +5,8 @@ VisualStudioVersion = 17.9.34728.123
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PuestoDeVentas.Model", "PuestoDeVentas.Model\PuestoDeVentas.Model.csproj", "{BE0DA1F1-D664-4004-AC5C-16F798C106D0}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PuestoDeVentas.DA", "PuestoDeVentas.DA\PuestoDeVentas.DA.csproj", "{5E614A30-ACBC-4D52-9CDC-CB493167D235}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{BE0DA1F1-D664-4004-AC5C-16F798C106D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BE0DA1F1-D664-4004-AC5C-16F798C106D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BE0DA1F1-D664-4004-AC5C-16F798C106D0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E614A30-ACBC-4D52-9CDC-CB493167D235}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E614A30-ACBC-4D52-9CDC-CB493167D235}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E614A30-ACBC-4D52-9CDC-CB493167D235}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E614A30-ACBC-4D52-9CDC-CB493167D235}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
