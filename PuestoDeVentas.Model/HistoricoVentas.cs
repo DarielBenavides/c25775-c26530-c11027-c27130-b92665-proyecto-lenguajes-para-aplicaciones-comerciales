@@ -20,6 +20,6 @@ namespace PuestoDeVentas.Model
         public double elPrecio {  get; set; }
         public double elMonto { get; set; }
         public double elMontoDeDescuento { get; set; }
-
+         
     }
 }
