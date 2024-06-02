@@ -5,14 +5,43 @@ namespace PuestoDeVentas.UI.Controllers
 {
     public class UsuariosController : Controller
     {
+        private readonly BL.IAdministradorDeUsuarios ElAdministrador;
+        public UsuariosController(PuestoDeVentas.BL.IAdministradorDeUsuarios administrador)
+        {
+            ElAdministrador = administrador;
+
+        }
         // GET: UsuariosController
         public ActionResult Index()
         {
             return View();
         }
 
-        // GET: UsuariosController/Details/5
-        public ActionResult Details(int id)
+
+        public ActionResult Login()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult Login(string correo, string clave)
+        {
+            var usuario = ElAdministrador.ObtenElUsuario(correo, clave);
+            if (usuario != null)
+            {
+              
+                return RedirectToAction("Index", "Home");
+            }
+            else
+            {
+               
+                TempData["ErrorMessage"] = "Correo electrónico o contraseña incorrectos.";
+                return RedirectToAction("Login");
+            }
+
+        }
+            // GET: UsuariosController/Details/5
+            public ActionResult Details(int id)
         {
             return View();
         }
@@ -26,14 +55,16 @@ namespace PuestoDeVentas.UI.Controllers
         // POST: UsuariosController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public ActionResult Create(Model.Usuario usuario)
         {
             try
             {
+                ElAdministrador.AgregaElUsuario(usuario);
                 return RedirectToAction(nameof(Index));
             }
-            catch
+            catch (Exception excepcion)
             {
+                TempData["ErrorMessage"] = excepcion.Message;
                 return View();
             }
         }

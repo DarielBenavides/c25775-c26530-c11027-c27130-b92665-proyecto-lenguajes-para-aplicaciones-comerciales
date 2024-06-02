@@ -10,6 +10,8 @@ namespace PuestoDeVentas.BL
     {
 
         //ACA VAN LA DECLARACION DE TODOS LOS METODOS DE "AdmnistadorDeUsuarios"
+        public Model.Usuario ObtenElUsuario(string correo, string clave);
+        public void AgregaElUsuario(Model.Usuario usuario);
 
     }
 }
