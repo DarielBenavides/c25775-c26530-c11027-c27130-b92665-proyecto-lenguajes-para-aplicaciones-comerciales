@@ -8,6 +8,7 @@ namespace PuestoDeVentas.DA
         {
 
         }
+        public DbSet<PuestoDeVentas.Model.Usuario> Usuarios { get; set; }
 
     }
 }
