@@ -1,0 +1,71 @@
+﻿@model IEnumerable<PuestoDeVentas.Model.AjusteDeInventarios>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id_AjusteInventarios)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Id_Inventario)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.laCantidadActual)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.elAjuste)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.elTipoDeAjuste)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.lasObservaciones)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.laFechaDelAjusteDeInventarios)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id_AjusteInventarios)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id_Inventario)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.laCantidadActual)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.elAjuste)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.elTipoDeAjuste)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.lasObservaciones)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.laFechaDelAjusteDeInventarios)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
+                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

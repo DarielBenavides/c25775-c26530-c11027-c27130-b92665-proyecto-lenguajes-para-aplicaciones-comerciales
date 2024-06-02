@@ -11,6 +11,12 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="7.0.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PuestoDeVentas.BL\PuestoDeVentas.BL.csproj" />
+    <ProjectReference Include="..\PuestoDeVentas.Model\PuestoDeVentas.Model.csproj" />
   </ItemGroup>
 
 </Project>

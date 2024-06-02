@@ -1,0 +1,48 @@
+﻿@model PuestoDeVentas.Model.Inventario
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Inventario</h4>
+    <hr />
+    <dl class="row">
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.Id_Inventario)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.Id_Inventario)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.elNombreDelItem)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.elNombreDelItem)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.laCategoriaDelItem)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.laCategoriaDelItem)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.laCantidadDelItem)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.laCantidadDelItem)
+        </dd>
+        <dt class = "col-sm-2">
+            @Html.DisplayNameFor(model => model.elPrecioDelItem)
+        </dt>
+        <dd class = "col-sm-10">
+            @Html.DisplayFor(model => model.elPrecioDelItem)
+        </dd>
+    </dl>
+</div>
+<div>
+    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
+    <a asp-action="Index">Back to List</a>
+</div>
