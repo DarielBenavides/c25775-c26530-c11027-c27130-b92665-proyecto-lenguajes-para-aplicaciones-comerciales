@@ -24,24 +24,66 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
         [HttpPost]
-        public ActionResult Login(string correo, string clave)
+        public IActionResult Login(string correo, string clave)
         {
             var usuario = ElAdministrador.ObtenElUsuario(correo, clave);
-            if (usuario != null)
+
+            if (TempData["IntentosFallidos"] == null)
             {
-              
-                return RedirectToAction("Index", "Home");
+                TempData["IntentosFallidos"] = 0;
+            }
+
+            int intentosFallidos = (int)TempData["IntentosFallidos"];
+
+            if (intentosFallidos < 3)
+            {
+                if (usuario != null && !ElAdministrador.CompruebeSiEstaBloqueado(correo))
+                {
+                    ElAdministrador.NotifiqueElIngresoAlUsuario(usuario);
+                    TempData.Remove("IntentosFallidos");
+                    ElAdministrador.ElimineElBloqueoDelUsuario(usuario);
+                    return RedirectToAction("Index", "Home");
+                }
+                else if (ElAdministrador.ExisteElCorreoDelUsuario(correo) && !ElAdministrador.CompruebeSiEstaBloqueado(correo))
+                {
+                    intentosFallidos++;
+                    TempData["IntentosFallidos"] = intentosFallidos;
+                    TempData.Keep("IntentosFallidos");
+
+                    if (intentosFallidos == 3)
+                    {
+                        ElAdministrador.BloqueaElUsuario(correo);
+                        TempData["ErrorMessage"] = "Usuario bloqueado.";
+                        TempData["IntentosFallidos"] = 0;
+                        return RedirectToAction("Login");
+                    }
+                    else
+                    {
+                        TempData["ErrorMessage"] = "Correo electrónico o contraseña incorrectos.";
+                        return RedirectToAction("Login");
+                    }
+                }
+                else if (ElAdministrador.CompruebeSiEstaBloqueado(correo))
+                {                     
+                        ElAdministrador.NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(correo);
+                    
+                    TempData["ErrorMessage"] = "Usuario bloqueado.";
+                    return RedirectToAction("Login");
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = "Correo electrónico o contraseña incorrectos.";
+                    return RedirectToAction("Login");
+                }
             }
             else
             {
-               
-                TempData["ErrorMessage"] = "Correo electrónico o contraseña incorrectos.";
                 return RedirectToAction("Login");
             }
-
         }
-            // GET: UsuariosController/Details/5
-            public ActionResult Details(int id)
+
+        // GET: UsuariosController/Details/5
+        public ActionResult Details(int id)
         {
             return View();
         }
