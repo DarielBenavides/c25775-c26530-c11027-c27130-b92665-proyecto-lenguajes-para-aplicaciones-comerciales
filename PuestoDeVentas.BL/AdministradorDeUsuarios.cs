@@ -58,11 +58,11 @@ namespace PuestoDeVentas.BL
             notificacionDeIngresoAUsuario.Send(correoAEnviar);
         }
 
-        public Model.Usuario ObtenElUsuario(string correo, string clave)
+        public Model.Usuario ObtenElUsuario(string nombre, string clave)
         {
             Model.Usuario elUsuario;
             elUsuario = ElContextoBD.Usuarios
-                .Where(u => u.elCorreoElectronicoDelUsuario == correo && u.laClaveDelUsuario == clave)
+                .Where(u => u.elNombreDelUsuario == nombre && u.laClaveDelUsuario == clave)
                 .FirstOrDefault();
             return elUsuario;
         }
