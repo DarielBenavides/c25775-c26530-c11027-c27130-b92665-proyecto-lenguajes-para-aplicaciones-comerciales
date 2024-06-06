@@ -102,7 +102,7 @@ namespace PuestoDeVentas.UI.Controllers
             try
             {
                 ElAdministrador.AgregaElUsuario(usuario);
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Login));
             }
             catch (Exception excepcion)
             {
