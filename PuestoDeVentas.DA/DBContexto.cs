@@ -10,6 +10,7 @@ namespace PuestoDeVentas.DA
         }
         public DbSet<PuestoDeVentas.Model.Usuario> Usuarios { get; set; }
         public DbSet<PuestoDeVentas.Model.BloqueoDeUsuarios> BloqueoDeUsuarios { get; set; }
+        public DbSet<PuestoDeVentas.Model.Inventario> Inventarios { get; set; }
 
     }
 }

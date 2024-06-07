@@ -18,7 +18,5 @@ namespace PuestoDeVentas.Model
         [Display(Name = "Artículos de bajo valor y bajo coste con grandes ventas y enormes inventarios")]
         laClaseC = 3,
 
-       
-
     }
 }

@@ -42,7 +42,7 @@ namespace PuestoDeVentas.UI.Controllers
                     ElAdministrador.NotifiqueElIngresoAlUsuario(usuario);
                     TempData.Remove("IntentosFallidos");
                     ElAdministrador.ElimineElBloqueoDelUsuario(usuario);
-                    return RedirectToAction("Index", "Home");
+                    return RedirectToAction("Index", "Inventario");
                 }
                 else if (ElAdministrador.ExisteElCorreoDelUsuario(correo) && !ElAdministrador.CompruebeSiEstaBloqueado(correo))
                 {
