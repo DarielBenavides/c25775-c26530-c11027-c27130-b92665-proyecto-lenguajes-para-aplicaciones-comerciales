@@ -56,21 +56,7 @@ namespace PuestoDeVentas.BL
             resultado = ElContextoBD.Inventarios.Find(Id);
             return resultado;
         }
-        public string ObtenerElNombreDeUsaurioLogueado()
-        {
-            var httpContext = new HttpContextAccessor();
-            var user = httpContext.HttpContext?.User;
-            if (user?.Identity?.IsAuthenticated == true)
-            {
-                string elNombreDelUsaurio = user?.Identity?.Name;
-                return elNombreDelUsaurio;
-            }
-            else
-            {
-                
-                throw new Exception("No hay un usuario logueado.");
-            }
-        }
+
     }
         
 }
