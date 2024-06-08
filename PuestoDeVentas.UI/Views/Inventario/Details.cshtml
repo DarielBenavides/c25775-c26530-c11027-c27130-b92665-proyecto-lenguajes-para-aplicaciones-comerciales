@@ -1,48 +1,74 @@
-﻿@model PuestoDeVentas.Model.Inventario
+﻿@model PuestoDeVentas.Model.DetalleDeInventario
 
 @{
     ViewData["Title"] = "Details";
 }
 
-<h1>Details</h1>
+<h1>Detalles del Item</h1>
 
 <div>
-    <h4>Inventario</h4>
     <hr />
     <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Id_Inventario)
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Item.elNombreDelItem)
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Id_Inventario)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Item.elNombreDelItem)
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.elNombreDelItem)
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Item.laCategoriaDelItem)
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.elNombreDelItem)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Item.laCategoriaDelItem)
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.laCategoriaDelItem)
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Item.laCantidadDelItem)
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.laCategoriaDelItem)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Item.laCantidadDelItem)
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.laCantidadDelItem)
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Item.elPrecioDelItem)
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.laCantidadDelItem)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.elPrecioDelItem)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.elPrecioDelItem)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Item.elPrecioDelItem)
         </dd>
     </dl>
 </div>
+
+<h2>Histórico</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Nombre del usuario
+            </th>
+            <th>
+                Fecha y hora
+            </th>
+            <th>
+                Tipo de modificación 
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Historico)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.elNombreDelUsuario)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.laFechaYHoraDelHistorico)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.elTipoDeModificacion)
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
 <div>
-    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index">Regresar</a>
 </div>

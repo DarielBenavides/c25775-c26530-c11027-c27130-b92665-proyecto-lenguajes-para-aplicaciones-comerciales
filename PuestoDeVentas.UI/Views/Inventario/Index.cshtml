@@ -7,14 +7,18 @@
 <h1>Index</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create">Agregar Item al Inventario</a>
 </p>
+<form asp-controller="Inventario" asp-action="Index" method="get">
+    <div class="form-group">
+        Nombre: <input type="text" name="nombre" />
+        <input type="submit" name="Filtrar" value="Filtrar" placeholder="Filtrar por nombre de Item">
+    </div>
+</form>
 <table class="table">
     <thead>
         <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Id_Inventario)
-            </th>
+            
             <th>
                 @Html.DisplayNameFor(model => model.elNombreDelItem)
             </th>
@@ -33,9 +37,7 @@
     <tbody>
 @foreach (var item in Model) {
         <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Id_Inventario)
-            </td>
+            
             <td>
                 @Html.DisplayFor(modelItem => item.elNombreDelItem)
             </td>
@@ -49,9 +51,9 @@
                 @Html.DisplayFor(modelItem => item.elPrecioDelItem)
             </td>
             <td>
-                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+                @Html.ActionLink("Editar", "Edit", new {  id=item.Id }) |
+                @Html.ActionLink("Detalles", "Details", new {  id=item.Id }) |
+            
             </td>
         </tr>
 }

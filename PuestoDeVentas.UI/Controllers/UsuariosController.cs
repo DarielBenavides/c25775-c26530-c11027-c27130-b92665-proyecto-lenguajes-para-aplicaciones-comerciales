@@ -56,7 +56,9 @@ namespace PuestoDeVentas.UI.Controllers
                     ElAdministrador.NotifiqueElIngresoAlUsuario(usuario);
                     TempData.Remove("IntentosFallidos");
                     ElAdministrador.ElimineElBloqueoDelUsuario(usuario);
-                    return RedirectToAction("Index", "Home");
+                    HttpContext.Session.SetString("Username", correo);
+
+                    return RedirectToAction("Index", "Inventario");
                 }
                 else if (ElAdministrador.ExisteElCorreoDelUsuario(correo) && !ElAdministrador.CompruebeSiEstaBloqueado(correo))
                 {
@@ -122,7 +124,7 @@ namespace PuestoDeVentas.UI.Controllers
             try
             {
                 ElAdministrador.AgregaElUsuario(usuario);
-                return RedirectToAction(nameof(Index));
+                return RedirectToAction(nameof(Login));
             }
             catch (Exception excepcion)
             {
