@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.AspNetCore.Http;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,8 +18,19 @@ namespace PuestoDeVentas.BL
         }
         public void Agregue(Model.Inventario item)
         {
+            Model.HistoricoInventario historicoInventario = new Model.HistoricoInventario();
+
+            
             item.laCantidadDelItem = 0;
             ElContextoBD.Inventarios.Add(item);
+            ElContextoBD.SaveChanges();
+
+            historicoInventario.elNombreDelUsuario = item.CreaPor;
+            historicoInventario.laFechaYHoraDelHistorico = DateTime.Now;
+            historicoInventario.elTipoDeModificacion = Model.TipoModificacionHistorico.elTipoCreacion;
+            historicoInventario.Id_Inventario = item.Id;
+
+            ElContextoBD.HistoricoInventario.Add(historicoInventario);
             ElContextoBD.SaveChanges();
 
         }
@@ -43,6 +55,21 @@ namespace PuestoDeVentas.BL
             Model.Inventario resultado;
             resultado = ElContextoBD.Inventarios.Find(Id);
             return resultado;
+        }
+        public string ObtenerElNombreDeUsaurioLogueado()
+        {
+            var httpContext = new HttpContextAccessor();
+            var user = httpContext.HttpContext?.User;
+            if (user?.Identity?.IsAuthenticated == true)
+            {
+                string elNombreDelUsaurio = user?.Identity?.Name;
+                return elNombreDelUsaurio;
+            }
+            else
+            {
+                
+                throw new Exception("No hay un usuario logueado.");
+            }
         }
     }
         

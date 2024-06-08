@@ -1,5 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Security.Principal;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace PuestoDeVentas.UI.Controllers
@@ -7,9 +9,12 @@ namespace PuestoDeVentas.UI.Controllers
     public class InventarioController : Controller
     {
         private readonly BL.IAdministradorDeInventarios ElAdministrador;
+        
+
         public InventarioController(PuestoDeVentas.BL.IAdministradorDeInventarios administrador)
         {
             ElAdministrador = administrador;
+            
         }
         // GET: InventarioController
         public ActionResult Index(string nombre)
@@ -51,11 +56,17 @@ namespace PuestoDeVentas.UI.Controllers
         {
             try
             {
+                string nombreDeUsuario = HttpContext.Session.GetString("Username");
+                item.CreaPor = nombreDeUsuario;
+                
                 ElAdministrador.Agregue(item);
+
                 return RedirectToAction(nameof(Index));
             }
-            catch
+            catch(Exception excepcion)
             {
+                TempData["ErrorMessage"] = excepcion.Message;
+
                 return View();
             }
         }

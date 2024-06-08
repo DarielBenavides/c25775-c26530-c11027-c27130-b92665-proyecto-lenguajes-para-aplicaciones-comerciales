@@ -31,7 +31,8 @@ namespace PuestoDeVentas.Model
         [Display(Name = "Precio")]
         [Required(ErrorMessage = "El campo \"Precio\" no puede quedar vacío ")]
         public double elPrecioDelItem { get; set; }
-
+        [NotMapped]
+        public string CreaPor { get; set; }
         public Inventario()
         {
 

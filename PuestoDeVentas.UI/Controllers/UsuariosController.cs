@@ -42,6 +42,8 @@ namespace PuestoDeVentas.UI.Controllers
                     ElAdministrador.NotifiqueElIngresoAlUsuario(usuario);
                     TempData.Remove("IntentosFallidos");
                     ElAdministrador.ElimineElBloqueoDelUsuario(usuario);
+                    HttpContext.Session.SetString("Username", correo);
+
                     return RedirectToAction("Index", "Inventario");
                 }
                 else if (ElAdministrador.ExisteElCorreoDelUsuario(correo) && !ElAdministrador.CompruebeSiEstaBloqueado(correo))
