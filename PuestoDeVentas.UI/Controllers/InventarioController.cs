@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using PuestoDeVentas.Model;
 using System;
 using System.Security.Principal;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -36,10 +37,16 @@ namespace PuestoDeVentas.UI.Controllers
         // GET: InventarioController/Details/5
         public ActionResult Details(int id)
         {
-            Model.Inventario item;  
-            item = ElAdministrador.ObtenerItemPorId(id);
+            var item = ElAdministrador.ObtenerItemPorId(id);
+            var historial = ElAdministrador.ObtengaElHistorialDeUnLibro(id);
 
-            return View(item);
+            var viewModel = new DetalleDeInventario
+            {
+                Item = item,
+                Historico = historial
+            };
+
+            return View(viewModel);
         }
 
         // GET: InventarioController/Create
@@ -57,7 +64,7 @@ namespace PuestoDeVentas.UI.Controllers
             try
             {
                 string nombreDeUsuario = HttpContext.Session.GetString("Username");
-                item.CreaPor = nombreDeUsuario;
+                item.ModificadoPor = nombreDeUsuario;
                 
                 ElAdministrador.Agregue(item);
 
@@ -86,6 +93,8 @@ namespace PuestoDeVentas.UI.Controllers
         {
             try
             {
+                string nombreDeUsuario = HttpContext.Session.GetString("Username");
+                item.ModificadoPor = nombreDeUsuario;
                 ElAdministrador.EditeElItem(item);
                 return RedirectToAction(nameof(Index));
          

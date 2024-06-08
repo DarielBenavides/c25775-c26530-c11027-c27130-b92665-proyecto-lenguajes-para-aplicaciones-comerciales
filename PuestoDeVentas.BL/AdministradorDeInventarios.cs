@@ -25,7 +25,7 @@ namespace PuestoDeVentas.BL
             ElContextoBD.Inventarios.Add(item);
             ElContextoBD.SaveChanges();
 
-            historicoInventario.elNombreDelUsuario = item.CreaPor;
+            historicoInventario.elNombreDelUsuario = item.ModificadoPor;
             historicoInventario.laFechaYHoraDelHistorico = DateTime.Now;
             historicoInventario.elTipoDeModificacion = Model.TipoModificacionHistorico.elTipoCreacion;
             historicoInventario.Id_Inventario = item.Id;
@@ -41,7 +41,7 @@ namespace PuestoDeVentas.BL
         }
         public void EditeElItem(Model.Inventario item)
         {
-
+            Model.HistoricoInventario historicoInventario = new Model.HistoricoInventario();
             Model.Inventario ItemAModificar = ObtenerItemPorId(item.Id);
             ItemAModificar.elNombreDelItem = item.elNombreDelItem;
             ItemAModificar.laCategoriaDelItem = item.laCategoriaDelItem;
@@ -49,12 +49,27 @@ namespace PuestoDeVentas.BL
 
             ElContextoBD.Inventarios.Update(ItemAModificar);
             ElContextoBD.SaveChanges();
+            historicoInventario.elNombreDelUsuario = item.ModificadoPor;
+            historicoInventario.laFechaYHoraDelHistorico = DateTime.Now;
+            historicoInventario.elTipoDeModificacion = Model.TipoModificacionHistorico.elTipoEdicion;
+            historicoInventario.Id_Inventario = item.Id;
+
+            ElContextoBD.HistoricoInventario.Add(historicoInventario);
+            ElContextoBD.SaveChanges();
+
         }
         public Model.Inventario ObtenerItemPorId(int Id)
         {
             Model.Inventario resultado;
             resultado = ElContextoBD.Inventarios.Find(Id);
             return resultado;
+        }
+        public List<Model.HistoricoInventario> ObtengaElHistorialDeUnLibro(int id_Inventario)
+        {
+            var lista = from item in ElContextoBD.HistoricoInventario
+                        where item.Id_Inventario == id_Inventario
+                        select item;
+            return (List<Model.HistoricoInventario>)lista.ToList();
         }
 
     }
