@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace PuestoDeVentas.Model
 {
@@ -17,6 +12,8 @@ namespace PuestoDeVentas.Model
 
         [Display(Name = "Artículos de bajo valor y bajo coste con grandes ventas y enormes inventarios")]
         laClaseC = 3,
+
+
 
     }
 }

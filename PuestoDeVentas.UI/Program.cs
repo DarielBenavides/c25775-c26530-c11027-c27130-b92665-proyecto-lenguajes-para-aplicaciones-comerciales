@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeUsuarios, PuestoDeVentas.BL.AdministradorDeUsuarios>();
@@ -20,7 +19,8 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 builder.Services.AddDbContext<PuestoDeVentas.DA.DBContexto>(x => x.UseSqlServer(connectionString));
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-    .AddEntityFrameworkStores<PuestoDeVentas.DA.DBContexto>();
+    .AddEntityFrameworkStores<PuestoDeVentas.DA.IdentityDBContexto>();
+
 
 builder.Services.AddAuthentication()
    .AddGoogle(options =>
@@ -36,7 +36,7 @@ builder.Services.AddAuthentication()
        config.GetSection("Authentication:FB");
        options.REMOVED_CLIENT_ID = FBAuthNSection["REMOVED_CLIENT_ID"];
        options.REMOVED_CLIENT_SECRET = FBAuthNSection["REMOVED_CLIENT_SECRET"];
-   })
+   });
 
 var app = builder.Build();
 

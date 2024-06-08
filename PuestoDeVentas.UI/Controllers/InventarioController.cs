@@ -1,79 +1,38 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using PuestoDeVentas.Model;
-using System;
-using System.Security.Principal;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using Microsoft.AspNetCore.Mvc;
 
 namespace PuestoDeVentas.UI.Controllers
 {
     public class InventarioController : Controller
     {
-        private readonly BL.IAdministradorDeInventarios ElAdministrador;
-        
-
-        public InventarioController(PuestoDeVentas.BL.IAdministradorDeInventarios administrador)
-        {
-            ElAdministrador = administrador;
-            
-        }
         // GET: InventarioController
-        public ActionResult Index(string nombre)
+        public ActionResult Index()
         {
-            List<Model.Inventario> lista;
-            lista = ElAdministrador.ObtengaElInventario();
-
-            if (nombre is null)
-                return View(lista);
-            else
-            {
-                List<Model.Inventario> listaFiltrado;
-                listaFiltrado = lista.Where(x => x.elNombreDelItem.Contains(nombre)).ToList();
-                return View(listaFiltrado);
-            }
-           
+            return View();
         }
 
         // GET: InventarioController/Details/5
         public ActionResult Details(int id)
         {
-            var item = ElAdministrador.ObtenerItemPorId(id);
-            var historial = ElAdministrador.ObtengaElHistorialDeUnItem(id);
-
-            var viewModel = new DetalleDeInventario
-            {
-                Item = item,
-                Historico = historial
-            };
-
-            return View(viewModel);
+            return View();
         }
 
         // GET: InventarioController/Create
         public ActionResult Create()
         {
-
             return View();
         }
 
         // POST: InventarioController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(Model.Inventario item)
+        public ActionResult Create(IFormCollection collection)
         {
             try
             {
-                string nombreDeUsuario = HttpContext.Session.GetString("Username");
-                item.ModificadoPor = nombreDeUsuario;
-                
-                ElAdministrador.Agregue(item);
-
                 return RedirectToAction(nameof(Index));
             }
-            catch(Exception excepcion)
+            catch
             {
-                TempData["ErrorMessage"] = excepcion.Message;
-
                 return View();
             }
         }
@@ -81,27 +40,21 @@ namespace PuestoDeVentas.UI.Controllers
         // GET: InventarioController/Edit/5
         public ActionResult Edit(int id)
         {
-            Model.Inventario item;
-            item = ElAdministrador.ObtenerItemPorId(id);
-            return View(item);
+            return View();
         }
 
         // POST: InventarioController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(Model.Inventario item)
+        public ActionResult Edit(int id, IFormCollection collection)
         {
             try
             {
-                string nombreDeUsuario = HttpContext.Session.GetString("Username");
-                item.ModificadoPor = nombreDeUsuario;
-                ElAdministrador.EditeElItem(item);
                 return RedirectToAction(nameof(Index));
-         
             }
             catch
             {
-                return View(item);
+                return View();
             }
         }
 

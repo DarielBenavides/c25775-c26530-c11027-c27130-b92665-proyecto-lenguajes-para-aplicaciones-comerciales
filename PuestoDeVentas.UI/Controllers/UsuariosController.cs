@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Authentication;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -80,9 +79,9 @@ namespace PuestoDeVentas.UI.Controllers
                     }
                 }
                 else if (ElAdministrador.CompruebeSiEstaBloqueado(correo))
-                {                     
-                        ElAdministrador.NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(correo);
-                    
+                {
+                    ElAdministrador.NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(correo);
+
                     TempData["ErrorMessage"] = "Usuario bloqueado.";
                     return RedirectToAction("Login");
                 }
