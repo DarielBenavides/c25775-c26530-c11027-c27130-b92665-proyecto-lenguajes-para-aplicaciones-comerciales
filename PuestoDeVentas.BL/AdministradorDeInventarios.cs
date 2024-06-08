@@ -64,7 +64,7 @@ namespace PuestoDeVentas.BL
             resultado = ElContextoBD.Inventarios.Find(Id);
             return resultado;
         }
-        public List<Model.HistoricoInventario> ObtengaElHistorialDeUnLibro(int id_Inventario)
+        public List<Model.HistoricoInventario> ObtengaElHistorialDeUnItem(int id_Inventario)
         {
             var lista = from item in ElContextoBD.HistoricoInventario
                         where item.Id_Inventario == id_Inventario

@@ -38,7 +38,7 @@ namespace PuestoDeVentas.UI.Controllers
         public ActionResult Details(int id)
         {
             var item = ElAdministrador.ObtenerItemPorId(id);
-            var historial = ElAdministrador.ObtengaElHistorialDeUnLibro(id);
+            var historial = ElAdministrador.ObtengaElHistorialDeUnItem(id);
 
             var viewModel = new DetalleDeInventario
             {
