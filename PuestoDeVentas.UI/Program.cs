@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,6 +9,26 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeUsuarios, PuestoDeVentas.BL.AdministradorDeUsuarios>();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 builder.Services.AddDbContext<PuestoDeVentas.DA.DBContexto>(x => x.UseSqlServer(connectionString));
+
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+    .AddEntityFrameworkStores<PuestoDeVentas.DA.DBContexto>();
+
+builder.Services.AddAuthentication()
+   .AddGoogle(options =>
+   {
+       IConfigurationSection googleAuthNSection =
+       config.GetSection("Authentication:Google");
+       options.REMOVED_CLIENT_ID = googleAuthNSection["REMOVED_CLIENT_ID"];
+       options.REMOVED_CLIENT_SECRET = googleAuthNSection["REMOVED_CLIENT_SECRET"];
+   })
+   .AddFacebook(options =>
+   {
+       IConfigurationSection FBAuthNSection =
+       config.GetSection("Authentication:FB");
+       options.REMOVED_CLIENT_ID = FBAuthNSection["REMOVED_CLIENT_ID"];
+       options.REMOVED_CLIENT_SECRET = FBAuthNSection["REMOVED_CLIENT_SECRET"];
+   })
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

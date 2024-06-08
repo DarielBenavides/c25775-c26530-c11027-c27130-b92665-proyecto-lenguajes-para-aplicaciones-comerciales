@@ -1,16 +1,21 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace PuestoDeVentas.UI.Controllers
 {
     public class UsuariosController : Controller
     {
-        private readonly BL.IAdministradorDeUsuarios ElAdministrador;
-        public UsuariosController(PuestoDeVentas.BL.IAdministradorDeUsuarios administrador)
+        private readonly PuestoDeVentas.BL.IAdministradorDeUsuarios ElAdministrador;
+        private readonly SignInManager<IdentityUser> _signInManager;
+
+        public UsuariosController(PuestoDeVentas.BL.IAdministradorDeUsuarios administrador, SignInManager<IdentityUser> signInManager)
         {
             ElAdministrador = administrador;
-
+            _signInManager = signInManager;
         }
+
         // GET: UsuariosController
         public ActionResult Index()
         {
@@ -34,6 +39,15 @@ namespace PuestoDeVentas.UI.Controllers
             }
 
             int intentosFallidos = (int)TempData["IntentosFallidos"];
+
+            if (correo == "google" && clave == "google")
+            {
+                var properties = new AuthenticationProperties
+                {
+                    RedirectUri = Url.Action("GoogleLoginCallback")
+                };
+                return Challenge(properties, "Google");
+            }
 
             if (intentosFallidos < 3)
             {
@@ -82,6 +96,11 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
+        public IActionResult GoogleLoginCallback()
+        {
+            return RedirectToAction("Index", "Home");
+        }
+
         // GET: UsuariosController/Details/5
         public ActionResult Details(int id)
         {
@@ -96,6 +115,7 @@ namespace PuestoDeVentas.UI.Controllers
 
         // POST: UsuariosController/Create
         [HttpPost]
+
         [ValidateAntiForgeryToken]
         public ActionResult Create(Model.Usuario usuario)
         {
