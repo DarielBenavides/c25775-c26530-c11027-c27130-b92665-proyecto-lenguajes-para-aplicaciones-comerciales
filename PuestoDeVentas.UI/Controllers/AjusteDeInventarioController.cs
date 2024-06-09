@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 
 namespace PuestoDeVentas.UI.Controllers
 {
@@ -9,7 +10,7 @@ namespace PuestoDeVentas.UI.Controllers
         {
             return View();
         }
-        //
+//
         // GET: AjusteDeInventarioController/Details/5
         public ActionResult Details(int id)
         {

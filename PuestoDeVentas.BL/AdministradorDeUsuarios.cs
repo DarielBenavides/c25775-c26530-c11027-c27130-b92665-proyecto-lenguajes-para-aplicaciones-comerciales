@@ -1,6 +1,10 @@
-﻿using PuestoDeVentas.Model;
-using System.Net;
+﻿using Microsoft.EntityFrameworkCore;
+using PuestoDeVentas.Model;
 using System.Net.Mail;
+using System.Net;
+using Microsoft.EntityFrameworkCore.Diagnostics;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+using System.Reflection.Metadata;
 
 namespace PuestoDeVentas.BL
 {
@@ -29,7 +33,7 @@ namespace PuestoDeVentas.BL
 
 
         }
-
+       
         public SmtpClient NotificacionesAUsuarios()
         {
             SmtpClient notificacionAUsuarios = new SmtpClient("smtp.gmail.com", 587);
@@ -130,7 +134,7 @@ namespace PuestoDeVentas.BL
             }
         }
 
-
+       
 
         public Usuario ObtenElUsuarioPorCorreo(string correo)
         {
@@ -152,5 +156,5 @@ namespace PuestoDeVentas.BL
             }
         }
     }
-
+    
 }

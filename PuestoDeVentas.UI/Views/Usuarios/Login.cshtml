@@ -7,7 +7,7 @@
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
-    <title>Iniciar Sesión</title>
+    <title>Iniciar Sesion</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
 </head>
 <body>
@@ -19,7 +19,7 @@
 
                 <div class="card">
                     <div class="card-header">
-                        Iniciar Sesión
+                        Iniciar Sesion
                     </div>
                     <div class="card-body">
                         @{
@@ -37,15 +37,11 @@
                             <input class="form-control mb-3" type="text" placeholder="Nombre de usuario" required name="correo" />
                             <input class="form-control mb-3" type="password" placeholder="Contraseña" required name="clave" />
                             <div class="d-grid gap-2 mb-3">
-                                <button class="btn btn-primary" type="submit">Iniciar Sesión</button>
+                                <button class="btn btn-primary" type="submit">Iniciar Sesion</button>
                             </div>
+                            
+                            ¿No tienes una cuenta? <a href="@Url.Action("Create","Usuarios")"> ¡Registrate!</a>
 
-                            ¿No tienes una cuenta? <a href="@Url.Action("Create","Usuarios")"> ¡Regístrate!</a>
-
-                        </form>
-                        <hr />
-                        <form asp-controller="Account" asp-action="ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="mb-3">
-                            <button type="submit" class="btn btn-outline-dark btn-block">Iniciar Sesión con Google</button>
                         </form>
 
                     </div>
