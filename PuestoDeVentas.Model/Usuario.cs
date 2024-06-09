@@ -1,10 +1,9 @@
-﻿using Microsoft.AspNetCore.Identity;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PuestoDeVentas.Model
 {
-    public class Usuario : IdentityUser
+    public class Usuario
     {
         [Key]
         public int Id_Usuario { get; set; }
@@ -35,10 +34,10 @@ namespace PuestoDeVentas.Model
 
         [Column("Rol")]
         public string elRolDelUsuaurio { get; set; }
-
+        
         public Usuario()
         {
-
+            
         }
     }
 }

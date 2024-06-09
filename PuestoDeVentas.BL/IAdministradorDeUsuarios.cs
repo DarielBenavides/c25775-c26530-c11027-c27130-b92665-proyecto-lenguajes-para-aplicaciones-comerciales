@@ -1,5 +1,10 @@
 ﻿using PuestoDeVentas.Model;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Net.Mail;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace PuestoDeVentas.BL
 {
@@ -12,13 +17,13 @@ namespace PuestoDeVentas.BL
         public void AgregaElUsuario(Model.Usuario usuario);
         public void NotifiqueElIngresoAlUsuario(Model.Usuario usuario);
         public void NotifiqueElBloqueoAlUsuario(Model.Usuario usuario);
-
+      
         public bool ExisteElCorreoDelUsuario(string correo);
         public void BloqueaElUsuario(string correo);
         public bool CompruebeSiEstaBloqueado(string correo);
         public void NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(string correo);
         public SmtpClient NotificacionesAUsuarios();
-
+        
         public void ElimineElBloqueoDelUsuario(Usuario usuario);
     }
 }

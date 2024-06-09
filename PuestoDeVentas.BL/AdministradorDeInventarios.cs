@@ -1,4 +1,11 @@
-﻿namespace PuestoDeVentas.BL
+﻿using Microsoft.AspNetCore.Http;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace PuestoDeVentas.BL
 {
     public class AdministradorDeInventarios : IAdministradorDeInventarios
     {
@@ -13,7 +20,7 @@
         {
             Model.HistoricoInventario historicoInventario = new Model.HistoricoInventario();
 
-
+            
             item.laCantidadDelItem = 0;
             ElContextoBD.Inventarios.Add(item);
             ElContextoBD.SaveChanges();
@@ -66,7 +73,7 @@
         }
 
     }
-
+        
 }
-
-
+   
+    
