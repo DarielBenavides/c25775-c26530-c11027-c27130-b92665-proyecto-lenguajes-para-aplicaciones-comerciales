@@ -8,12 +8,11 @@ namespace PuestoDeVentas.UI.Controllers
     public class UsuariosController : Controller
     {
         private readonly PuestoDeVentas.BL.IAdministradorDeUsuarios ElAdministrador;
-        private readonly SignInManager<IdentityUser> _signInManager;
 
-        public UsuariosController(PuestoDeVentas.BL.IAdministradorDeUsuarios administrador, SignInManager<IdentityUser> signInManager)
+
+        public UsuariosController(PuestoDeVentas.BL.IAdministradorDeUsuarios administrador)
         {
             ElAdministrador = administrador;
-            _signInManager = signInManager;
         }
 
         // GET: UsuariosController
