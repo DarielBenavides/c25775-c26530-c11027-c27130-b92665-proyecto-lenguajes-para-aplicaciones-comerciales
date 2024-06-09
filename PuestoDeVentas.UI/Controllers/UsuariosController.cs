@@ -57,7 +57,7 @@ namespace PuestoDeVentas.UI.Controllers
                     ElAdministrador.ElimineElBloqueoDelUsuario(usuario);
                     HttpContext.Session.SetString("Username", correo);
 
-                    return RedirectToAction("Index", "Inventario");
+                    return RedirectToAction("Index", "Home");
                 }
                 else if (ElAdministrador.ExisteElCorreoDelUsuario(correo) && !ElAdministrador.CompruebeSiEstaBloqueado(correo))
                 {

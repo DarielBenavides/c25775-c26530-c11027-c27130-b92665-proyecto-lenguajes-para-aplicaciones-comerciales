@@ -27,10 +27,11 @@ namespace PuestoDeVentas.Model
         [Display(Name = "La cantidad de Item")]
         public int laCantidadDelItem { get; set; }
 
+        [RegularExpression(@"^\d+$", ErrorMessage = "El campo \"Precio\" debe ser un número entero válido.")]
         [Column("Precio", TypeName = "money")]
         [Display(Name = "Precio")]
         [Required(ErrorMessage = "El campo \"Precio\" no puede quedar vacío ")]
-        public double elPrecioDelItem { get; set; }
+        public double Precio { get; set; }
         [NotMapped]
         public string ModificadoPor { get; set; }
         public Inventario()

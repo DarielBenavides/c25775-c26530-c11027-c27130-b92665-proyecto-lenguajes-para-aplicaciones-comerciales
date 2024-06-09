@@ -1,8 +1,33 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Bienvenida - Super Chino Charpentier";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+        .welcome-container {
+            margin-top: 50px;
+            text-align: center;
+        }
+        .welcome-image {
+            max-width: 100%;
+            height: auto;
+        }
+        .welcome-message {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container welcome-container">
+        <h1 class="welcome-message">Bienvenidos a Super Chino Charpentier</h1>
+        <p class="lead">Tu mejor elección en ventas</p>
+    </div>
+</body>
+</html>

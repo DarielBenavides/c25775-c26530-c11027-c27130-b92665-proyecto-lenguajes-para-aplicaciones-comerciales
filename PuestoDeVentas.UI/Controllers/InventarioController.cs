@@ -20,18 +20,22 @@ namespace PuestoDeVentas.UI.Controllers
         // GET: InventarioController
         public ActionResult Index(string nombre)
         {
-            List<Model.Inventario> lista;
-            lista = ElAdministrador.ObtengaElInventario();
+            List<Model.Inventario> lista = ElAdministrador.ObtengaElInventario();
+            bool filtroRealizado = !string.IsNullOrEmpty(nombre);
 
-            if (nombre is null)
-                return View(lista);
-            else
+            if (filtroRealizado)
             {
-                List<Model.Inventario> listaFiltrado;
-                listaFiltrado = lista.Where(x => x.elNombreDelItem.Contains(nombre)).ToList();
+                List<Model.Inventario> listaFiltrado = lista
+                    .Where(x => x.elNombreDelItem.Contains(nombre, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                ViewBag.FiltroRealizado = true;
                 return View(listaFiltrado);
             }
-           
+            else
+            {
+                ViewBag.FiltroRealizado = false;
+                return View(lista);
+            }
         }
 
         // GET: InventarioController/Details/5

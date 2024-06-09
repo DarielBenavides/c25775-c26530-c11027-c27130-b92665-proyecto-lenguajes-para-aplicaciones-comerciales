@@ -45,7 +45,7 @@ namespace PuestoDeVentas.BL
             Model.Inventario ItemAModificar = ObtenerItemPorId(item.Id);
             ItemAModificar.elNombreDelItem = item.elNombreDelItem;
             ItemAModificar.laCategoriaDelItem = item.laCategoriaDelItem;
-            ItemAModificar.elPrecioDelItem = item.elPrecioDelItem;
+            ItemAModificar.Precio = item.Precio;
 
             ElContextoBD.Inventarios.Update(ItemAModificar);
             ElContextoBD.SaveChanges();
