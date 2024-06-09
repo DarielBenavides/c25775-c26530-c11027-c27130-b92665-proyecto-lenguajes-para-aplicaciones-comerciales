@@ -13,6 +13,6 @@ namespace PuestoDeVentas.BL
         void Agregue(Model.Inventario item);
         void EditeElItem(Model.Inventario item);
         Model.Inventario ObtenerItemPorId(int Id);
-        List<Model.HistoricoInventario> ObtengaElHistorialDeUnItem(int id_Inventario);
+        List<Model.HistoricoInventario> ObtengaElHistorialDeUnLibro(int id_Inventario);
     }
 }
