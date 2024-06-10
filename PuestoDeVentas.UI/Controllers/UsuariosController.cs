@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -21,7 +23,12 @@ namespace PuestoDeVentas.UI.Controllers
             return View();
         }
 
-
+        [HttpGet]
+        public IActionResult LoginGoogle(string returnUrl = "Home/Index")
+        {
+            var properties = new AuthenticationProperties { RedirectUri = returnUrl };
+            return Challenge(properties, GoogleDefaults.AuthenticationScheme);
+        }
         public ActionResult Login()
         {
             return View();
@@ -97,10 +104,6 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
-        public IActionResult GoogleLoginCallback()
-        {
-            return RedirectToAction("Index", "Home");
-        }
 
         // GET: UsuariosController/Details/5
         public ActionResult Details(int id)
