@@ -41,6 +41,7 @@
                                 <a asp-controller="Usuarios" asp-action="LoginGoogle" asp-route-returnUrl="/Home/Index" class="btn btn-primary">
                                     Iniciar sesión con Google
                                 </a>
+                                <a href="@ViewBag.Url" class="btn btn-primary">Iniciar sesión con Facebook</a>
                             </div>
                             
                             ¿No tienes una cuenta? <a href="@Url.Action("Create","Usuarios")"> ¡Registrate!</a>

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Facebook;
 
 namespace PuestoDeVentas.UI.Controllers
 {
@@ -29,8 +30,43 @@ namespace PuestoDeVentas.UI.Controllers
             var properties = new AuthenticationProperties { RedirectUri = returnUrl };
             return Challenge(properties, GoogleDefaults.AuthenticationScheme);
         }
+        public ActionResult InicioDeSesionConFacebook(string code)
+        {
+
+            var fb = new FacebookClient();
+            dynamic result = fb.Get("/oauth/access_token", new
+            {
+
+                client_id = "1795556190924809",
+                client_secret = "63ed063d771da4da68d1ebcc15dd93b5",
+                redirect_uri = "https://localhost:7210/Usuarios/InicioDeSesionConFacebook",
+                code = code
+
+            });
+
+
+            fb.AccessToken = result.access_token;
+
+
+
+            dynamic me = fb.Get("/me?fields=name,email");
+            string name = me.name;
+            string email = me.email;
+            return RedirectToAction("Index", "Home");
+        }
         public ActionResult Login()
         {
+
+            var fb = new FacebookClient();
+            var loginUrl = fb.GetLoginUrl(new
+            {
+
+                client_id = "1795556190924809",
+                redirect_uri = "https://localhost:7210/Usuarios/InicioDeSesionConFacebook",
+                scope = "public_profile, email"
+            });
+
+            ViewBag.Url = loginUrl;
             return View();
         }
 
