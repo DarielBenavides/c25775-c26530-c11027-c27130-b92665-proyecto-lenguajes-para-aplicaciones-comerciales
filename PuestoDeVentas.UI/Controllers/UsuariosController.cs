@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Facebook;
+using System.Security.Claims;
 
 namespace PuestoDeVentas.UI.Controllers
 {
@@ -27,8 +28,30 @@ namespace PuestoDeVentas.UI.Controllers
         [HttpGet]
         public IActionResult LoginGoogle(string returnUrl = "Home/Index")
         {
-            var properties = new AuthenticationProperties { RedirectUri = returnUrl };
+            var properties = new AuthenticationProperties
+            {
+                RedirectUri = Url.Action("ExternalLoginCallback", "Usuarios", new { ReturnUrl = returnUrl })
+            };
             return Challenge(properties, GoogleDefaults.AuthenticationScheme);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> ExternalLoginCallback(string returnUrl = "/Home/Index")
+        {
+            var authenticateResult = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            if (!authenticateResult.Succeeded)
+            {
+                return RedirectToAction("Login");
+            }
+
+            // Obtener el nombre del usuario
+            var claimsIdentity = authenticateResult.Principal.Identity as ClaimsIdentity;
+            var userName = claimsIdentity.FindFirst(ClaimTypes.Name)?.Value;
+
+            // Almacenar el nombre del usuario en la sesión
+            HttpContext.Session.SetString("Username", userName);
+
+            return LocalRedirect(returnUrl);
         }
         public ActionResult InicioDeSesionConFacebook(string code)
         {

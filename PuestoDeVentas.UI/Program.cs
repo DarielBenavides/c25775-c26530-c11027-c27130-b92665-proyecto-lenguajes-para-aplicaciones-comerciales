@@ -29,7 +29,11 @@ builder.Services.AddAuthentication(options =>
          {
              options.REMOVED_CLIENT_ID = "963913107846-0ncsjg8vimep46tt965k4sut67622lpu.REMOVED";
              options.REMOVED_CLIENT_SECRET = "REMOVED-eBVvY4d-hcTXaHj3lN91C-QJ-css";
+             options.CallbackPath = new PathString("/signin-google");
+             options.Scope.Add("profile");
+             options.Scope.Add("email");
          });
+builder.Services.AddSession();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
 builder.Services.AddDbContext<PuestoDeVentas.DA.DBContexto>(x => x.UseSqlServer(connectionString));
@@ -44,7 +48,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-
+app.UseSession();
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseSession();
