@@ -75,6 +75,7 @@ namespace PuestoDeVentas.UI.Controllers
             dynamic me = fb.Get("/me?fields=name,email");
             string name = me.name;
             string email = me.email;
+            HttpContext.Session.SetString("Username", name);
             return RedirectToAction("Index", "Home");
         }
         public ActionResult Login()
