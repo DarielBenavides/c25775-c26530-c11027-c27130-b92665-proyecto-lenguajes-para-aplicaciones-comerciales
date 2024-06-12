@@ -18,6 +18,19 @@ namespace PuestoDeVentas.BL
 
         }
 
+        public void NotifiqueLaCreacionDelNuevoUsuario(Usuario usuario)
+        {
+            SmtpClient notificacionDeCreacionDeUsuario = NotificacionesAUsuarios();
+            DateTime fechaDeInicioDeSesion = DateTime.Now;
+
+            MailMessage correoAEnviar = new MailMessage();
+            correoAEnviar.From = new MailAddress("equipodelpuestodeventa@gmail.com", "Puesto de ventas");
+            correoAEnviar.To.Add(new MailAddress(usuario.elCorreoElectronicoDelUsuario));
+            correoAEnviar.Subject = "Solicitud de creación de usuario.";
+            correoAEnviar.Body = "Cuenta de usuario creada satisfactoriamente para el usuario " + usuario.elNombreDelUsuario;
+
+            notificacionDeCreacionDeUsuario.Send(correoAEnviar);
+        }
         public void AgregaElUsuario(Usuario usuario)
         {
             if (usuario.laClaveDelUsuario == usuario.ConfirmarLaClave)
@@ -25,6 +38,8 @@ namespace PuestoDeVentas.BL
                 usuario.elRolDelUsuaurio = "Usuario Normal";
                 ElContextoBD.Usuarios.Add(usuario);
                 ElContextoBD.SaveChanges();
+                NotifiqueLaCreacionDelNuevoUsuario(usuario);
+
             }
             else
             {
@@ -48,7 +63,6 @@ namespace PuestoDeVentas.BL
         {
             SmtpClient notificacionDeIngresoAUsuario = NotificacionesAUsuarios();
             DateTime fechaDeInicioDeSesion = DateTime.Now;
-
             MailMessage correoAEnviar = new MailMessage();
             correoAEnviar.From = new MailAddress("equipodelpuestodeventa@gmail.com", "Puesto de ventas");
             correoAEnviar.To.Add(new MailAddress(usuario.elCorreoElectronicoDelUsuario));
@@ -160,6 +174,7 @@ namespace PuestoDeVentas.BL
         {
             throw new NotImplementedException();
         }
+
     }
     
 }

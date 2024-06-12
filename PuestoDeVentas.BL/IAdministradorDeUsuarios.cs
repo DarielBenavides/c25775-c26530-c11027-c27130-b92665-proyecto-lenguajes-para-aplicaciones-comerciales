@@ -17,7 +17,8 @@ namespace PuestoDeVentas.BL
         public void AgregaElUsuario(Model.Usuario usuario);
         public void NotifiqueElIngresoAlUsuario(Model.Usuario usuario);
         public void NotifiqueElBloqueoAlUsuario(Model.Usuario usuario);
-      
+        public void NotifiqueLaCreacionDelNuevoUsuario(Model.Usuario usuario);
+
         public bool ExisteElUsuario(string nombreDeUsuario);
         public void BloqueaElUsuario(string nombreDeUsuario);
         public bool CompruebeSiEstaBloqueado(string nombreDeUsuario);

@@ -9,13 +9,13 @@ namespace PuestoDeVentas.Model
 {
     public enum CategoriaItem
     {
-        [Display(Name = "Artículos caros y de alta gama con controles estrictos e inventarios reducidos")]
+        [Display(Name = "Clase A: Artículos caros y de alta gama con controles estrictos e inventarios reducidos")]
         laClaseA = 1,
 
-        [Display(Name = "Artículos de precio medio, de prioridad media, con un volumen de ventas y unas existencias medias")]
+        [Display(Name = "Clase B: Artículos de precio medio, de prioridad media, con un volumen de ventas y unas existencias medias")]
         laClaseB = 2,
 
-        [Display(Name = "Artículos de bajo valor y bajo coste con grandes ventas y enormes inventarios")]
+        [Display(Name = "Clase C: Artículos de bajo valor y bajo coste con grandes ventas y enormes inventarios")]
         laClaseC = 3,
 
     }
