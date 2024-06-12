@@ -48,7 +48,15 @@ namespace PuestoDeVentas.BL
 
 
         }
-       
+
+        public void CambieLaClaveDelUsuario(Usuario usuario, string laClaveDelUsuario)
+        {
+            usuario.laClaveDelUsuario = laClaveDelUsuario;
+            ElContextoBD.Usuarios.Update(usuario);
+            ElContextoBD.SaveChanges();
+            NotifiqueLaCreacionDelNuevoUsuario(usuario);
+        }
+
         public SmtpClient NotificacionesAUsuarios()
         {
             SmtpClient notificacionAUsuarios = new SmtpClient("smtp.gmail.com", 587);
@@ -148,7 +156,7 @@ namespace PuestoDeVentas.BL
             }
         }
 
-       
+
 
         public Usuario ObtenElUsuarioPorNombreDeUsuario(string nombreDeUsuario)
         {
@@ -170,11 +178,8 @@ namespace PuestoDeVentas.BL
             }
         }
 
-        public void CambieLaClaveDelUsuario(Usuario usuario)
-        {
-            throw new NotImplementedException();
-        }
+
 
     }
-    
+
 }

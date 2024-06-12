@@ -26,6 +26,6 @@ namespace PuestoDeVentas.BL
         public SmtpClient NotificacionesAUsuarios();
         
         public void ElimineElBloqueoDelUsuario(Usuario usuario);
-        public void CambieLaClaveDelUsuario(Usuario usuario);
+        public void CambieLaClaveDelUsuario(Usuario usuario, string laClaveDelUsuario);
     }
 }

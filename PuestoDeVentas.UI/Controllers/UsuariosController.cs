@@ -223,6 +223,30 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
+        public ActionResult CambioDeContrasena()
+        {
+           
+            return View();
+        }
+
+        // POST: UsuariosController/Create
+        [HttpPost]
+
+        [ValidateAntiForgeryToken]
+        public ActionResult CambioDeContrasena(string elNombreDelUsuario, string laClaveDelUsuario)
+        {
+            try
+            {
+                Model.Usuario elUsuario = ElAdministrador.ObtenElUsuarioPorNombreDeUsuario(elNombreDelUsuario);
+                ElAdministrador.CambieLaClaveDelUsuario(elUsuario, laClaveDelUsuario);
+                return RedirectToAction(nameof(Login));
+            }
+            catch (Exception excepcion)
+            {
+                TempData["ErrorMessage"] = excepcion.Message;
+                return View();
+            }
+        }
         // GET: UsuariosController/Edit/5
         public ActionResult Edit(int id)
         {

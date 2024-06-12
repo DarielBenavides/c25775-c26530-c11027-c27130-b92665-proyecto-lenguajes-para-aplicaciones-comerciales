@@ -1,0 +1,41 @@
+﻿ @model PuestoDeVentas.Model.Usuario
+
+@{
+    ViewData["Title"] = "Cambio de contraseña";
+}
+
+<h1>Cambio de contraseña</h1>
+
+<h4>Usuario</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="CambioDeContrasena">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="elNombreDelUsuario" class="control-label"></label>
+                <input asp-for="elNombreDelUsuario" class="form-control" />
+                <span asp-validation-for="elNombreDelUsuario" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="laClaveDelUsuario" class="control-label"></label>
+                <input asp-for="laClaveDelUsuario" class="form-control" />
+                <span asp-validation-for="laClaveDelUsuario" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ConfirmarLaClave" class="control-label"></label>
+                <input asp-for="ConfirmarLaClave" class="form-control" />
+                <span asp-validation-for="ConfirmarLaClave" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
