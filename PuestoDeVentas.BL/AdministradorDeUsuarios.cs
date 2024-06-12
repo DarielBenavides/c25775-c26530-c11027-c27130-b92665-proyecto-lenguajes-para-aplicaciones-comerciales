@@ -68,16 +68,16 @@ namespace PuestoDeVentas.BL
         }
 
 
-        public bool ExisteElCorreoDelUsuario(string correo)
+        public bool ExisteElUsuario(string nombreDeUsuario)
         {
-            return ElContextoBD.Usuarios.Any(u => u.elCorreoElectronicoDelUsuario == correo);
+            return ElContextoBD.Usuarios.Any(u => u.elNombreDelUsuario == nombreDeUsuario);
 
         }
 
-        public void BloqueaElUsuario(string correo)
+        public void BloqueaElUsuario(string nombreDeUsuario)
         {
             Model.BloqueoDeUsuarios nuevoBloqueo = new BloqueoDeUsuarios();
-            Model.Usuario usuario = ElContextoBD.Usuarios.Where(x => x.elCorreoElectronicoDelUsuario == correo).FirstOrDefault();
+            Model.Usuario usuario = ElContextoBD.Usuarios.Where(x => x.elNombreDelUsuario == nombreDeUsuario).FirstOrDefault();
 
             nuevoBloqueo.Id_Usuario = usuario.Id_Usuario;
             nuevoBloqueo.FechaDeDesbloqueo = DateTime.Now.AddMinutes(10);
@@ -86,9 +86,9 @@ namespace PuestoDeVentas.BL
             NotifiqueElBloqueoAlUsuario(usuario);
 
         }
-        public void NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(string correo)
+        public void NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(string nombreDeUsuario)
         {
-            Model.Usuario usuario = ObtenElUsuarioPorCorreo(correo);
+            Model.Usuario usuario = ObtenElUsuarioPorNombreDeUsuario(nombreDeUsuario);
             Model.BloqueoDeUsuarios usuarioBloqueado = ElContextoBD.BloqueoDeUsuarios.Where(x => x.Id_Usuario == usuario.Id_Usuario).FirstOrDefault();
             DateTime fechaDeDesbloqueo = usuarioBloqueado.FechaDeDesbloqueo;
 
@@ -119,11 +119,11 @@ namespace PuestoDeVentas.BL
 
             notificacionDeIntentoDeBloqueoAUsuario.Send(correoAEnviar);
         }
-        public bool CompruebeSiEstaBloqueado(string correo)
+        public bool CompruebeSiEstaBloqueado(string nombreDeUsuario)
         {
             {
 
-                var usuario = ElContextoBD.Usuarios.Where(y => y.elCorreoElectronicoDelUsuario == correo).FirstOrDefault();
+                var usuario = ElContextoBD.Usuarios.Where(y => y.elNombreDelUsuario == nombreDeUsuario).FirstOrDefault();
 
                 if (usuario == null)
                 {
@@ -136,11 +136,11 @@ namespace PuestoDeVentas.BL
 
        
 
-        public Usuario ObtenElUsuarioPorCorreo(string correo)
+        public Usuario ObtenElUsuarioPorNombreDeUsuario(string nombreDeUsuario)
         {
             Model.Usuario elUsuario;
             elUsuario = ElContextoBD.Usuarios
-                .Where(u => u.elCorreoElectronicoDelUsuario == correo)
+                .Where(u => u.elNombreDelUsuario == nombreDeUsuario)
                 .FirstOrDefault();
             return elUsuario;
         }
@@ -154,6 +154,11 @@ namespace PuestoDeVentas.BL
                 ElContextoBD.BloqueoDeUsuarios.Remove(bloqueo);
                 ElContextoBD.SaveChanges();
             }
+        }
+
+        public void CambieLaClaveDelUsuario(Usuario usuario)
+        {
+            throw new NotImplementedException();
         }
     }
     

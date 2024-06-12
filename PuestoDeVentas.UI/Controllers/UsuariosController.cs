@@ -79,13 +79,13 @@ namespace PuestoDeVentas.UI.Controllers
             var claims = new List<Claim>
               {
                   new Claim(ClaimTypes.Name, name),
-                      new Claim(ClaimTypes.Email, email)
+                  new Claim(ClaimTypes.Email, email)
               };
 
             var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
             var authProperties = new AuthenticationProperties();
 
-             HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
+            HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
 
             HttpContext.Session.SetString("Username", name);
             return RedirectToAction("Index", "Home");
@@ -107,9 +107,9 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
         [HttpPost]
-        public IActionResult Login(string correo, string clave)
+        public IActionResult Login(string nombreDeUsuario, string clave)
         {
-            var usuario = ElAdministrador.ObtenElUsuario(correo, clave);
+            var usuario = ElAdministrador.ObtenElUsuario(nombreDeUsuario, clave);
 
             if (TempData["IntentosFallidos"] == null)
             {
@@ -118,7 +118,7 @@ namespace PuestoDeVentas.UI.Controllers
 
             int intentosFallidos = (int)TempData["IntentosFallidos"];
 
-            if (correo == "google" && clave == "google")
+            if (nombreDeUsuario == "google" && clave == "google")
             {
                 var properties = new AuthenticationProperties
                 {
@@ -129,16 +129,16 @@ namespace PuestoDeVentas.UI.Controllers
 
             if (intentosFallidos < 3)
             {
-                if (usuario != null && !ElAdministrador.CompruebeSiEstaBloqueado(correo))
+                if (usuario != null && !ElAdministrador.CompruebeSiEstaBloqueado(nombreDeUsuario))
                 {
                     ElAdministrador.NotifiqueElIngresoAlUsuario(usuario);
                     TempData.Remove("IntentosFallidos");
                     ElAdministrador.ElimineElBloqueoDelUsuario(usuario);
-                    HttpContext.Session.SetString("Username", correo);
+                    HttpContext.Session.SetString("Username", nombreDeUsuario);
 
                     var claims = new List<Claim>
                     {
-                           new Claim(ClaimTypes.Name, correo),
+                           new Claim(ClaimTypes.Name, nombreDeUsuario),
                     };
 
                     var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
@@ -146,7 +146,7 @@ namespace PuestoDeVentas.UI.Controllers
                     HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
                     return RedirectToAction("Index", "Home");
                 }
-                else if (ElAdministrador.ExisteElCorreoDelUsuario(correo) && !ElAdministrador.CompruebeSiEstaBloqueado(correo))
+                else if (ElAdministrador.ExisteElUsuario(nombreDeUsuario) && !ElAdministrador.CompruebeSiEstaBloqueado(nombreDeUsuario))
                 {
                     intentosFallidos++;
                     TempData["IntentosFallidos"] = intentosFallidos;
@@ -154,27 +154,27 @@ namespace PuestoDeVentas.UI.Controllers
 
                     if (intentosFallidos == 3)
                     {
-                        ElAdministrador.BloqueaElUsuario(correo);
+                        ElAdministrador.BloqueaElUsuario(nombreDeUsuario);
                         TempData["ErrorMessage"] = "Usuario bloqueado.";
                         TempData["IntentosFallidos"] = 0;
                         return RedirectToAction("Login");
                     }
                     else
                     {
-                        TempData["ErrorMessage"] = "Correo electrónico o contraseña incorrectos.";
+                        TempData["ErrorMessage"] = "Nombre de usuario o contraseña incorrectos.";
                         return RedirectToAction("Login");
                     }
                 }
-                else if (ElAdministrador.CompruebeSiEstaBloqueado(correo))
-                {                     
-                        ElAdministrador.NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(correo);
-                    
+                else if (ElAdministrador.CompruebeSiEstaBloqueado(nombreDeUsuario))
+                {
+                    ElAdministrador.NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(nombreDeUsuario);
+
                     TempData["ErrorMessage"] = "Usuario bloqueado.";
                     return RedirectToAction("Login");
                 }
                 else
                 {
-                    TempData["ErrorMessage"] = "Correo electrónico o contraseña incorrectos.";
+                    TempData["ErrorMessage"] = "Nombre de usuario o contraseña incorrectos.";
                     return RedirectToAction("Login");
                 }
             }
@@ -186,7 +186,9 @@ namespace PuestoDeVentas.UI.Controllers
         [HttpGet]
         public IActionResult Logout()
         {
-            HttpContext.Session.Clear();
+             HttpContext.Session.Clear();
+
+            HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return SignOut(new AuthenticationProperties { RedirectUri = "/" }, CookieAuthenticationDefaults.AuthenticationScheme);
         }
 
