@@ -18,13 +18,18 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
     options.Cookie.IsEssential = true;
 });
+
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = CookieAuthenticationDefaults.AuthenticationScheme;
     options.DefaultSignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
-    options.DefaultChallengeScheme = GoogleDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = CookieAuthenticationDefaults.AuthenticationScheme;
 })
-        .AddCookie()
+        .AddCookie(options =>
+        {
+            options.LoginPath = "/Usuarios/Login";
+        }
+    )
          .AddGoogle(options =>
          {
              options.REMOVED_CLIENT_ID = "963913107846-0ncsjg8vimep46tt965k4sut67622lpu.REMOVED";

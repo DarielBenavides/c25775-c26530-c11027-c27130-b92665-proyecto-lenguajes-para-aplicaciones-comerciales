@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PuestoDeVentas.Model;
 using System;
@@ -18,6 +19,8 @@ namespace PuestoDeVentas.UI.Controllers
             
         }
         // GET: InventarioController
+
+        [Authorize]
         public ActionResult Index(string nombre)
         {
             List<Model.Inventario> lista = ElAdministrador.ObtengaElInventario();
@@ -39,6 +42,7 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
         // GET: InventarioController/Details/5
+        [Authorize]
         public ActionResult Details(int id)
         {
             var item = ElAdministrador.ObtenerItemPorId(id);
@@ -54,6 +58,7 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
         // GET: InventarioController/Create
+        [Authorize]
         public ActionResult Create()
         {
 
@@ -61,6 +66,7 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
         // POST: InventarioController/Create
+        [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(Model.Inventario item)

@@ -75,6 +75,18 @@ namespace PuestoDeVentas.UI.Controllers
             dynamic me = fb.Get("/me?fields=name,email");
             string name = me.name;
             string email = me.email;
+
+            var claims = new List<Claim>
+              {
+                  new Claim(ClaimTypes.Name, name),
+                      new Claim(ClaimTypes.Email, email)
+              };
+
+            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var authProperties = new AuthenticationProperties();
+
+             HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
+
             HttpContext.Session.SetString("Username", name);
             return RedirectToAction("Index", "Home");
         }
@@ -124,6 +136,14 @@ namespace PuestoDeVentas.UI.Controllers
                     ElAdministrador.ElimineElBloqueoDelUsuario(usuario);
                     HttpContext.Session.SetString("Username", correo);
 
+                    var claims = new List<Claim>
+                    {
+                           new Claim(ClaimTypes.Name, correo),
+                    };
+
+                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                    var authProperties = new AuthenticationProperties();
+                    HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
                     return RedirectToAction("Index", "Home");
                 }
                 else if (ElAdministrador.ExisteElCorreoDelUsuario(correo) && !ElAdministrador.CompruebeSiEstaBloqueado(correo))
@@ -162,6 +182,12 @@ namespace PuestoDeVentas.UI.Controllers
             {
                 return RedirectToAction("Login");
             }
+        }
+        [HttpGet]
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return SignOut(new AuthenticationProperties { RedirectUri = "/" }, CookieAuthenticationDefaults.AuthenticationScheme);
         }
 
 
