@@ -1,38 +1,35 @@
-﻿@model IEnumerable<PuestoDeVentas.Model.AjusteDeInventarios>
+﻿@model IEnumerable<PuestoDeVentas.Model.Inventario>
 
 @{
     ViewData["Title"] = "Index";
+    bool filtroRealizado = ViewBag.FiltroRealizado ?? false;
 }
+<form asp-controller="AjusteDeInventario" asp-action="Index" method="get">
+    <div class="form-group">
+        Nombre: <input type="text" name="nombre" />
+        <input type="submit" value="Filtrar" class="btn btn-primary" />
+        <input type="button" value="Regresar" class="btn btn-secondary @(filtroRealizado ? "" : "disabled")"
+               onclick="location.href='@Url.Action("Index", "Inventario")'"
+        @(filtroRealizado ? "" : "disabled") />
+    </div>
 
-<h1>Index</h1>
+</form>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
+<h1>Inventario</h1>
+
 <table class="table">
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.Id_AjusteInventarios)
+                @Html.DisplayNameFor(model => model.elNombreDelItem)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Id_Inventario)
+                @Html.DisplayNameFor(model => model.laCantidadDelItem)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.laCantidadActual)
+                @Html.DisplayNameFor(model => model.Precio)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.elAjuste)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.elTipoDeAjuste)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.lasObservaciones)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.laFechaDelAjusteDeInventarios)
-            </th>
+  
             <th></th>
         </tr>
     </thead>
@@ -40,30 +37,17 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.Id_AjusteInventarios)
+                @Html.DisplayFor(modelItem => item.elNombreDelItem)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Id_Inventario)
+                @Html.DisplayFor(modelItem => item.laCantidadDelItem)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.laCantidadActual)
+                @Html.DisplayFor(modelItem => item.Precio)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.elAjuste)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.elTipoDeAjuste)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.lasObservaciones)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.laFechaDelAjusteDeInventarios)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+                    @Html.ActionLink("Agregar Ajuste", "Create", new { id = item.Id }) |
+                    @Html.ActionLink("Historial de Ajustes", "Details", new { id = item.Id })
             </td>
         </tr>
 }

@@ -1,14 +1,43 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using System;
 
 namespace PuestoDeVentas.UI.Controllers
 {
     public class AjusteDeInventarioController : Controller
     {//
-        // GET: AjusteDeInventarioController
-        public ActionResult Index()
+        private readonly BL.IAdministradorDeInventarios ElAdministrador;
+
+
+        public AjusteDeInventarioController(PuestoDeVentas.BL.IAdministradorDeInventarios administrador)
         {
-            return View();
+            ElAdministrador = administrador;
+        }
+
+
+        // GET: AjusteDeInventarioController
+        public ActionResult Index(String nombre)
+        {
+            List<Model.Inventario> lista = ElAdministrador.ObtengaElInventario();
+            bool filtroRealizado = !string.IsNullOrEmpty(nombre);
+
+            if (filtroRealizado)
+            {
+                List<Model.Inventario> listaFiltrado = lista
+                    .Where(x => x.elNombreDelItem.Contains(nombre, StringComparison.OrdinalIgnoreCase))
+                    .ToList();
+                ViewBag.FiltroRealizado = true;
+                return View(listaFiltrado);
+
+             }
+            else
+            {
+
+                ViewBag.FiltroRealizado = false;
+                return View(lista);
+            }
+
         }
 //
         // GET: AjusteDeInventarioController/Details/5
@@ -18,22 +47,48 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
         // GET: AjusteDeInventarioController/Create
-        public ActionResult Create()
+        public ActionResult Create(int id)
         {
-            return View();
+            Model.Inventario inventario = ElAdministrador.ObtenerItemPorId(id);
+            Model.AjusteDeInventarios ajuste= new Model.AjusteDeInventarios();
+            
+            ajuste.laCantidadActual = inventario.laCantidadDelItem;
+            ajuste.Id_Inventario = inventario.Id;
+
+            return View(ajuste);
         }
 
         // POST: AjusteDeInventarioController/Create
+        [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(IFormCollection collection)
+        public ActionResult Create(Model.AjusteDeInventarios item)
         {
             try
             {
-                return RedirectToAction(nameof(Index));
+                if (ElAdministrador.SePuedeAjustar(item))
+                {
+                    string nombreDeUsuario = HttpContext.Session.GetString("Username");
+                    item.UserId = nombreDeUsuario;
+
+
+                    ElAdministrador.AgregueUnAjuste(item);
+
+                    return RedirectToAction(nameof(Index));
+
+                }
+                else
+                {
+                  
+                    TempData["ErrorMessage"] = "No hay suficiente inventario";
+                }
+                return RedirectToAction(nameof(Create));
+
             }
-            catch
+            catch (Exception excepcion)
             {
+                TempData["ErrorMessage"] = excepcion.Message;
+
                 return View();
             }
         }

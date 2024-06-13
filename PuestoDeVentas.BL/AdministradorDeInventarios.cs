@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using PuestoDeVentas.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -72,6 +73,52 @@ namespace PuestoDeVentas.BL
             return (List<Model.HistoricoInventario>)lista.ToList();
         }
 
+        public List<AjusteDeInventarios> ObtengaElHistorialDeAjustes(int id_Inventario)
+        {
+
+            var lista = from item in ElContextoBD.AjusteDeInventarios
+                        where item.Id_Inventario == id_Inventario
+                        select item;
+            return (List<Model.AjusteDeInventarios>)lista.ToList();
+
+        }
+
+        public void AgregueUnAjuste(Model.AjusteDeInventarios elAjuste)
+        {
+            
+            elAjuste.laFechaDelAjusteDeInventarios = DateTime.Now;
+            ElContextoBD.Add(elAjuste);
+            ElContextoBD.SaveChanges();
+            ActualiceLaCantidad(elAjuste);
+
+        }
+
+        public void ActualiceLaCantidad( Model.AjusteDeInventarios elAjuste)
+        {
+            Model.Inventario elInventario = ObtenerItemPorId(elAjuste.Id_Inventario);
+
+            if(elAjuste.elTipoDeAjuste == TipoAjuste.elTipoAumento)
+            {
+                elInventario.laCantidadDelItem += elAjuste.elAjuste;
+            }
+            else
+            {
+                elInventario.laCantidadDelItem-= elAjuste.elAjuste;
+            }
+            ElContextoBD.Update(elAjuste);
+            ElContextoBD.SaveChanges();
+
+        }
+
+        public bool SePuedeAjustar(Model.AjusteDeInventarios elAjuste)
+        {
+            if (elAjuste.laCantidadActual - elAjuste.elAjuste < 0)
+            {
+                return false;
+            }
+
+            return true;
+        }
     }
         
 }

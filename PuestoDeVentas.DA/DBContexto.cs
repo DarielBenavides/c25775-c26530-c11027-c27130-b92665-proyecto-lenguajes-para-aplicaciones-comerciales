@@ -13,5 +13,8 @@ namespace PuestoDeVentas.DA
         public DbSet<PuestoDeVentas.Model.Inventario> Inventarios { get; set; }
         public DbSet<PuestoDeVentas.Model.HistoricoInventario> HistoricoInventario { get; set; }
 
+
+
+        public DbSet<PuestoDeVentas.Model.AjusteDeInventarios> AjusteDeInventarios { get; set; }
     }
 }

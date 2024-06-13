@@ -14,5 +14,9 @@ namespace PuestoDeVentas.BL
         void EditeElItem(Model.Inventario item);
         Model.Inventario ObtenerItemPorId(int Id);
         List<Model.HistoricoInventario> ObtengaElHistorialDeUnLibro(int id_Inventario);
+        List<Model.AjusteDeInventarios> ObtengaElHistorialDeAjustes(int id_Inventario);
+        public void AgregueUnAjuste(Model.AjusteDeInventarios elAjuste);
+        public void ActualiceLaCantidad(Model.AjusteDeInventarios elAjuste);
+        public bool SePuedeAjustar(Model.AjusteDeInventarios elAjuste);
     }
 }

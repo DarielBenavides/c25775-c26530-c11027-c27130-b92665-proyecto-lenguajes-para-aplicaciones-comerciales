@@ -1,30 +1,35 @@
 ﻿@model PuestoDeVentas.Model.AjusteDeInventarios
+@using PuestoDeVentas.Model
 
 @{
     ViewData["Title"] = "Create";
 }
 
-<h1>Create</h1>
+<h1>Inventarios</h1>
+@{
+    var errorMessage = TempData["ErrorMessage"] as string;
+}
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">
+        @errorMessage
+    </div>
+}
 
-<h4>AjusteDeInventarios</h4>
+<h4>Ajuste De Inventario</h4>
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
-                <label asp-for="Id_AjusteInventarios" class="control-label"></label>
-                <input asp-for="Id_AjusteInventarios" class="form-control" />
-                <span asp-validation-for="Id_AjusteInventarios" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Id_Inventario" class="control-label"></label>
-                <input asp-for="Id_Inventario" class="form-control" />
-                <span asp-validation-for="Id_Inventario" class="text-danger"></span>
-            </div>
-            <div class="form-group">
+                <div class="form-group">
+                    <label asp-for="Id_Inventario" class="control-label" hidden></label>
+                    <input asp-for="Id_Inventario" class="form-control" hidden />
+                    <span asp-validation-for="Id_Inventario" class="text-danger"></span>
+                </div>
                 <label asp-for="laCantidadActual" class="control-label"></label>
-                <input asp-for="laCantidadActual" class="form-control" />
+                <input asp-for="laCantidadActual" class="form-control" readonly />
                 <span asp-validation-for="laCantidadActual" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -34,7 +39,7 @@
             </div>
             <div class="form-group">
                 <label asp-for="elTipoDeAjuste" class="control-label"></label>
-                <input asp-for="elTipoDeAjuste" class="form-control" />
+                <select asp-for="elTipoDeAjuste" class="form-select form-select-sm" asp-items="Html.GetEnumSelectList<TipoAjuste>()"></select>
                 <span asp-validation-for="elTipoDeAjuste" class="text-danger"></span>
             </div>
             <div class="form-group">
@@ -43,19 +48,14 @@
                 <span asp-validation-for="lasObservaciones" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="laFechaDelAjusteDeInventarios" class="control-label"></label>
-                <input asp-for="laFechaDelAjusteDeInventarios" class="form-control" />
-                <span asp-validation-for="laFechaDelAjusteDeInventarios" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <input type="submit" value="Agregar" class="btn btn-primary" />
             </div>
         </form>
     </div>
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index">Cancelar</a>
 </div>
 
 @section Scripts {
