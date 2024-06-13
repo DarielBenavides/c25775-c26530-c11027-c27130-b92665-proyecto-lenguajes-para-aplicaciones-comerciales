@@ -17,7 +17,7 @@ namespace PuestoDeVentas.BL
         {
             ElContextoBD = contexto;
         }
-        public void Agregue(Model.Inventario item)
+        public void AgregueElItem(Model.Inventario item)
         {
             Model.HistoricoInventario historicoInventario = new Model.HistoricoInventario();
 
@@ -65,7 +65,7 @@ namespace PuestoDeVentas.BL
             resultado = ElContextoBD.Inventarios.Find(Id);
             return resultado;
         }
-        public List<Model.HistoricoInventario> ObtengaElHistorialDeUnLibro(int id_Inventario)
+        public List<Model.HistoricoInventario> ObtengaElHistorialDeUnItem(int id_Inventario)
         {
             var lista = from item in ElContextoBD.HistoricoInventario
                         where item.Id_Inventario == id_Inventario
@@ -89,11 +89,11 @@ namespace PuestoDeVentas.BL
             elAjuste.laFechaDelAjusteDeInventarios = DateTime.Now;
             ElContextoBD.Add(elAjuste);
             ElContextoBD.SaveChanges();
-            ActualiceLaCantidad(elAjuste);
+            ActualiceLaCantidadDelItem(elAjuste);
 
         }
 
-        public void ActualiceLaCantidad( Model.AjusteDeInventarios elAjuste)
+        public void ActualiceLaCantidadDelItem( Model.AjusteDeInventarios elAjuste)
         {
             Model.Inventario elInventario = ObtenerItemPorId(elAjuste.Id_Inventario);
 

@@ -20,7 +20,7 @@ namespace PuestoDeVentas.BL
 
         public void NotifiqueLaCreacionDelNuevoUsuario(Usuario usuario)
         {
-            SmtpClient notificacionDeCreacionDeUsuario = NotificacionesAUsuarios();
+            SmtpClient notificacionDeCreacionDeUsuario = NotifiqueAlUsuario();
             DateTime fechaDeInicioDeSesion = DateTime.Now;
 
             MailMessage correoAEnviar = new MailMessage();
@@ -57,7 +57,7 @@ namespace PuestoDeVentas.BL
             NotifiqueLaCreacionDelNuevoUsuario(usuario);
         }
 
-        public SmtpClient NotificacionesAUsuarios()
+        public SmtpClient NotifiqueAlUsuario()
         {
             SmtpClient notificacionAUsuarios = new SmtpClient("smtp.gmail.com", 587);
             notificacionAUsuarios.Credentials = new NetworkCredential("equipodelpuestodeventa@gmail.com", "nbmt ihbs agve qhas");
@@ -69,7 +69,7 @@ namespace PuestoDeVentas.BL
         }
         public void NotifiqueElIngresoAlUsuario(Usuario usuario)
         {
-            SmtpClient notificacionDeIngresoAUsuario = NotificacionesAUsuarios();
+            SmtpClient notificacionDeIngresoAUsuario = NotifiqueAlUsuario();
             DateTime fechaDeInicioDeSesion = DateTime.Now;
             MailMessage correoAEnviar = new MailMessage();
             correoAEnviar.From = new MailAddress("equipodelpuestodeventa@gmail.com", "Puesto de ventas");
@@ -114,7 +114,7 @@ namespace PuestoDeVentas.BL
             Model.BloqueoDeUsuarios usuarioBloqueado = ElContextoBD.BloqueoDeUsuarios.Where(x => x.Id_Usuario == usuario.Id_Usuario).FirstOrDefault();
             DateTime fechaDeDesbloqueo = usuarioBloqueado.FechaDeDesbloqueo;
 
-            SmtpClient notificacionDeIntentoDeBloqueoAUsuario = NotificacionesAUsuarios();
+            SmtpClient notificacionDeIntentoDeBloqueoAUsuario = NotifiqueAlUsuario();
 
             MailMessage correoAEnviar = new MailMessage();
             correoAEnviar.From = new MailAddress("equipodelpuestodeventa@gmail.com", "Puesto de ventas");
@@ -130,7 +130,7 @@ namespace PuestoDeVentas.BL
             Model.BloqueoDeUsuarios usuarioBloqueado = ElContextoBD.BloqueoDeUsuarios.Where(x => x.Id_Usuario == usuario.Id_Usuario).FirstOrDefault();
 
 
-            SmtpClient notificacionDeIntentoDeBloqueoAUsuario = NotificacionesAUsuarios();
+            SmtpClient notificacionDeIntentoDeBloqueoAUsuario = NotifiqueAlUsuario();
 
             MailMessage correoAEnviar = new MailMessage();
             correoAEnviar.From = new MailAddress("equipodelpuestodeventa@gmail.com", "Puesto de ventas");

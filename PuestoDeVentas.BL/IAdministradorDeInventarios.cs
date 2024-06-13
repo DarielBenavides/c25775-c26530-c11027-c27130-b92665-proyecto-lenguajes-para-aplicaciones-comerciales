@@ -10,13 +10,13 @@ namespace PuestoDeVentas.BL
     {
         //Declaracion de los metodos de AdministradorDeInventarios
         List<Model.Inventario> ObtengaElInventario();
-        void Agregue(Model.Inventario item);
+        void AgregueElItem(Model.Inventario item);
         void EditeElItem(Model.Inventario item);
         Model.Inventario ObtenerItemPorId(int Id);
-        List<Model.HistoricoInventario> ObtengaElHistorialDeUnLibro(int id_Inventario);
+        List<Model.HistoricoInventario> ObtengaElHistorialDeUnItem(int id_Inventario);
         List<Model.AjusteDeInventarios> ObtengaElHistorialDeAjustes(int id_Inventario);
         public void AgregueUnAjuste(Model.AjusteDeInventarios elAjuste);
-        public void ActualiceLaCantidad(Model.AjusteDeInventarios elAjuste);
+        public void ActualiceLaCantidadDelItem(Model.AjusteDeInventarios elAjuste);
         public bool SePuedeAjustar(Model.AjusteDeInventarios elAjuste);
         public Model.AjusteDeInventarios ObtenerAjustePorId(int Id);
     }

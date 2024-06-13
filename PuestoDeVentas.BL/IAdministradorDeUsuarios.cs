@@ -23,7 +23,7 @@ namespace PuestoDeVentas.BL
         public void BloqueaElUsuario(string nombreDeUsuario);
         public bool CompruebeSiEstaBloqueado(string nombreDeUsuario);
         public void NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(string usuario);
-        public SmtpClient NotificacionesAUsuarios();
+        public SmtpClient NotifiqueAlUsuario();
         
         public void ElimineElBloqueoDelUsuario(Usuario usuario);
         public void CambieLaClaveDelUsuario(Usuario usuario, string laClaveDelUsuario);
