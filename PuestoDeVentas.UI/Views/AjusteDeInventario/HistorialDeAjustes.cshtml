@@ -1,0 +1,59 @@
+﻿@model IEnumerable<PuestoDeVentas.Model.AjusteDeInventarios>
+
+@{
+    ViewData["Title"] = "HistorialDeAjustes";
+}
+
+<h1>Historial De Ajustes</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.laCantidadActual)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.elTipoDeAjuste)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.elAjuste)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.laFechaDelAjusteDeInventarios)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.UserId)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.laCantidadActual)
+            </td>
+            <td>
+                 @Html.DisplayFor(modelItem => item.elTipoDeAjuste)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.elAjuste)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.laFechaDelAjusteDeInventarios)
+            </td>
+                <td>
+                @Html.DisplayFor(modelItem => item.UserId)
+            </td>
+           
+            <td>
+                @Html.ActionLink("Detalle del Ajuste", "Details", new { id=item.Id_AjusteInventarios }) 
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+<div>
+    <a asp-action="Index">Volver</a>
+</div>

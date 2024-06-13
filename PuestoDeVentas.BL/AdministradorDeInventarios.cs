@@ -112,12 +112,29 @@ namespace PuestoDeVentas.BL
 
         public bool SePuedeAjustar(Model.AjusteDeInventarios elAjuste)
         {
-            if (elAjuste.laCantidadActual - elAjuste.elAjuste < 0)
-            {
-                return false;
-            }
+            Model.Inventario elItemDeInventario = ObtenerItemPorId(elAjuste.Id_Inventario);
 
+
+  
+            if (elAjuste.elTipoDeAjuste == TipoAjuste.elTipoDisminuye)
+            
+            {
+                if (elItemDeInventario.laCantidadDelItem - elAjuste.elAjuste < 0)
+                {
+
+                    return false;
+                }
+
+            }
+            
             return true;
+           
+        }
+
+        public Model.AjusteDeInventarios ObtenerAjustePorId(int Id)
+        {
+            Model.AjusteDeInventarios ajuste = ElContextoBD.AjusteDeInventarios.Find(Id);
+            return ajuste;
         }
     }
         

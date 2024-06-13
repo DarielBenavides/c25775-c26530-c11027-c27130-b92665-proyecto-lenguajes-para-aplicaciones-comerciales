@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using PuestoDeVentas.Model;
 using System;
 
 namespace PuestoDeVentas.UI.Controllers
@@ -43,7 +44,8 @@ namespace PuestoDeVentas.UI.Controllers
         // GET: AjusteDeInventarioController/Details/5
         public ActionResult Details(int id)
         {
-            return View();
+            Model.AjusteDeInventarios elAjuste = ElAdministrador.ObtenerAjustePorId(id);
+            return View(elAjuste);
         }
 
         // GET: AjusteDeInventarioController/Create
@@ -93,46 +95,15 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
-        // GET: AjusteDeInventarioController/Edit/5
-        public ActionResult Edit(int id)
+   
+        public ActionResult HistorialDeAjustes(int id)
         {
-            return View();
+            List<Model.AjusteDeInventarios> historial = ElAdministrador.ObtengaElHistorialDeAjustes(id);
+
+            return View(historial);
         }
 
-        // POST: AjusteDeInventarioController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
 
-        // GET: AjusteDeInventarioController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
 
-        // POST: AjusteDeInventarioController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
     }
 }

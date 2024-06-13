@@ -39,10 +39,10 @@ namespace PuestoDeVentas.Model
         public string lasObservaciones { get; set; }
 
 
-
+        [Display(Name = "Nombre de usuario")]
         [ForeignKey("UserId")]
         public string UserId { get; set; }
-
+        [Display(Name = "Fecha del ajuste")]
         [Column("Fecha")]
         public DateTime laFechaDelAjusteDeInventarios { get; set; }
 
