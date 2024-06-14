@@ -40,38 +40,45 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.Id_Ventas)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.elNombreDelCliente)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.laFechaDeLaVenta)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.elTipoDePago)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.elTotalDeLaVenta)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.elSubTotal)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.elPorcentajeDeDescuento)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.elMontoDeDescuento)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
-            </td>
-        </tr>
-}
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id_Ventas)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.elNombreDelCliente)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.laFechaDeLaVenta)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.elTipoDePago)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.elTotalDeLaVenta)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.elSubTotal)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.elPorcentajeDeDescuento)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.elMontoDeDescuento)
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.Id_Ventas }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.Id_Ventas }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.Id_Ventas })
+                </td>
+            </tr>
+        }
     </tbody>
 </table>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

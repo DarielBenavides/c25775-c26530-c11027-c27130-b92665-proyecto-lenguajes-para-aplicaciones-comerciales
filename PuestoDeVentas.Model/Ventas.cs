@@ -13,11 +13,12 @@ namespace PuestoDeVentas.Model
         public string elNombreDelCliente { get; set; }
         public DateTime laFechaDeLaVenta { get; set; }
         public TipoPago elTipoDePago { get; set; }
-        //cualquier cosa se cambia el tipo de atributos sqlMoney
+        
         public double elTotalDeLaVenta { get; set; }
         public double elSubTotal { get; set; }
         public int elPorcentajeDeDescuento { get; set; }
         public double elMontoDeDescuento { get; set; }
+        public EstadoDeVenta elEstadoDeVenta { get; set; }
 
 
     }

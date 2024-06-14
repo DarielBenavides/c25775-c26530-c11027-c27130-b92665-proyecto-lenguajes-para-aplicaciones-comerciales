@@ -45,11 +45,9 @@ namespace PuestoDeVentas.UI.Controllers
                 return RedirectToAction("Login");
             }
 
-            // Obtener el nombre del usuario
             var claimsIdentity = authenticateResult.Principal.Identity as ClaimsIdentity;
             var userName = claimsIdentity.FindFirst(ClaimTypes.Name)?.Value;
 
-            // Almacenar el nombre del usuario en la sesión
             HttpContext.Session.SetString("Username", userName);
 
             return LocalRedirect(returnUrl);
@@ -259,46 +257,6 @@ namespace PuestoDeVentas.UI.Controllers
 
             return View(cambioDeClave);
         }
-        // GET: UsuariosController/Edit/5
-        public ActionResult Edit(int id)
-        {
-            return View();
-        }
-
-        // POST: UsuariosController/Edit/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-
-        // GET: UsuariosController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: UsuariosController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
+        
     }
 }
