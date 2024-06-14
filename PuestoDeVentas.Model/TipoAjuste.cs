@@ -13,7 +13,7 @@ namespace PuestoDeVentas.Model
         [Display(Name = "Aumento")]
         elTipoAumento = 1,
 
-        [Display(Name = "Disminuye")]
+        [Display(Name = "Disminución")]
         elTipoDisminuye = 2,
     }
 }

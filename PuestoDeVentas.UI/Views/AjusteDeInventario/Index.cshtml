@@ -9,7 +9,7 @@
         Nombre: <input type="text" name="nombre" />
         <input type="submit" value="Filtrar" class="btn btn-primary" />
         <input type="button" value="Regresar" class="btn btn-secondary @(filtroRealizado ? "" : "disabled")"
-               onclick="location.href='@Url.Action("Index", "Inventario")'"
+               onclick="location.href='@Url.Action("Index", "AjusteDeInventario")'"
         @(filtroRealizado ? "" : "disabled") />
     </div>
 
