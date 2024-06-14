@@ -8,6 +8,10 @@ namespace PuestoDeVentas.BL
 {
     public interface IAdministradorDeCajas
     {
-        //Declaracion de los metodos de AdministradorDeCajas
+        void AbreLaCaja(Model.AperturasCaja caja);
+        Model.AperturasCaja ObtenerCajaPorId(int id);
+        void CerrarCaja(Model.AperturasCaja caja);
+        List<Model.AperturasCaja> ObtengaLaListaDeCajasAbiertas(string username);
+        bool ElUsuarioTieneUnaCajaAbierta(string userId);
     }
 }

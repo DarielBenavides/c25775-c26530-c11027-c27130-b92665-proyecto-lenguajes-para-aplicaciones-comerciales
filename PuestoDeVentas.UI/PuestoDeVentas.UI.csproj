@@ -27,8 +27,4 @@
     <ProjectReference Include="..\PuestoDeVentas.Model\PuestoDeVentas.Model.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Views\AperturaDeCaja\" />
-  </ItemGroup>
-
 </Project>

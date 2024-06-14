@@ -12,6 +12,8 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeUsuarios, PuestoDeVentas.BL.AdministradorDeUsuarios>();
 builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeInventarios, PuestoDeVentas.BL.AdministradorDeInventarios>();
+builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeCajas, PuestoDeVentas.BL.AdministradorDeCajas>();
+
 builder.Services.AddSession(options =>
 {
     options.IdleTimeout = TimeSpan.FromMinutes(30);

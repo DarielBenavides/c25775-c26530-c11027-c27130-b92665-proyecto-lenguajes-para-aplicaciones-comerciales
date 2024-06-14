@@ -1,0 +1,39 @@
+﻿@model PuestoDeVentas.Model.AperturasCaja
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Cerrar la caja</h1>
+
+
+@{
+    var errorMessage = TempData["ErrorCerrarCaja"] as string;
+}
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">
+        @errorMessage
+    </div>
+}
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            
+            <div class="form-group">
+                <input type="submit" value="Cerrar" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a  asp-action="Index">Cancelar</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

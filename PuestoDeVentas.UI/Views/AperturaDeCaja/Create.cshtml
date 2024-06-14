@@ -1,0 +1,41 @@
+﻿@model PuestoDeVentas.Model.AperturasCaja
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+
+
+<h1>Abrir una caja</h1>
+@{
+    var errorMessage = TempData["ErrorAbrirCaja"] as string;
+}
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">
+        @errorMessage
+    </div>
+}
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Create">
+
+            <div class="form-group">
+                <input type="submit" value="Abrir caja" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-controller="AperturaDeCaja" asp-action="Index">Cancelar</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

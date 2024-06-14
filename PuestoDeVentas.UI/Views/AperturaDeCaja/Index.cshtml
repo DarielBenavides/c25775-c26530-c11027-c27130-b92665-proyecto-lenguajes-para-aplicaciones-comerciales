@@ -1,0 +1,62 @@
+﻿@model IEnumerable<PuestoDeVentas.Model.AperturasCaja>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Administrador de caja</h1>
+@if (!Model.Any())
+{
+    <p>
+        <a asp-action="Create">Abrir caja</a>
+    </p>
+}
+
+
+<table class="table">
+    <thead>
+        <tr>
+            
+            <th>
+                @Html.DisplayNameFor(model => model.laFechaDeInicio)
+            </th>
+            <th>
+                Efectivo
+            </th>
+            <th>
+                Tarjeta
+            </th>
+            <th>
+                SINPEMóvil
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+          
+            <td>
+                @Html.DisplayFor(modelItem => item.laFechaDeInicio)
+            </td>
+            <td>
+               0
+            </td>
+            <td>
+              0
+            </td>
+            <td>
+                0
+            </td>
+            <td>
+                    @if (item.elEstadoDeLaCaja == PuestoDeVentas.Model.EstadoDeAperturaCaja.elEstadoAbierto)
+                    {
+                        @Html.ActionLink("Cerrar caja", "Edit", new { id = item.Id })
+
+                    }
+            
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

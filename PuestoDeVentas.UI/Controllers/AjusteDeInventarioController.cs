@@ -16,7 +16,7 @@ namespace PuestoDeVentas.UI.Controllers
             ElAdministrador = administrador;
         }
 
-
+        [Authorize]
         // GET: AjusteDeInventarioController
         public ActionResult Index(String nombre)
         {
@@ -49,6 +49,7 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
         // GET: AjusteDeInventarioController/Create
+        [Authorize]
         public ActionResult Create(int id)
         {
             Model.Inventario inventario = ElAdministrador.ObtenerItemPorId(id);
@@ -61,7 +62,7 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
         // POST: AjusteDeInventarioController/Create
-        [Authorize]
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(Model.AjusteDeInventarios item)
@@ -95,7 +96,7 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
-   
+        [Authorize]
         public ActionResult HistorialDeAjustes(int id)
         {
             List<Model.AjusteDeInventarios> historial = ElAdministrador.ObtengaElHistorialDeAjustes(id);
