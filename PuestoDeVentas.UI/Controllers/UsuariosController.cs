@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Facebook;
 using System.Security.Claims;
+using PuestoDeVentas.Model;
 
 namespace PuestoDeVentas.UI.Controllers
 {
@@ -223,9 +224,9 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
-        public ActionResult CambioDeContrasena()
+        public ActionResult CambioDeClave()
         {
-           
+
             return View();
         }
 
@@ -233,19 +234,30 @@ namespace PuestoDeVentas.UI.Controllers
         [HttpPost]
 
         [ValidateAntiForgeryToken]
-        public ActionResult CambioDeContrasena(string elNombreDelUsuario, string laClaveDelUsuario)
+        public ActionResult CambioDeClave(CambioDeClave cambioDeClave)
         {
-            try
+            if (ModelState.IsValid)
             {
-                Model.Usuario elUsuario = ElAdministrador.ObtenElUsuarioPorNombreDeUsuario(elNombreDelUsuario);
-                ElAdministrador.CambieLaClaveDelUsuario(elUsuario, laClaveDelUsuario);
-                return RedirectToAction(nameof(Login));
+                try
+                {
+                    Model.Usuario elUsuario = ElAdministrador.ObtenElUsuarioPorNombreDeUsuario(cambioDeClave.elNombreDelUsuario);
+                    if (elUsuario == null)
+                    {
+                        ModelState.AddModelError("", "Usuario no encontrado.");
+                        return View(cambioDeClave);
+                    }
+
+                    ElAdministrador.CambieLaClaveDelUsuario(elUsuario, cambioDeClave.laClaveNueva);
+                    return RedirectToAction(nameof(Login));
+                }
+                catch (Exception excepcion)
+                {
+                    TempData["ErrorMessage"] = excepcion.Message;
+                    return View(cambioDeClave);
+                }
             }
-            catch (Exception excepcion)
-            {
-                TempData["ErrorMessage"] = excepcion.Message;
-                return View();
-            }
+
+            return View(cambioDeClave);
         }
         // GET: UsuariosController/Edit/5
         public ActionResult Edit(int id)

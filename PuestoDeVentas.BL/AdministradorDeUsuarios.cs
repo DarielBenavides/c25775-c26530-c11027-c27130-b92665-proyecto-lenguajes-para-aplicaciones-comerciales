@@ -54,8 +54,8 @@ namespace PuestoDeVentas.BL
             usuario.laClaveDelUsuario = laClaveDelUsuario;
             ElContextoBD.Usuarios.Update(usuario);
             ElContextoBD.SaveChanges();
-            NotifiqueLaCreacionDelNuevoUsuario(usuario);
-        }
+            NotifiqueElCambioDeClave(usuario);
+    }
 
         public SmtpClient NotifiqueAlUsuario()
         {
@@ -178,8 +178,20 @@ namespace PuestoDeVentas.BL
             }
         }
 
+        public void NotifiqueElCambioDeClave(Usuario usuario)
+        {
+            SmtpClient notificacionDeCambioDeClave = NotifiqueAlUsuario();
+            DateTime fechaDeInicioDeSesion = DateTime.Now;
 
+            MailMessage correoAEnviar = new MailMessage();
+            correoAEnviar.From = new MailAddress("equipodelpuestodeventa@gmail.com", "Puesto de ventas");
+            correoAEnviar.To.Add(new MailAddress(usuario.elCorreoElectronicoDelUsuario));
+            correoAEnviar.Subject = "Cambio de clave.";
+            correoAEnviar.Body = "Le informamos que el cambio de clave de la cuenta del usuario " + usuario.elNombreDelUsuario + " se ejecutó satisfactoriamente.";
 
+            notificacionDeCambioDeClave.Send(correoAEnviar);
+
+        }
     }
 
 }

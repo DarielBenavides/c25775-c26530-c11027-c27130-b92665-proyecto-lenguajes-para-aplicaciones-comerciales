@@ -24,6 +24,7 @@ namespace PuestoDeVentas.Model
         [DataType(DataType.Password)]
         [Required(ErrorMessage = "El campo \"Confirmar clave de usario\"  no puede quedar vacío ")]
         [Display(Name = "Confirmar clave de usario")]
+        [Compare("laClaveDelUsuario", ErrorMessage = "Las claves no coinciden.")]
         public string ConfirmarLaClave { get; set; }
 
         [Column("CorreoElectronico")]

@@ -4,70 +4,93 @@
     ViewData["Title"] = "Create";
 }
 @{
-    Layout = null; 
+    Layout = null;
 }
 <div class="container mt-5 pt-5">
     <head>
-    <title>Registrar usuario </title>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+        <title>Registrar usuario </title>
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     </head>
-<h1>Registrar Usuarios</h1>
+    <h1>Registrar Usuarios</h1>
 
-@{
-    var errorMessage = TempData["ErrorMessage"] as string;
-}
+    @{
+        var errorMessage = TempData["ErrorMessage"] as string;
+    }
 
-@if (!string.IsNullOrEmpty(errorMessage))
-{
-    <div class="alert alert-danger">
-        @errorMessage
-    </div>
-}
-<hr />
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger">
+            @errorMessage
+        </div>
+    }
+    <hr />
     <div class="row">
-    
-       <div class="col-md-4">
-    
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <div class="form-group">
-                <label asp-for="elNombreDelUsuario" class="control-label"></label>
-                <input asp-for="elNombreDelUsuario" class="form-control" />
-                <span asp-validation-for="elNombreDelUsuario" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="laClaveDelUsuario" class="control-label"></label>
-                <input asp-for="laClaveDelUsuario" class="form-control" />
-                <span asp-validation-for="laClaveDelUsuario" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="ConfirmarLaClave" class="control-label"></label>
-                <input asp-for="ConfirmarLaClave" class="form-control" />
-                <span asp-validation-for="ConfirmarLaClave" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="elCorreoElectronicoDelUsuario" class="control-label"></label>
-                <input asp-for="elCorreoElectronicoDelUsuario" class="form-control" />
-                <span asp-validation-for="elCorreoElectronicoDelUsuario" class="text-danger"></span>
-            </div>
 
-            <div class="form-group">
-                <input type="submit" value="Guardar" class="btn btn-primary" />
-            </div>
-        </form>
+        <div class="col-md-4">
+
+            <form asp-action="Create">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="elNombreDelUsuario" class="control-label"></label>
+                    <input asp-for="elNombreDelUsuario" class="form-control" />
+                    <span asp-validation-for="elNombreDelUsuario" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="laClaveDelUsuario" class="control-label"></label>
+                    <input asp-for="laClaveDelUsuario" class="form-control" id="laClaveDelUsuario" />
+                    <span asp-validation-for="laClaveDelUsuario" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ConfirmarLaClave" class="control-label"></label>
+                    <input asp-for="ConfirmarLaClave" class="form-control" id="laComfirmacionDeLaClave" />
+                    <span asp-validation-for="ConfirmarLaClave" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="elCorreoElectronicoDelUsuario" class="control-label"></label>
+                    <input asp-for="elCorreoElectronicoDelUsuario" class="form-control" />
+                    <span asp-validation-for="elCorreoElectronicoDelUsuario" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <input type="submit" value="Guardar" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+
     </div>
 
+
+    <div>
+        <a asp-action="Login">Regresar</a>
     </div>
-
-
-<div>
-    <a asp-action="Login">Regresar</a>
-</div>
 
 </div>
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
 <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var laClave = document.getElementById('laClaveDelUsuario');
+        var confirmarLaClave = document.getElementById('laComfirmacionDeLaClave');
+        var timer;
+
+        confirmarLaClave.addEventListener('input', function () {
+            clearTimeout(timer);
+            confirmarLaClave.style.borderColor = 'yellow';
+            timer = setTimeout(function () {
+                if (confirmarLaClave.value === laClave.value) {
+                    confirmarLaClave.style.borderColor = 'green';
+                } else {
+                    confirmarLaClave.style.borderColor = 'red';
+                }
+            }, 500);
+        });
+    });
+</script>
+
+
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
 }

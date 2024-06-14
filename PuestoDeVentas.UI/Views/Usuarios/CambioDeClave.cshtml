@@ -1,0 +1,78 @@
+﻿@model PuestoDeVentas.Model.CambioDeClave
+
+@{
+    ViewData["Title"] = "Cambio de contraseña";
+    Layout = null;
+}
+
+<div class="container mt-5 pt-5">
+    <head>
+        <title>Cambio de contraseña</title>
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    </head>
+    <h1>Cambio de contraseña</h1>
+
+    <h4>Usuario</h4>
+    @{
+        var errorMessage = TempData["ErrorMessage"] as string;
+    }
+
+    @if (!string.IsNullOrEmpty(errorMessage))
+    {
+        <div class="alert alert-danger">
+            @errorMessage
+        </div>
+    }
+    <hr />
+    <div class="row">
+        <div class="col-md-4">
+            <form asp-action="CambioDeClave">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                <div class="form-group">
+                    <label asp-for="elNombreDelUsuario" class="control-label"></label>
+                    <input asp-for="elNombreDelUsuario" class="form-control" />
+                    <span asp-validation-for="elNombreDelUsuario" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="laClaveNueva" class="control-label"></label>
+                    <input asp-for="laClaveNueva" class="form-control" id="laClaveNueva" />
+                    <span asp-validation-for="laClaveNueva" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="ConfirmarLaClave" class="control-label"></label>
+                    <input asp-for="ConfirmarLaClave" class="form-control" id="ConfirmarLaClave" />
+                    <span asp-validation-for="ConfirmarLaClave" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Guardar" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div>
+        <a asp-action="Login">Regresar</a>
+    </div>
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var laClave = document.getElementById('laClaveNueva');
+        var confirmarLaClave = document.getElementById('ConfirmarLaClave');
+        var timer;
+
+        confirmarLaClave.addEventListener('input', function () {
+            clearTimeout(timer);
+            confirmarLaClave.style.borderColor = 'yellow';
+            timer = setTimeout(function () {
+                if (confirmarLaClave.value === laClave.value) {
+                    confirmarLaClave.style.borderColor = 'green';
+                } else {
+                    confirmarLaClave.style.borderColor = 'red';
+                }
+            }, 500);
+        });
+    });
+</script>
