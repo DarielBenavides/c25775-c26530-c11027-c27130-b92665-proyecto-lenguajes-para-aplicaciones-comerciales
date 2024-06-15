@@ -15,16 +15,20 @@ namespace PuestoDeVentas.Model
         [Column("Id")]
         public int IdVentas { get; set; }
         [Column("NombreCliente")]
+        [Required(ErrorMessage = "El campo \"Nombre del cliente\"  no puede quedar vacío ")]
+
         [Display(Name = "Nombre del cliente")]
         public string NombreCliente { get; set; }
         [Column("Fecha")]
 
         public DateTime FechaDeLaVenta { get; set; }
         [Column("TipoDePago")]
+        [Display(Name = "Tipo de pago")]
 
         public TipoPago TipoDePago { get; set; }
 
         [Column("Total", TypeName = "money")]
+        [Display(Name = "Total")]
 
         public decimal TotalDeLaVenta { get; set; }
         [Column("SubTotal", TypeName ="money")]
@@ -32,6 +36,8 @@ namespace PuestoDeVentas.Model
         public decimal SubTotal { get; set; }
         [Column("PorcentajeDesCuento")]
         [Display(Name = "Porcentaje de descuento")]
+        [Required(ErrorMessage = "El campo \"Porcentaje de descuento\"  no puede quedar vacío ")]
+
 
         public int PorcentajeDeDescuento { get; set; }
         [Column("MontoDescuento", TypeName = "money")]

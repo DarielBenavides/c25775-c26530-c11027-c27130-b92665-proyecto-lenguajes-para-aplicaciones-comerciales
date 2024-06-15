@@ -13,12 +13,18 @@ namespace PuestoDeVentas.Model
         public int Id { get; set; }
         public int Id_Venta { get; set; }
         public int Id_Inventario { get; set; }
+        [Required(ErrorMessage = "El campo \"Cantidad\"  no puede quedar vacío ")]
+
         public int Cantidad { get; set; }
         [Column(TypeName = "money")]
         public decimal Precio { get; set; }
         [Column(TypeName = "money")]
+        
+
         public decimal Monto { get; set; }
         [Column(TypeName = "money")]
+        [Required(ErrorMessage = "El campo \"Monto de descuento\"  no puede quedar vacío ")]
+        [RegularExpression(@"^\d+$", ErrorMessage = "El campo \"Monto de descuento\" debe ser un número entero válido.")]
         [Display(Name = "Monto de descuento")]
         public decimal MontoDesCuento { get; set; }
         [NotMapped]
