@@ -28,12 +28,15 @@ namespace PuestoDeVentas.Model
 
         public decimal TotalDeLaVenta { get; set; }
         [Column("SubTotal", TypeName ="money")]
-
+        [Display(Name = "Sub total")]
         public decimal SubTotal { get; set; }
         [Column("PorcentajeDesCuento")]
         [Display(Name = "Porcentaje de descuento")]
+
         public int PorcentajeDeDescuento { get; set; }
         [Column("MontoDescuento", TypeName = "money")]
+        [Display(Name = "Monto de descuento")]
+
         public decimal MontoDeDescuento { get; set; }
         [Column("Estado")]
         public EstadoDeVenta EstadoDeVenta { get; set; }

@@ -27,11 +27,11 @@ namespace PuestoDeVentas.Model
         [Display(Name = "La cantidad de Item")]
         public int CantidadDelItem { get; set; }
 
-        [RegularExpression(@"^\d+$", ErrorMessage = "El campo \"Precio\" debe ser un número entero válido.")]
+        [RegularExpression(@"^\d+(\.\d{1,2})?$", ErrorMessage = "El campo \"Precio\" debe ser un número decimal válido.")]
         [Column("Precio", TypeName = "money")]
         [Display(Name = "Precio")]
         [Required(ErrorMessage = "El campo \"Precio\" no puede quedar vacío ")]
-        [DisplayFormat(DataFormatString = "{0:C}", ApplyFormatInEditMode = true)]
+        [DisplayFormat(DataFormatString = "{0:C}", ApplyFormatInEditMode = false)]
         public decimal Precio { get; set; }
         [NotMapped]
         public string ModificadoPor { get; set; }

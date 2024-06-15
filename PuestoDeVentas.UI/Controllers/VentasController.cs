@@ -50,8 +50,8 @@ namespace PuestoDeVentas.UI.Controllers
 
             var detalleVenta = new Model.DetallesVenta
             {
-                IdInventario = inventario.Id,
-                IdVenta = venta.IdVentas
+                Id_Inventario = inventario.Id,
+                Id_Venta = venta.IdVentas
             };
 
             return View(detalleVenta);
@@ -63,7 +63,7 @@ namespace PuestoDeVentas.UI.Controllers
         {
             try
             {
-                var inventario = ElAdministradorInventario.ObtenerItemPorId(item.IdInventario);
+                var inventario = ElAdministradorInventario.ObtenerItemPorId(item.Id_Inventario);
                 var venta = ElAdministrador.ObtenerLaVenta((int)HttpContext.Session.GetInt32("NuevoIdVenta"));
 
                 if (inventario == null || venta == null)
@@ -80,7 +80,7 @@ namespace PuestoDeVentas.UI.Controllers
 
                 
                 item.Id = 0;
-                item.IdVenta = venta.IdVentas;
+                item.Id_Venta = venta.IdVentas;
                 item.Precio = inventario.Precio;
                 item.Monto = item.Cantidad * item.Precio;
 
@@ -180,7 +180,7 @@ namespace PuestoDeVentas.UI.Controllers
                 }
 
                 
-                var inventario = ElAdministradorInventario.ObtenerItemPorId(detalleVenta.IdInventario);
+                var inventario = ElAdministradorInventario.ObtenerItemPorId(detalleVenta.Id_Inventario);
                 if (inventario != null)
                 {
                     inventario.CantidadDelItem += detalleVenta.Cantidad;

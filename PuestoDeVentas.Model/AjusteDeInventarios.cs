@@ -16,7 +16,9 @@ namespace PuestoDeVentas.Model
 
 
         [ForeignKey("IdInventario")]
-        public int IdInventario { get; set;}
+        [Column("Id_Inventario")]
+
+        public int Id_Inventario { get; set;}
 
         [Required(ErrorMessage = "El campo \"Cantidad\" no puede quedar vacío")]
         [Display(Name = "Cantidad Actual")]

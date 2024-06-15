@@ -6,7 +6,9 @@ namespace PuestoDeVentas.Model
     public class Usuario
     {
         [Key]
-        public int IdUsuario { get; set; }
+        [Column("Id_Usuario")]
+
+        public int Id_Usuario { get; set; }
 
         [Column("NombreDelUsuario")]
         [Required(ErrorMessage = "El campo \"Nombre de usario\"  no puede quedar vacío ")]

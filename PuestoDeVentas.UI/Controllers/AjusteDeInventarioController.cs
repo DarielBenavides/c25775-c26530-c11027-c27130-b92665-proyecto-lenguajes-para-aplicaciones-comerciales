@@ -54,7 +54,7 @@ namespace PuestoDeVentas.UI.Controllers
             Model.AjusteDeInventarios ajuste= new Model.AjusteDeInventarios();
             
             ajuste.CantidadActual = inventario.CantidadDelItem;
-            ajuste.IdInventario = inventario.Id;
+            ajuste.Id_Inventario = inventario.Id;
 
             return View(ajuste);
         }

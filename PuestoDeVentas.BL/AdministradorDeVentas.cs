@@ -73,9 +73,10 @@ namespace PuestoDeVentas.BL
             ElContextoBD.VentaDetalles.Add(detalleVentas);
             ElContextoBD.SaveChanges();
 
-            Model.Ventas ventaAactualizar = ObtenerVentaPorId(detalleVentas.IdVenta);
+            Model.Ventas ventaAactualizar = ObtenerVentaPorId(detalleVentas.Id_Venta);
             ventaAactualizar.SubTotal += detalleVentas.Precio * detalleVentas.Cantidad;
             ventaAactualizar.MontoDeDescuento += detalleVentas.MontoDesCuento;
+            ventaAactualizar.TotalDeLaVenta += detalleVentas.MontoDesCuento - detalleVentas.Monto;
             ElContextoBD.Ventas.Update(ventaAactualizar);
             ElContextoBD.SaveChanges();
 
@@ -111,7 +112,7 @@ namespace PuestoDeVentas.BL
         public List<Model.DetallesVenta> ObtenerListaDeItemDeUnaVenta(int idVenta)
         {
             var lista = from item in ObtengaLaListaDeVentas()
-                        where item.IdVenta == idVenta
+                        where item.Id_Venta == idVenta
                         select item;
             return (List<Model.DetallesVenta>)lista.ToList();
         }
@@ -134,7 +135,7 @@ namespace PuestoDeVentas.BL
 
             ventaAterminar.EstadoDeVenta = Model.EstadoDeVenta.EstadoDeVentaTerminada;
             ventaAterminar.TipoDePago= venta.TipoDePago;
-            ventaAterminar.TotalDeLaVenta = ventaAterminar.SubTotal;
+            ventaAterminar.TotalDeLaVenta += venta.SubTotal-venta.MontoDeDescuento;
             ElContextoBD.Ventas.Update(ventaAterminar);
             ElContextoBD.SaveChanges();
 

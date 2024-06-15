@@ -19,7 +19,7 @@ namespace PuestoDeVentas.Model
 
         public TipoModificacionHistorico TipoDeModificacion { get; set; }
         
-        public int IdInventario {  get; set; } 
+        public int Id_Inventario {  get; set; } 
 
     }
 }

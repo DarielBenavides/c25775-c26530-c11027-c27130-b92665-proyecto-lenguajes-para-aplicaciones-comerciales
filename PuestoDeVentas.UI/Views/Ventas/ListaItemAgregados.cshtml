@@ -12,14 +12,9 @@
 <table class="table">
     <thead>
         <tr>
+            
             <th>
-                @Html.DisplayNameFor(model => model.Id)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.IdVenta)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.IdInventario)
+                @Html.DisplayNameFor(model => model.Id_Inventario)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Cantidad)
@@ -40,13 +35,7 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.Id)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.IdVenta)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.IdInventario)
+                @Html.DisplayFor(modelItem => item.Id_Inventario)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Cantidad)

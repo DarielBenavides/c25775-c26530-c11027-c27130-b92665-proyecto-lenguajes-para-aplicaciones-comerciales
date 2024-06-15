@@ -29,7 +29,7 @@ namespace PuestoDeVentas.BL
             historicoInventario.NombreDelUsuario = itemDelInventario.ModificadoPor;
             historicoInventario.FechaYHoraDelHistorico = DateTime.Now;
             historicoInventario.TipoDeModificacion = Model.TipoModificacionHistorico.TipoCreacion;
-            historicoInventario.IdInventario = itemDelInventario.Id;
+            historicoInventario.Id_Inventario = itemDelInventario.Id;
 
             ElContextoBD.HistoricoInventario.Add(historicoInventario);
             ElContextoBD.SaveChanges();
@@ -53,7 +53,7 @@ namespace PuestoDeVentas.BL
             historicoInventario.NombreDelUsuario = itemInventario.ModificadoPor;
             historicoInventario.FechaYHoraDelHistorico = DateTime.Now;
             historicoInventario.TipoDeModificacion = Model.TipoModificacionHistorico.TipoEdicion;
-            historicoInventario.IdInventario = itemInventario.Id;
+            historicoInventario.Id_Inventario = itemInventario.Id;
 
             ElContextoBD.HistoricoInventario.Add(historicoInventario);
             ElContextoBD.SaveChanges();
@@ -69,7 +69,7 @@ namespace PuestoDeVentas.BL
         public List<Model.HistoricoInventario> ObtengaElHistorialDeUnItem(int idInventario)
         {
             var lista = from itemInventario in ElContextoBD.HistoricoInventario
-                        where itemInventario.IdInventario == idInventario
+                        where itemInventario.Id_Inventario == idInventario
                         select itemInventario;
             return (List<Model.HistoricoInventario>)lista.ToList();
         }
@@ -78,7 +78,7 @@ namespace PuestoDeVentas.BL
         {
 
             var lista = from itemInventario in ElContextoBD.AjusteDeInventarios
-                        where itemInventario.IdInventario == idInventario
+                        where itemInventario.Id_Inventario == idInventario
                         select itemInventario;
             return (List<Model.AjusteDeInventarios>)lista.ToList();
 
@@ -101,7 +101,7 @@ namespace PuestoDeVentas.BL
 
         public void ActualiceLaCantidadDelItem( Model.AjusteDeInventarios ajusteInventarios)
         {
-            Model.Inventario inventario = ObtenerItemPorId(ajusteInventarios.IdInventario);
+            Model.Inventario inventario = ObtenerItemPorId(ajusteInventarios.Id_Inventario);
 
             if(ajusteInventarios.TipoDeAjuste == TipoAjuste.TipoAumento)
             {
@@ -118,7 +118,7 @@ namespace PuestoDeVentas.BL
 
         public bool SePuedeAjustar(Model.AjusteDeInventarios elAjuste)
         {
-            Model.Inventario elItemDeInventario = ObtenerItemPorId(elAjuste.IdInventario);
+            Model.Inventario elItemDeInventario = ObtenerItemPorId(elAjuste.Id_Inventario);
 
 
   

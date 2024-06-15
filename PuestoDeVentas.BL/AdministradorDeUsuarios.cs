@@ -101,7 +101,7 @@ namespace PuestoDeVentas.BL
             Model.BloqueoDeUsuarios nuevoBloqueo = new BloqueoDeUsuarios();
             Model.Usuario usuario = ElContextoBD.Usuarios.Where(item => item.NombreDelUsuario == nombreDeUsuario).FirstOrDefault();
 
-            nuevoBloqueo.IdUsuario = usuario.IdUsuario;
+            nuevoBloqueo.IdUsuario = usuario.Id_Usuario;
             nuevoBloqueo.FechaDeDesbloqueo = DateTime.Now.AddMinutes(10);
             ElContextoBD.BloqueoDeUsuarios.Add(nuevoBloqueo);
             ElContextoBD.SaveChanges();
@@ -111,7 +111,7 @@ namespace PuestoDeVentas.BL
         public void NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(string nombreDeUsuario)
         {
             Model.Usuario usuario = ObtenElUsuarioPorNombreDeUsuario(nombreDeUsuario);
-            Model.BloqueoDeUsuarios usuarioBloqueado = ElContextoBD.BloqueoDeUsuarios.Where(x => x.IdUsuario == usuario.IdUsuario).FirstOrDefault();
+            Model.BloqueoDeUsuarios usuarioBloqueado = ElContextoBD.BloqueoDeUsuarios.Where(x => x.IdUsuario == usuario.Id_Usuario).FirstOrDefault();
             DateTime fechaDeDesbloqueo = usuarioBloqueado.FechaDeDesbloqueo;
 
             SmtpClient notificacionDeIntentoDeBloqueoAUsuario = NotifiqueAlUsuario();
@@ -127,7 +127,7 @@ namespace PuestoDeVentas.BL
         }
         public void NotifiqueElBloqueoAlUsuario(Usuario usuario)
         {
-            Model.BloqueoDeUsuarios usuarioBloqueado = ElContextoBD.BloqueoDeUsuarios.Where(item => item.IdUsuario == usuario.IdUsuario).FirstOrDefault();
+            Model.BloqueoDeUsuarios usuarioBloqueado = ElContextoBD.BloqueoDeUsuarios.Where(item => item.IdUsuario == usuario.Id_Usuario).FirstOrDefault();
 
 
             SmtpClient notificacionDeIntentoDeBloqueoAUsuario = NotifiqueAlUsuario();
@@ -151,7 +151,7 @@ namespace PuestoDeVentas.BL
                 {
                     return false;
                 }
-                int usuarioId = usuario.IdUsuario;
+                int usuarioId = usuario.Id_Usuario;
                 return ElContextoBD.BloqueoDeUsuarios.Any(x => x.FechaDeDesbloqueo > DateTime.Now && x.IdUsuario == usuarioId);
             }
         }
@@ -169,7 +169,7 @@ namespace PuestoDeVentas.BL
 
         public void ElimineElBloqueoDelUsuario(Usuario usuario)
         {
-            var bloqueo = ElContextoBD.BloqueoDeUsuarios.FirstOrDefault(item => item.IdUsuario == usuario.IdUsuario);
+            var bloqueo = ElContextoBD.BloqueoDeUsuarios.FirstOrDefault(item => item.IdUsuario == usuario.Id_Usuario);
 
             if (bloqueo != null)
             {

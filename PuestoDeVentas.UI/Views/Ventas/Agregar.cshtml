@@ -22,8 +22,8 @@
     <div class="col-md-4">
         <form asp-action="Agregar">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            <input type="hidden" asp-for="IdVenta" />
-            <input type="hidden" asp-for="IdInventario" />
+            <input type="hidden" asp-for="Id_Venta" />
+            <input type="hidden" asp-for="Id_Inventario" />
 
             <div class="form-group">
                 <label asp-for="Cantidad" class="control-label"></label>
@@ -43,7 +43,7 @@
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index">Cancelar</a>
 </div>
 
 @section Scripts {
