@@ -9,13 +9,19 @@ namespace PuestoDeVentas.BL
 {
     public interface IAdministradorDeVentas
     {
-        void RegistrarVenta(string nombreCliente, int usuarioId, int aperturaCajaId, List<Tuple<int, int>> items);
-        void EliminarItemDeVenta(int ventaId, int inventarioId);
-        void AplicarDescuento(int ventaId, int porcentajeDescuento);
-        void TerminarVenta(int ventaId, TipoPago tipoPago);
-        int ObtenerUsuarioLogueado();
-        int ObtenerAperturaCaja();
-        void AgregarItemDeInventario(Model.Inventario item);
+        void RegistraVenta(Model.Ventas venta, string user);
+        Model.AperturasCaja ObtenLaCajaDelUsuario(string user);
+        void ApregarElItemAVenta(Model.DetallesVenta detalleVentas);
+        Model.Ventas ObtenerLaVenta(int id);
+        List<Model.DetallesVenta> ObtenerListaDeItemDeUnaVenta(int idVenta);
+        List<Model.DetallesVenta> ObtengaLaListaDeVentas();
+        List<Model.Ventas> ObtengaLaListaTotalDeVentas();
+        void TerminarVenta(Model.Ventas venta, int id);
+        Model.Ventas ObtenerVentaPorId(int Id);
+        Model.DetallesVenta ObtenerDetalleVentaPorId(int Id);
+        void EliminarItemDeVenta(int id);
+
+
 
     }
 }

@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
 using System.Data.SqlTypes;
 using System.Linq;
 using System.Text;
@@ -9,17 +11,35 @@ namespace PuestoDeVentas.Model
 {
     public class Ventas
     {
-        public int Id_Ventas {  get; set; }
-        public string elNombreDelCliente { get; set; }
-        public DateTime laFechaDeLaVenta { get; set; }
-        public TipoPago elTipoDePago { get; set; }
-        
-        public double elTotalDeLaVenta { get; set; }
-        public double elSubTotal { get; set; }
-        public int elPorcentajeDeDescuento { get; set; }
-        public double elMontoDeDescuento { get; set; }
-        public EstadoDeVenta elEstadoDeVenta { get; set; }
+        [Key]
+        [Column("Id")]
+        public int Id_Ventas { get; set; }
+        [Column("NombreCliente")]
+        public string NombreCliente { get; set; }
+        [Column("Fecha")]
 
+        public DateTime laFechaDeLaVenta { get; set; }
+        [Column("TipoDePago")]
+
+        public TipoPago elTipoDePago { get; set; }
+
+        [Column("Total", TypeName = "money")]
+
+        public decimal elTotalDeLaVenta { get; set; }
+        [Column("SubTotal", TypeName ="money")]
+
+        public decimal elSubTotal { get; set; }
+        [Column("PorcentajeDesCuento")]
+
+        public int elPorcentajeDeDescuento { get; set; }
+        [Column("MontoDescuento", TypeName = "money")]
+
+        public decimal elMontoDeDescuento { get; set; }
+        [Column("Estado")]
+
+        public EstadoDeVenta elEstadoDeVenta { get; set; }
+        public int IdAperturaDeCaja { get; set; }
+       
 
     }
 }

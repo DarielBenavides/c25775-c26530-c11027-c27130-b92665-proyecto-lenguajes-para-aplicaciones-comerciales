@@ -19,5 +19,6 @@ namespace PuestoDeVentas.BL
         public void ActualiceLaCantidadDelItem(Model.AjusteDeInventarios elAjuste);
         public bool SePuedeAjustar(Model.AjusteDeInventarios elAjuste);
         public Model.AjusteDeInventarios ObtenerAjustePorId(int Id);
+        void ActualizarInventario(Model.Inventario inventario);
     }
 }

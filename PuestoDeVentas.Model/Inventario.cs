@@ -32,7 +32,7 @@ namespace PuestoDeVentas.Model
         [Display(Name = "Precio")]
         [Required(ErrorMessage = "El campo \"Precio\" no puede quedar vacío ")]
         [DisplayFormat(DataFormatString = "{0:C}", ApplyFormatInEditMode = true)]
-        public double Precio { get; set; }
+        public decimal Precio { get; set; }
         [NotMapped]
         public string ModificadoPor { get; set; }
         public Inventario()

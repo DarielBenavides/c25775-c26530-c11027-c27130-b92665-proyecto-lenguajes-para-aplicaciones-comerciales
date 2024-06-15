@@ -13,6 +13,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeUsuarios, PuestoDeVentas.BL.AdministradorDeUsuarios>();
 builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeInventarios, PuestoDeVentas.BL.AdministradorDeInventarios>();
 builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeCajas, PuestoDeVentas.BL.AdministradorDeCajas>();
+builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeVentas, PuestoDeVentas.BL.AdministradorDeVentas>();
 
 builder.Services.AddSession(options =>
 {

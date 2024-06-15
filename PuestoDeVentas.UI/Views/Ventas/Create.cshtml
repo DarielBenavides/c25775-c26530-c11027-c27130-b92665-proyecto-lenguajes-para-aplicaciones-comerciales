@@ -7,26 +7,33 @@
 <h1>Create</h1>
 
 <h4>Ventas</h4>
+@{
+    var errorMessage = TempData["ErrorMessage"] as string;
+}
+
+@if (!string.IsNullOrEmpty(errorMessage))
+{
+    <div class="alert alert-danger">
+        @errorMessage
+    </div>
+}
 <hr />
 <div class="row">
     <div class="col-md-4">
         <form asp-action="Create">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
             <div class="form-group">
-                <label asp-for="elNombreDelCliente" class="control-label"></label>
-                <input asp-for="elNombreDelCliente" class="form-control" />
-                <span asp-validation-for="elNombreDelCliente" class="text-danger"></span>
+                <label asp-for="NombreCliente" class="control-label"></label>
+                <input asp-for="NombreCliente" class="form-control" />
+                <span asp-validation-for="NombreCliente" class="text-danger"></span>
             </div>
-            <div class="form-group" id="items-container">
-                
-                <div class="form-group item">
-                    <input type="number" class="form-control" name="items[0].Item1" placeholder="Id de Inventario" />
-                    <input type="number" class="form-control" name="items[0].Item2" placeholder="Cantidad" />
-                    <button type="button" class="btn btn-danger eliminar-item">Eliminar</button>
-                </div>
-                
+            <div class="form-group">
+                <label asp-for="elPorcentajeDeDescuento" class="control-label"></label>
+                <input asp-for="elPorcentajeDeDescuento" class="form-control" />
+                <span asp-validation-for="elPorcentajeDeDescuento" class="text-danger"></span>
             </div>
-            <button type="button" class="btn btn-success" id="agregar-item">Agregar Ítem</button>
+
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
             </div>
@@ -34,33 +41,9 @@
     </div>
 </div>
 
-<div>
-    <a asp-action="Index">Back to List</a>
-</div>
 
 @section Scripts {
     @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
     }
-
-    <script>
-        $(document).ready(function () {
-            var index = 1;
-
-            $('#agregar-item').click(function () {
-                var newItem = `<div class="form-group item">
-                                            <input type="number" class="form-control" name="items[${index}].Item1" placeholder="Id de Inventario" />
-                                            <input type="number" class="form-control" name="items[${index}].Item2" placeholder="Cantidad" />
-                                            <button type="button" class="btn btn-danger eliminar-item">Eliminar</button>
-                                        </div>`;
-                $('#items-container').append(newItem);
-                index++;
-            });
-
-            $('#items-container').on('click', '.eliminar-item', function () {
-                $(this).closest('.item').remove();
-            });
-        });
-    </script>
 }
-

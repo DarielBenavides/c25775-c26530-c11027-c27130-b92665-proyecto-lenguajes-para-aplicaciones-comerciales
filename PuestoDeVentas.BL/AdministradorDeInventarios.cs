@@ -65,6 +65,7 @@ namespace PuestoDeVentas.BL
             resultado = ElContextoBD.Inventarios.Find(Id);
             return resultado;
         }
+
         public List<Model.HistoricoInventario> ObtengaElHistorialDeUnItem(int id_Inventario)
         {
             var lista = from item in ElContextoBD.HistoricoInventario
@@ -91,6 +92,11 @@ namespace PuestoDeVentas.BL
             ElContextoBD.SaveChanges();
             ActualiceLaCantidadDelItem(elAjuste);
 
+        }
+        public void ActualizarInventario(Model.Inventario inventario)
+        {
+            ElContextoBD.Inventarios.Update(inventario);
+            ElContextoBD.SaveChanges();
         }
 
         public void ActualiceLaCantidadDelItem( Model.AjusteDeInventarios elAjuste)

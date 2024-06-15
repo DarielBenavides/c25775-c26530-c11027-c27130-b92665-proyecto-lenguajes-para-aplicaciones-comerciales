@@ -10,18 +10,17 @@ namespace PuestoDeVentas.Model
 {
     public class DetallesVenta
     {
-        [Key]
         public int Id { get; set; }
-
-        [ForeignKey("Venta")]
-        public int VentaId { get; set; }
-        public Ventas Venta { get; set; }
-
-        [ForeignKey("Inventario")]
-        public int InventarioId { get; set; }
-        public Inventario Inventario { get; set; }
-
+        public int Id_Venta { get; set; }
+        public int Id_Inventario { get; set; }
         public int Cantidad { get; set; }
-        public double SubTotal { get; set; }
+        [Column(TypeName = "money")]
+        public decimal Precio { get; set; }
+        [Column(TypeName = "money")]
+        public decimal Monto { get; set; }
+        [Column(TypeName = "money")]
+        public decimal MontoDesCuento { get; set; }
+        [NotMapped]
+        public string nombreCliente { get; set; }
     }
 }

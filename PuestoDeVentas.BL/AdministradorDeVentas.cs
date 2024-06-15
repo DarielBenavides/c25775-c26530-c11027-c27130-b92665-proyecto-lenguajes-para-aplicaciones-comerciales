@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using PuestoDeVentas.DA;
 using PuestoDeVentas.Model;
 using System;
@@ -10,163 +11,149 @@ using System.Threading.Tasks;
 
 namespace PuestoDeVentas.BL
 {
-    public class AdministradorDeVentas:IAdministradorDeVentas
+    public class AdministradorDeVentas : IAdministradorDeVentas
     {
 
-        private readonly PuestoDeVentas.DA.DBContexto ElContextoBD;
+
+        private PuestoDeVentas.DA.DBContexto ElContextoBD;
 
         public AdministradorDeVentas(PuestoDeVentas.DA.DBContexto contexto)
         {
             ElContextoBD = contexto;
         }
-
-        public void RegistrarVenta(string nombreCliente, int usuarioId, int aperturaCajaId, List<Tuple<int, int>> items)
+        public List<Model.AperturasCaja> ObtengaLaListaDeCajas()
         {
-            var aperturaDeCaja = ElContextoBD.AperturasDeCaja.FirstOrDefault(a => a.Id == aperturaCajaId && a.Id == usuarioId && a.elEstadoDeLaCaja == EstadoDeAperturaCaja.elEstadoAbierto);
-            if (aperturaDeCaja == null)
-            {
-                throw new InvalidOperationException("No hay una apertura de caja abierta para este usuario.");
-            }
-
-            var venta = new Ventas
-            {
-                elNombreDelCliente = nombreCliente,
-                laFechaDeLaVenta = DateTime.Now,
-                elTotalDeLaVenta = 0, 
-                elSubTotal = 0,
-                elPorcentajeDeDescuento = 0,
-                elMontoDeDescuento = 0,
-                elEstadoDeVenta = EstadoDeVenta.elEstadoDeVentaProceso 
-            };
-
-            ElContextoBD.Ventas.Add(venta);
-            ElContextoBD.SaveChanges();
-
-            double subtotal = 0;
-
-            foreach (var item in items)
-            {
-                int inventarioId = item.Item1;
-                int cantidad = item.Item2;
-
-                var inventario = ElContextoBD.Inventarios.FirstOrDefault(i => i.Id == inventarioId);
-                if (inventario == null || inventario.laCantidadDelItem < cantidad)
-                {
-                    throw new InvalidOperationException("Item de inventario no disponible o cantidad insuficiente.");
-                }
-
-                var detalleVenta = new DetallesVenta
-                {
-                    VentaId = venta.Id_Ventas,
-                    InventarioId = inventarioId,
-                    Cantidad = cantidad,
-                    SubTotal = inventario.Precio * cantidad
-                };
-
-                ElContextoBD.DetallesVenta.Add(detalleVenta);
-                subtotal += detalleVenta.SubTotal;
-            }
-
-            venta.elSubTotal = subtotal;
-            venta.elTotalDeLaVenta = subtotal; 
-            ElContextoBD.SaveChanges();
+            var resultado = from c in ElContextoBD.AperturasDeCaja select c;
+            return resultado.ToList();
         }
 
-        public void EliminarItemDeVenta(int ventaId, int inventarioId)
+        public List<Model.Ventas> ObtengaLaListaTotalDeVentas()
         {
-            var venta = ElContextoBD.Ventas.FirstOrDefault(v => v.Id_Ventas == ventaId);
-            if (venta == null)
+            var resultado = from c in ElContextoBD.Ventas select c;
+            return resultado.ToList();
+        }
+        public List<Model.AperturasCaja> ObtengaLaListaDeCajasAbiertas(string username)
+        {
+            var lista = from item in ObtengaLaListaDeCajas()
+                        where item.elEstadoDeLaCaja == Model.EstadoDeAperturaCaja.elEstadoAbierto
+                        && item.UserId == username
+                        select item;
+            return (List<Model.AperturasCaja>)lista.ToList();
+        }
+        public bool PuedeRealizarVentas(string user)
+        {
+            if (ObtengaLaListaDeCajasAbiertas(user) != null)
             {
-                throw new InvalidOperationException("Venta no encontrada.");
+                return true;
+            }
+            return false;
+        }
+        public Model.AperturasCaja ObtenLaCajaDelUsuario(string user)
+        {
+            Model.AperturasCaja caja;
+            caja = ElContextoBD.AperturasDeCaja
+                .Where(u => u.elEstadoDeLaCaja == Model.EstadoDeAperturaCaja.elEstadoAbierto && u.UserId == user)
+                .FirstOrDefault();
+            return caja;
+        }
+        public Model.Inventario ObtenerItemPorId(int Id)
+        {
+            Model.Inventario resultado;
+            resultado = ElContextoBD.Inventarios.Find(Id);
+            return resultado;
+        }
+        public Model.Ventas ObtenerLaVenta(int id)
+        {
+            Model.Ventas ventas;
+            ventas = ElContextoBD.Ventas.Where(u => u.Id_Ventas == id && u.elEstadoDeVenta == EstadoDeVenta.elEstadoDeVentaProceso).FirstOrDefault();
+            return ventas;
+        }
+        public void ApregarElItemAVenta(Model.DetallesVenta detalleVentas)
+        {
+
+            ElContextoBD.VentaDetalles.Add(detalleVentas);
+            ElContextoBD.SaveChanges();
+
+            Model.Ventas ventaAactualizar = ObtenerVentaPorId(detalleVentas.Id_Venta);
+            ventaAactualizar.elSubTotal += detalleVentas.Precio * detalleVentas.Cantidad;
+            ventaAactualizar.elMontoDeDescuento += detalleVentas.MontoDesCuento;
+            ElContextoBD.Ventas.Update(ventaAactualizar);
+            ElContextoBD.SaveChanges();
+
+
+        }
+        public void RegistraVenta(Model.Ventas venta, string user)
+        {
+            Model.AperturasCaja caja = ObtenLaCajaDelUsuario(user);
+            if (caja != null)
+            {
+                venta.laFechaDeLaVenta = DateTime.Now;
+                venta.IdAperturaDeCaja = caja.Id;
+                venta.elEstadoDeVenta = Model.EstadoDeVenta.elEstadoDeVentaProceso;
+                venta.elMontoDeDescuento = 0;
+                venta.elTotalDeLaVenta = 0;
+                venta.elSubTotal = 0;
+                venta.elTipoDePago = 0;
+                ElContextoBD.Ventas.Add(venta);
+                ElContextoBD.SaveChanges();
+            }
+            else
+            {
+                throw new Exception("No puede inicar una venta porque no tiene una caja abierta.");
             }
 
-            var detalleVenta = ElContextoBD.DetallesVenta.FirstOrDefault(d => d.VentaId == ventaId && d.InventarioId == inventarioId);
+
+        }
+        public List<Model.DetallesVenta> ObtengaLaListaDeVentas()
+        {
+            var resultado = from c in ElContextoBD.VentaDetalles select c;
+            return resultado.ToList();
+        }
+        public List<Model.DetallesVenta> ObtenerListaDeItemDeUnaVenta(int idVenta)
+        {
+            var lista = from item in ObtengaLaListaDeVentas()
+                        where item.Id_Venta == idVenta
+                        select item;
+            return (List<Model.DetallesVenta>)lista.ToList();
+        }
+        public Model.Ventas ObtenerVentaPorId(int Id)
+        {
+            Model.Ventas resultado;
+            resultado = ElContextoBD.Ventas.Find(Id);
+            return resultado;
+        }
+        public Model.DetallesVenta ObtenerDetalleVentaPorId(int Id)
+        {
+            Model.DetallesVenta resultado;
+            resultado = ElContextoBD.VentaDetalles.Find(Id);
+            return resultado;
+        }
+        public void TerminarVenta(Model.Ventas venta, int id)
+        {
+
+            Model.Ventas ventaAterminar = ObtenerVentaPorId(id);
+
+            ventaAterminar.elEstadoDeVenta = Model.EstadoDeVenta.elEstadoDeVentaTerminada;
+            ventaAterminar.elTipoDePago= venta.elTipoDePago;
+            ventaAterminar.elTotalDeLaVenta = ventaAterminar.elSubTotal;
+            ElContextoBD.Ventas.Update(ventaAterminar);
+            ElContextoBD.SaveChanges();
+
+        }
+        public void EliminarItemDeVenta(int id)
+        {
+            
+            var detalleVenta = ElContextoBD.VentaDetalles.SingleOrDefault(dv => dv.Id == id);
             if (detalleVenta == null)
             {
-                throw new InvalidOperationException("Item de inventario no encontrado en la venta.");
+                throw new Exception("No se pudo encontrar el ítem de venta.");
             }
 
-            venta.elSubTotal -= detalleVenta.SubTotal;
-            venta.elTotalDeLaVenta = venta.elSubTotal - venta.elMontoDeDescuento;
-
-            ElContextoBD.DetallesVenta.Remove(detalleVenta);
-            ElContextoBD.SaveChanges();
-        }
-
-        public void AplicarDescuento(int ventaId, int porcentajeDescuento)
-        {
-            var venta = ElContextoBD.Ventas.FirstOrDefault(v => v.Id_Ventas == ventaId);
-            if (venta == null)
-            {
-                throw new InvalidOperationException("Venta no encontrada.");
-            }
-
-            venta.elPorcentajeDeDescuento = porcentajeDescuento;
-            venta.elMontoDeDescuento = venta.elSubTotal * (porcentajeDescuento / 100.0);
-            venta.elTotalDeLaVenta = venta.elSubTotal - venta.elMontoDeDescuento;
+            ElContextoBD.VentaDetalles.Remove(detalleVenta);
 
             ElContextoBD.SaveChanges();
         }
 
-        public void TerminarVenta(int ventaId, TipoPago tipoDePago)
-        {
-            var venta = ElContextoBD.Ventas.FirstOrDefault(v => v.Id_Ventas == ventaId);
-            if (venta == null)
-            {
-                throw new InvalidOperationException("Venta no encontrada.");
-            }
-
-            if (venta.elEstadoDeVenta != EstadoDeVenta.elEstadoDeVentaProceso)
-            {
-                throw new InvalidOperationException("La venta ya está terminada o en un estado no válido para terminar.");
-            }
-
-            // Actualizar el inventario
-            var detallesVenta = ElContextoBD.DetallesVenta.Where(d => d.VentaId == ventaId).ToList();
-            foreach (var detalle in detallesVenta)
-            {
-                var inventario = ElContextoBD.Inventarios.FirstOrDefault(i => i.Id == detalle.InventarioId);
-                if (inventario != null)
-                {
-                    inventario.laCantidadDelItem -= detalle.Cantidad;
-                }
-            }
-
-            venta.elEstadoDeVenta = EstadoDeVenta.elEstadoDeVentaTerminada;
-            venta.elTipoDePago = tipoDePago;
-
-            ElContextoBD.SaveChanges();
-        }
-
-        public int ObtenerUsuarioLogueado()
-        {
-            var userName = "UsuarioId"; 
-
-            var usuario = ElContextoBD.Usuarios.FirstOrDefault(u => u.elNombreDelUsuario == userName);
-            if (usuario == null)
-            {
-                throw new InvalidOperationException("El usuario logueado no existe en la base de datos.");
-            }
-
-            return usuario.Id_Usuario;
-        }
-
-        public int ObtenerAperturaCaja()
-        {
-            int userId = ObtenerUsuarioLogueado();
-            var aperturaDeCaja = ElContextoBD.AperturasDeCaja.FirstOrDefault(a => a.Id == userId && a.elEstadoDeLaCaja == EstadoDeAperturaCaja.elEstadoAbierto);
-            if (aperturaDeCaja != null)
-            {
-                return aperturaDeCaja.Id;
-            }
-            throw new InvalidOperationException("No hay una apertura de caja abierta para este usuario.");
-        }
-
-        public void AgregarItemDeInventario(Model.Inventario item)
-        {
-            ElContextoBD.Inventarios.Add(item);
-            ElContextoBD.SaveChanges();
-        }
 
     }
 }

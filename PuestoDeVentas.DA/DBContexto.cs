@@ -15,7 +15,7 @@ namespace PuestoDeVentas.DA
         public DbSet<PuestoDeVentas.Model.Ventas> Ventas { get; set; }
         public DbSet<PuestoDeVentas.Model.AperturasCaja> AperturasDeCaja { get; set; }
         public DbSet<PuestoDeVentas.Model.AjusteDeInventarios> AjusteDeInventarios { get; set; }
-        public DbSet<PuestoDeVentas.Model.DetallesVenta> DetallesVenta { get; set; }
+        public DbSet<PuestoDeVentas.Model.DetallesVenta> VentaDetalles { get; set; }
 
     }
 }
