@@ -76,7 +76,7 @@ namespace PuestoDeVentas.BL
             Model.Ventas ventaAactualizar = ObtenerVentaPorId(detalleVentas.Id_Venta);
             ventaAactualizar.SubTotal += detalleVentas.Precio * detalleVentas.Cantidad;
             ventaAactualizar.MontoDeDescuento += detalleVentas.MontoDesCuento;
-            ventaAactualizar.TotalDeLaVenta += detalleVentas.MontoDesCuento - detalleVentas.Monto;
+            ventaAactualizar.TotalDeLaVenta += detalleVentas.Monto- detalleVentas.MontoDesCuento;
             ElContextoBD.Ventas.Update(ventaAactualizar);
             ElContextoBD.SaveChanges();
 
