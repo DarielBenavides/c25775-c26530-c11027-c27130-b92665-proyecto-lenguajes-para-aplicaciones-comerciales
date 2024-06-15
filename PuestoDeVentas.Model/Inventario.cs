@@ -17,15 +17,15 @@ namespace PuestoDeVentas.Model
         [Column("Nombre")]
         [Display(Name = "Nombre")]
         [Required(ErrorMessage = "El campo \"Nombre\" no puede quedar vacío ")]
-        public string elNombreDelItem { get; set; }
+        public string NombreDelItem { get; set; }
 
         [Column("Categoria")]
         [Display(Name = "Categoria")]
-        public CategoriaItem laCategoriaDelItem { get; set; }
+        public CategoriaItem CategoriaDelItem { get; set; }
 
         [Column("Cantidad")]
         [Display(Name = "La cantidad de Item")]
-        public int laCantidadDelItem { get; set; }
+        public int CantidadDelItem { get; set; }
 
         [RegularExpression(@"^\d+$", ErrorMessage = "El campo \"Precio\" debe ser un número entero válido.")]
         [Column("Precio", TypeName = "money")]

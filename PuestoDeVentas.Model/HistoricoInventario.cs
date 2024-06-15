@@ -11,15 +11,15 @@ namespace PuestoDeVentas.Model
     {
         public int Id { get; set; }
         [Column("NombreDeUsuario")]
-        public string elNombreDelUsuario { get; set; }
+        public string NombreDelUsuario { get; set; }
         [Column("FechaDeCreacion")]
 
-        public DateTime laFechaYHoraDelHistorico { get; set; }
+        public DateTime FechaYHoraDelHistorico { get; set; }
         [Column("Indicador")]
 
-        public TipoModificacionHistorico elTipoDeModificacion { get; set; }
+        public TipoModificacionHistorico TipoDeModificacion { get; set; }
         
-        public int Id_Inventario {  get; set; } 
+        public int IdInventario {  get; set; } 
 
     }
 }

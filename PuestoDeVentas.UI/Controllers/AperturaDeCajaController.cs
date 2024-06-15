@@ -13,7 +13,6 @@ namespace PuestoDeVentas.UI.Controllers
         {
             ElAdministrador = administrador;
         }
-        // GET: AperturaDeCajaController
         [Authorize]
         public ActionResult Index()
         {
@@ -24,16 +23,10 @@ namespace PuestoDeVentas.UI.Controllers
             List<Model.AperturasCaja> lista;
             lista = ElAdministrador.ObtengaLaListaDeCajasAbiertas(nombreDeUsuario);
             return View(lista);
-            
+
         }
 
-        // GET: AperturaDeCajaController/Details/5
-        public ActionResult Details(int id)
-        {
-            return View();
-        }
-
-        // GET: AperturaDeCajaController/Create
+        
         [Authorize]
         public ActionResult Create()
         {
@@ -41,7 +34,6 @@ namespace PuestoDeVentas.UI.Controllers
             return View();
         }
 
-        // POST: AperturaDeCajaController/Create
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -65,17 +57,14 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
 
-        // GET: AperturaDeCajaController/Edit/5
         [Authorize]
         public ActionResult Edit(int id)
         {
-            
+
 
             return View();
 
         }
-
-        // POST: AperturaDeCajaController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(Model.AperturasCaja caja)
@@ -95,26 +84,6 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
-        // GET: AperturaDeCajaController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
 
-        // POST: AperturaDeCajaController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
-    
-}
+    }
 }

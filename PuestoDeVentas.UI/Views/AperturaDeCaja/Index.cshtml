@@ -16,9 +16,9 @@
 <table class="table">
     <thead>
         <tr>
-            
+
             <th>
-                @Html.DisplayNameFor(model => model.laFechaDeInicio)
+                @Html.DisplayNameFor(model => model.FechaDeInicio)
             </th>
             <th>
                 Efectivo
@@ -33,30 +33,31 @@
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
-        <tr>
-          
-            <td>
-                @Html.DisplayFor(modelItem => item.laFechaDeInicio)
-            </td>
-            <td>
-               0
-            </td>
-            <td>
-              0
-            </td>
-            <td>
-                0
-            </td>
-            <td>
-                    @if (item.elEstadoDeLaCaja == PuestoDeVentas.Model.EstadoDeAperturaCaja.elEstadoAbierto)
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @Html.DisplayFor(modelItem => item.FechaDeInicio)
+                </td>
+                <td>
+                    0
+                </td>
+                <td>
+                    0
+                </td>
+                <td>
+                    0
+                </td>
+                <td>
+                    @if (item.EstadoDeLaCaja == PuestoDeVentas.Model.EstadoDeAperturaCaja.EstadoAbierto)
                     {
                         @Html.ActionLink("Cerrar caja", "Edit", new { id = item.Id })
 
                     }
-            
-            </td>
-        </tr>
-}
+
+                </td>
+            </tr>
+        }
     </tbody>
 </table>

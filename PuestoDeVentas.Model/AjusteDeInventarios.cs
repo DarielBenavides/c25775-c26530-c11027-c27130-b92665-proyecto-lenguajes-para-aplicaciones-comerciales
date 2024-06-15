@@ -12,31 +12,31 @@ namespace PuestoDeVentas.Model
     {
         [Key]
         [Column("Id")]
-        public int Id_AjusteInventarios { get; set; }
+        public int IdAjusteInventarios { get; set; }
 
 
-        [ForeignKey("Id_Inventario")]
-        public int Id_Inventario { get; set;}
+        [ForeignKey("IdInventario")]
+        public int IdInventario { get; set;}
 
-
+        [Required(ErrorMessage = "El campo \"Cantidad\" no puede quedar vacío")]
         [Display(Name = "Cantidad Actual")]
         [Column("CantidadActual")]
-        public int laCantidadActual { get; set;}
+        public int CantidadActual { get; set;}
 
         [Display(Name = "Nuevo Ajuste")]
         [Column("Ajuste")]
         [RegularExpression(@"^\d+$", ErrorMessage = "El campo \"Nuevo Ajuste\" debe ser un número entero válido.")]
         [Required(ErrorMessage = "El campo \"Nuevo Ajuste\" no puede quedar vacío ")]
-        public int elAjuste {  get; set; }
+        public int Ajuste {  get; set; }
 
         [Column("Tipo")]
         [Display(Name = "Tipo de Ajuste")]
-        public TipoAjuste elTipoDeAjuste { get; set; }
+        public TipoAjuste TipoDeAjuste { get; set; }
 
         [Column("Observaciones")]
         [Display(Name = "Observaciones")]
         [Required(ErrorMessage = "El campo \"Observaciones\" no puede quedar vacío ")]
-        public string lasObservaciones { get; set; }
+        public string Observaciones { get; set; }
 
 
         [Display(Name = "Nombre de usuario")]
@@ -44,7 +44,7 @@ namespace PuestoDeVentas.Model
         public string UserId { get; set; }
         [Display(Name = "Fecha del ajuste")]
         [Column("Fecha")]
-        public DateTime laFechaDelAjusteDeInventarios { get; set; }
+        public DateTime FechaDelAjusteDeInventarios { get; set; }
 
         public AjusteDeInventarios() { 
         

@@ -13,31 +13,30 @@ namespace PuestoDeVentas.Model
     {
         [Key]
         [Column("Id")]
-        public int Id_Ventas { get; set; }
+        public int IdVentas { get; set; }
         [Column("NombreCliente")]
+        [Display(Name = "Nombre del cliente")]
         public string NombreCliente { get; set; }
         [Column("Fecha")]
 
-        public DateTime laFechaDeLaVenta { get; set; }
+        public DateTime FechaDeLaVenta { get; set; }
         [Column("TipoDePago")]
 
-        public TipoPago elTipoDePago { get; set; }
+        public TipoPago TipoDePago { get; set; }
 
         [Column("Total", TypeName = "money")]
 
-        public decimal elTotalDeLaVenta { get; set; }
+        public decimal TotalDeLaVenta { get; set; }
         [Column("SubTotal", TypeName ="money")]
 
-        public decimal elSubTotal { get; set; }
+        public decimal SubTotal { get; set; }
         [Column("PorcentajeDesCuento")]
-
-        public int elPorcentajeDeDescuento { get; set; }
+        [Display(Name = "Porcentaje de descuento")]
+        public int PorcentajeDeDescuento { get; set; }
         [Column("MontoDescuento", TypeName = "money")]
-
-        public decimal elMontoDeDescuento { get; set; }
+        public decimal MontoDeDescuento { get; set; }
         [Column("Estado")]
-
-        public EstadoDeVenta elEstadoDeVenta { get; set; }
+        public EstadoDeVenta EstadoDeVenta { get; set; }
         public int IdAperturaDeCaja { get; set; }
        
 

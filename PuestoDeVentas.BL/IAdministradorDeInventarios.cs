@@ -8,7 +8,6 @@ namespace PuestoDeVentas.BL
 {
     public interface IAdministradorDeInventarios
     {
-        //Declaracion de los metodos de AdministradorDeInventarios
         List<Model.Inventario> ObtengaElInventario();
         void AgregueElItem(Model.Inventario item);
         void EditeElItem(Model.Inventario item);

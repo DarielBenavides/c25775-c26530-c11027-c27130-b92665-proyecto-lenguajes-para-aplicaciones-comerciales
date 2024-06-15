@@ -20,80 +20,79 @@ namespace PuestoDeVentas.UI.Controllers
             ElAdministrador = administrador;
         }
 
-        // GET: UsuariosController
         public ActionResult Index()
         {
             return View();
         }
 
         [HttpGet]
-        public IActionResult LoginGoogle(string returnUrl = "Home/Index")
+        public IActionResult LoginGoogle(string devolverURL = "Home/Index")
         {
-            var properties = new AuthenticationProperties
+            var propiedades = new AuthenticationProperties
             {
-                RedirectUri = Url.Action("ExternalLoginCallback", "Usuarios", new { ReturnUrl = returnUrl })
+                RedirectUri = Url.Action("ExternalLoginCallback", "Usuarios", new { ReturnUrl = devolverURL })
             };
-            return Challenge(properties, GoogleDefaults.AuthenticationScheme);
+            return Challenge(propiedades, GoogleDefaults.AuthenticationScheme);
         }
 
         [HttpGet]
-        public async Task<IActionResult> ExternalLoginCallback(string returnUrl = "/Home/Index")
+        public async Task<IActionResult> ExternalLoginCallback(string devolverURL = "/Home/Index")
         {
-            var authenticateResult = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-            if (!authenticateResult.Succeeded)
+            var resultadoDeAutenticacion = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            if (!resultadoDeAutenticacion.Succeeded)
             {
                 return RedirectToAction("Login");
             }
 
-            var claimsIdentity = authenticateResult.Principal.Identity as ClaimsIdentity;
-            var userName = claimsIdentity.FindFirst(ClaimTypes.Name)?.Value;
+            var identidad = resultadoDeAutenticacion.Principal.Identity as ClaimsIdentity;
+            var nombreDeUsuario = identidad.FindFirst(ClaimTypes.Name)?.Value;
 
-            HttpContext.Session.SetString("Username", userName);
+            HttpContext.Session.SetString("Username", nombreDeUsuario);
 
-            return LocalRedirect(returnUrl);
+            return LocalRedirect(devolverURL);
         }
-        public ActionResult InicioDeSesionConFacebook(string code)
+        public ActionResult InicioDeSesionConFacebook(string codigo)
         {
 
-            var fb = new FacebookClient();
-            dynamic result = fb.Get("/oauth/access_token", new
+            var facebook = new FacebookClient();
+            dynamic result = facebook.Get("/oauth/access_token", new
             {
 
                 client_id = "1795556190924809",
                 client_secret = "63ed063d771da4da68d1ebcc15dd93b5",
                 redirect_uri = "https://localhost:7210/Usuarios/InicioDeSesionConFacebook",
-                code = code
+                code = codigo
 
             });
 
 
-            fb.AccessToken = result.access_token;
+            facebook.AccessToken = result.access_token;
 
 
 
-            dynamic me = fb.Get("/me?fields=name,email");
-            string name = me.name;
-            string email = me.email;
+            dynamic yo = facebook.Get("/yo?fields=nombre,email");
+            string nombre = yo.name;
+            string email = yo.email;
 
             var claims = new List<Claim>
               {
-                  new Claim(ClaimTypes.Name, name),
+                  new Claim(ClaimTypes.Name, nombre),
                   new Claim(ClaimTypes.Email, email)
               };
 
-            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-            var authProperties = new AuthenticationProperties();
+            var identidad = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+            var propiedadesDeAutor = new AuthenticationProperties();
 
-            HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
+            HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identidad), propiedadesDeAutor);
 
-            HttpContext.Session.SetString("Username", name);
+            HttpContext.Session.SetString("Username", nombre);
             return RedirectToAction("Index", "Home");
         }
         public ActionResult Login()
         {
 
-            var fb = new FacebookClient();
-            var loginUrl = fb.GetLoginUrl(new
+            var facebook = new FacebookClient();
+            var loginUrl = facebook.GetLoginUrl(new
             {
 
                 client_id = "1795556190924809",
@@ -119,11 +118,11 @@ namespace PuestoDeVentas.UI.Controllers
 
             if (nombreDeUsuario == "google" && clave == "google")
             {
-                var properties = new AuthenticationProperties
+                var propiedades = new AuthenticationProperties
                 {
                     RedirectUri = Url.Action("GoogleLoginCallback")
                 };
-                return Challenge(properties, "Google");
+                return Challenge(propiedades, "Google");
             }
 
             if (intentosFallidos < 3)
@@ -135,14 +134,14 @@ namespace PuestoDeVentas.UI.Controllers
                     ElAdministrador.ElimineElBloqueoDelUsuario(usuario);
                     HttpContext.Session.SetString("Username", nombreDeUsuario);
 
-                    var claims = new List<Claim>
+                    var reclamos = new List<Claim>
                     {
                            new Claim(ClaimTypes.Name, nombreDeUsuario),
                     };
 
-                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                    var authProperties = new AuthenticationProperties();
-                    HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(claimsIdentity), authProperties);
+                    var reclamaIdentidad = new ClaimsIdentity(reclamos, CookieAuthenticationDefaults.AuthenticationScheme);
+                    var propiedadesDeAutor = new AuthenticationProperties();
+                    HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(reclamaIdentidad), propiedadesDeAutor);
                     return RedirectToAction("Index", "Home");
                 }
                 else if (ElAdministrador.ExisteElUsuario(nombreDeUsuario) && !ElAdministrador.CompruebeSiEstaBloqueado(nombreDeUsuario))
@@ -190,21 +189,11 @@ namespace PuestoDeVentas.UI.Controllers
             HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             return SignOut(new AuthenticationProperties { RedirectUri = "/" }, CookieAuthenticationDefaults.AuthenticationScheme);
         }
-
-
-        // GET: UsuariosController/Details/5
-        public ActionResult Details(int id)
-        {
-            return View();
-        }
-
-        // GET: UsuariosController/Create
         public ActionResult Create()
         {
             return View();
         }
 
-        // POST: UsuariosController/Create
         [HttpPost]
 
         [ValidateAntiForgeryToken]
@@ -228,7 +217,6 @@ namespace PuestoDeVentas.UI.Controllers
             return View();
         }
 
-        // POST: UsuariosController/Create
         [HttpPost]
 
         [ValidateAntiForgeryToken]
@@ -238,14 +226,14 @@ namespace PuestoDeVentas.UI.Controllers
             {
                 try
                 {
-                    Model.Usuario elUsuario = ElAdministrador.ObtenElUsuarioPorNombreDeUsuario(cambioDeClave.elNombreDelUsuario);
+                    Model.Usuario elUsuario = ElAdministrador.ObtenElUsuarioPorNombreDeUsuario(cambioDeClave.NombreDelUsuario);
                     if (elUsuario == null)
                     {
                         ModelState.AddModelError("", "Usuario no encontrado.");
                         return View(cambioDeClave);
                     }
 
-                    ElAdministrador.CambieLaClaveDelUsuario(elUsuario, cambioDeClave.laClaveNueva);
+                    ElAdministrador.CambieLaClaveDelUsuario(elUsuario, cambioDeClave.ClaveNueva);
                     return RedirectToAction(nameof(Login));
                 }
                 catch (Exception excepcion)

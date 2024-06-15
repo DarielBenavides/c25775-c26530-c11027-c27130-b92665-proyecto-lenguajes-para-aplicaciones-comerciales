@@ -15,30 +15,30 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
  
             <div class="form-group">
-                <label asp-for="elTipoDePago" class="control-label"></label>
-                <select asp-for="elTipoDePago" class="form-select form-select-sm" asp-items="Html.GetEnumSelectList<TipoPago>()">
+                <label asp-for="TipoDePago" class="control-label"></label>
+                <select asp-for="TipoDePago" class="form-select form-select-sm" asp-items="Html.GetEnumSelectList<TipoPago>()">
                 </select>
-                <span asp-validation-for="elTipoDePago" class="text-danger"></span>
+                <span asp-validation-for="TipoDePago" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="elTotalDeLaVenta" class="control-label" ></label>
-                <input asp-for="elTotalDeLaVenta" class="form-control" readonly data-val="false" />
-                <span asp-validation-for="elTotalDeLaVenta" class="text-danger"></span>
+                <label asp-for="TotalDeLaVenta" class="control-label" ></label>
+                <input asp-for="TotalDeLaVenta" class="form-control" readonly data-val="false" />
+                <span asp-validation-for="TotalDeLaVenta" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="elSubTotal" class="control-label"></label>
-                <input asp-for="elSubTotal" class="form-control" readonly data-val="false" />
-                <span asp-validation-for="elSubTotal" class="text-danger"></span>
+                <label asp-for="SubTotal" class="control-label"></label>
+                <input asp-for="SubTotal" class="form-control" readonly data-val="false" />
+                <span asp-validation-for="SubTotal" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="elPorcentajeDeDescuento" class="control-label"></label>
-                <input asp-for="elPorcentajeDeDescuento" class="form-control" readonly data-val="false" />
-                <span asp-validation-for="elPorcentajeDeDescuento" class="text-danger"></span>
+                <label asp-for="PorcentajeDeDescuento" class="control-label"></label>
+                <input asp-for="PorcentajeDeDescuento" class="form-control" readonly data-val="false" />
+                <span asp-validation-for="PorcentajeDeDescuento" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="elMontoDeDescuento" class="control-label"></label>
-                <input asp-for="elMontoDeDescuento" class="form-control" readonly data-val="false" />
-                <span asp-validation-for="elMontoDeDescuento" class="text-danger"></span>
+                <label asp-for="MontoDeDescuento" class="control-label"></label>
+                <input asp-for="MontoDeDescuento" class="form-control" readonly data-val="false" />
+                <span asp-validation-for="MontoDeDescuento" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Save" class="btn btn-primary" />
@@ -48,7 +48,7 @@
 </div>
 
 <div>
-    <a asp-action="Index">Back to List</a>
+    <a asp-action="Index">Devolver a lista</a>
 </div>
 
 @section Scripts {

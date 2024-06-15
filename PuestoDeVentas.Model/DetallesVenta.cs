@@ -11,8 +11,8 @@ namespace PuestoDeVentas.Model
     public class DetallesVenta
     {
         public int Id { get; set; }
-        public int Id_Venta { get; set; }
-        public int Id_Inventario { get; set; }
+        public int IdVenta { get; set; }
+        public int IdInventario { get; set; }
         public int Cantidad { get; set; }
         [Column(TypeName = "money")]
         public decimal Precio { get; set; }
@@ -21,6 +21,6 @@ namespace PuestoDeVentas.Model
         [Column(TypeName = "money")]
         public decimal MontoDesCuento { get; set; }
         [NotMapped]
-        public string nombreCliente { get; set; }
+        public string NombreCliente { get; set; }
     }
 }

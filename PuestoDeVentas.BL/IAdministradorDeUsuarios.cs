@@ -11,7 +11,6 @@ namespace PuestoDeVentas.BL
     public interface IAdministradorDeUsuarios
     {
 
-        //ACA VAN LA DECLARACION DE TODOS LOS METODOS DE "AdmnistadorDeUsuarios"
         public Model.Usuario ObtenElUsuario(string correo, string clave);
         public Model.Usuario ObtenElUsuarioPorNombreDeUsuario(string nombreDeUsuario);
         public void AgregaElUsuario(Model.Usuario usuario);

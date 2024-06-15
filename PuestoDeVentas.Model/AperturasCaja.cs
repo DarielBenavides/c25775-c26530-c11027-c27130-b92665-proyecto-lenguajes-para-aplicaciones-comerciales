@@ -18,13 +18,13 @@ namespace PuestoDeVentas.Model
         [Column("FechaDeInicio")]
         [Display(Name ="Fecha de inicio")]
 
-        public DateTime laFechaDeInicio { get; set; }
+        public DateTime FechaDeInicio { get; set; }
         [Column("FechaDeCierre")]
-        public DateTime? laFechaDeCierre { get; set; }
+        public DateTime? FechaDeCierre { get; set; }
         [Column("Observaciones")]
-        public string? lasObservaciones { get; set; }
+        public string? Observaciones { get; set; }
         [Column("Estado")]
-        public EstadoDeAperturaCaja elEstadoDeLaCaja { get; set; }
+        public EstadoDeAperturaCaja EstadoDeLaCaja { get; set; }
 
     }
 }

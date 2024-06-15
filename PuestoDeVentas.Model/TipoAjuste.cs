@@ -11,9 +11,9 @@ namespace PuestoDeVentas.Model
     public enum TipoAjuste
     {
         [Display(Name = "Aumento")]
-        elTipoAumento = 1,
+        TipoAumento = 1,
 
         [Display(Name = "Disminución")]
-        elTipoDisminuye = 2,
+        TipoDisminuye = 2,
     }
 }

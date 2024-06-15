@@ -19,54 +19,54 @@ namespace PuestoDeVentas.BL
             ElContextoBD = contexto;
         }
 
-        public void AbreLaCaja(Model.AperturasCaja caja)
+        public void AbreLaCaja(Model.AperturasCaja cajaApertura)
         {
-            bool cajaAbierta = ElContextoBD.AperturasDeCaja.Any(a => a.UserId == caja.UserId && a.elEstadoDeLaCaja == Model.EstadoDeAperturaCaja.elEstadoAbierto);
+            bool cajaAbierta = ElContextoBD.AperturasDeCaja.Any(a => a.UserId == cajaApertura.UserId && a.EstadoDeLaCaja == Model.EstadoDeAperturaCaja.EstadoAbierto);
             if (cajaAbierta)
             {
                 throw new Exception("Ya tiene una caja abierta");
             }
             else
             {
-                caja.laFechaDeInicio = DateTime.Now;
-                caja.elEstadoDeLaCaja = Model.EstadoDeAperturaCaja.elEstadoAbierto;
-                ElContextoBD.AperturasDeCaja.Add(caja);
+                cajaApertura.FechaDeInicio = DateTime.Now;
+                cajaApertura.EstadoDeLaCaja = Model.EstadoDeAperturaCaja.EstadoAbierto;
+                ElContextoBD.AperturasDeCaja.Add(cajaApertura);
                 ElContextoBD.SaveChanges();
             }
         }
         public List<Model.AperturasCaja> ObtengaLaListaDeCajas()
         {
-            var resultado = from c in ElContextoBD.AperturasDeCaja select c;
+            var resultado = from apertura in ElContextoBD.AperturasDeCaja select apertura;
             return resultado.ToList();
         }
-        public Model.AperturasCaja ObtenerCajaPorId(int id)
+        public Model.AperturasCaja ObtenerCajaPorId(int idAperturaCaja)
         {
 
             Model.AperturasCaja resultado;
-            resultado = ElContextoBD.AperturasDeCaja.Find(id);
+            resultado = ElContextoBD.AperturasDeCaja.Find(idAperturaCaja);
             return resultado;
             
         }
-        public void CerrarCaja(Model.AperturasCaja caja)
+        public void CerrarCaja(Model.AperturasCaja aperturaCaja)
         {
-            Model.AperturasCaja cajaAcerrar = ObtenerCajaPorId(caja.Id);
-            cajaAcerrar.laFechaDeCierre = DateTime.Now;
-            cajaAcerrar.elEstadoDeLaCaja = Model.EstadoDeAperturaCaja.elEstadoCerrado;
+            Model.AperturasCaja cajaAcerrar = ObtenerCajaPorId(aperturaCaja.Id);
+            cajaAcerrar.FechaDeCierre = DateTime.Now;
+            cajaAcerrar.EstadoDeLaCaja = Model.EstadoDeAperturaCaja.EstadoCerrado;
             ElContextoBD.AperturasDeCaja.Update(cajaAcerrar);
             ElContextoBD.SaveChanges();
 
         }
-        public List<Model.AperturasCaja> ObtengaLaListaDeCajasAbiertas(string username)
+        public List<Model.AperturasCaja> ObtengaLaListaDeCajasAbiertas(string nombreUsuario)
         {
-            var lista = from item in ObtengaLaListaDeCajas()
-                        where item.elEstadoDeLaCaja == Model.EstadoDeAperturaCaja.elEstadoAbierto
-                        && item.UserId == username 
-                        select item;
+            var lista = from itemListaCajas in ObtengaLaListaDeCajas()
+                        where itemListaCajas.EstadoDeLaCaja == Model.EstadoDeAperturaCaja.EstadoAbierto
+                        && itemListaCajas.UserId == nombreUsuario 
+                        select itemListaCajas;
             return (List<Model.AperturasCaja>)lista.ToList();
         }
-        public bool ElUsuarioTieneUnaCajaAbierta(string userId)
+        public bool ElUsuarioTieneUnaCajaAbierta(string usuarioId)
         {
-            return ElContextoBD.AperturasDeCaja.Any(a => a.UserId == userId && a.elEstadoDeLaCaja == Model.EstadoDeAperturaCaja.elEstadoAbierto);
+            return ElContextoBD.AperturasDeCaja.Any(a => a.UserId == usuarioId && a.EstadoDeLaCaja == Model.EstadoDeAperturaCaja.EstadoAbierto);
         }
 
     }

@@ -6,11 +6,11 @@ namespace PuestoDeVentas.UI.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
+        private readonly ILogger<HomeController> ElLogin;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> login)
         {
-            _logger = logger;
+            ElLogin = login;
         }
 
         public IActionResult Index()

@@ -18,7 +18,6 @@ namespace PuestoDeVentas.UI.Controllers
             ElAdministrador = administrador;
             
         }
-        // GET: InventarioController
 
         [Authorize]
         public ActionResult Index(string nombre)
@@ -29,7 +28,7 @@ namespace PuestoDeVentas.UI.Controllers
             if (filtroRealizado)
             {
                 List<Model.Inventario> listaFiltrado = lista
-                    .Where(x => x.elNombreDelItem.Contains(nombre, StringComparison.OrdinalIgnoreCase))
+                    .Where(x => x.NombreDelItem.Contains(nombre, StringComparison.OrdinalIgnoreCase))
                     .ToList();
                 ViewBag.FiltroRealizado = true;
                 return View(listaFiltrado);
@@ -41,7 +40,6 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
-        // GET: InventarioController/Details/5
         [Authorize]
         public ActionResult Details(int id)
         {
@@ -57,7 +55,6 @@ namespace PuestoDeVentas.UI.Controllers
             return View(viewModel);
         }
 
-        // GET: InventarioController/Create
         [Authorize]
         public ActionResult Create()
         {
@@ -65,7 +62,6 @@ namespace PuestoDeVentas.UI.Controllers
             return View();
         }
 
-        // POST: InventarioController/Create
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -88,7 +84,6 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
-        // GET: InventarioController/Edit/5
         public ActionResult Edit(int id)
         {
             Model.Inventario item;
@@ -96,7 +91,6 @@ namespace PuestoDeVentas.UI.Controllers
             return View(item);
         }
 
-        // POST: InventarioController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(Model.Inventario item)
@@ -115,25 +109,5 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
-        // GET: InventarioController/Delete/5
-        public ActionResult Delete(int id)
-        {
-            return View();
-        }
-
-        // POST: InventarioController/Delete/5
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
-        {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
-        }
     }
 }

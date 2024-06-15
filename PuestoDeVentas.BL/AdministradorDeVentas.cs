@@ -14,7 +14,6 @@ namespace PuestoDeVentas.BL
     public class AdministradorDeVentas : IAdministradorDeVentas
     {
 
-
         private PuestoDeVentas.DA.DBContexto ElContextoBD;
 
         public AdministradorDeVentas(PuestoDeVentas.DA.DBContexto contexto)
@@ -23,49 +22,49 @@ namespace PuestoDeVentas.BL
         }
         public List<Model.AperturasCaja> ObtengaLaListaDeCajas()
         {
-            var resultado = from c in ElContextoBD.AperturasDeCaja select c;
+            var resultado = from apertura in ElContextoBD.AperturasDeCaja select apertura;
             return resultado.ToList();
         }
 
         public List<Model.Ventas> ObtengaLaListaTotalDeVentas()
         {
-            var resultado = from c in ElContextoBD.Ventas select c;
+            var resultado = from venta in ElContextoBD.Ventas select venta;
             return resultado.ToList();
         }
-        public List<Model.AperturasCaja> ObtengaLaListaDeCajasAbiertas(string username)
+        public List<Model.AperturasCaja> ObtengaLaListaDeCajasAbiertas(string nombreUsuario)
         {
             var lista = from item in ObtengaLaListaDeCajas()
-                        where item.elEstadoDeLaCaja == Model.EstadoDeAperturaCaja.elEstadoAbierto
-                        && item.UserId == username
+                        where item.EstadoDeLaCaja == Model.EstadoDeAperturaCaja.EstadoAbierto
+                        && item.UserId == nombreUsuario
                         select item;
             return (List<Model.AperturasCaja>)lista.ToList();
         }
-        public bool PuedeRealizarVentas(string user)
+        public bool PuedeRealizarVentas(string usuario)
         {
-            if (ObtengaLaListaDeCajasAbiertas(user) != null)
+            if (ObtengaLaListaDeCajasAbiertas(usuario) != null)
             {
                 return true;
             }
             return false;
         }
-        public Model.AperturasCaja ObtenLaCajaDelUsuario(string user)
+        public Model.AperturasCaja ObtenLaCajaDelUsuario(string usuario)
         {
             Model.AperturasCaja caja;
             caja = ElContextoBD.AperturasDeCaja
-                .Where(u => u.elEstadoDeLaCaja == Model.EstadoDeAperturaCaja.elEstadoAbierto && u.UserId == user)
+                .Where(u => u.EstadoDeLaCaja == Model.EstadoDeAperturaCaja.EstadoAbierto && u.UserId == usuario)
                 .FirstOrDefault();
             return caja;
         }
-        public Model.Inventario ObtenerItemPorId(int Id)
+        public Model.Inventario ObtenerItemPorId(int idInventario)
         {
             Model.Inventario resultado;
-            resultado = ElContextoBD.Inventarios.Find(Id);
+            resultado = ElContextoBD.Inventarios.Find(idInventario);
             return resultado;
         }
-        public Model.Ventas ObtenerLaVenta(int id)
+        public Model.Ventas ObtenerLaVenta(int idVentas)
         {
             Model.Ventas ventas;
-            ventas = ElContextoBD.Ventas.Where(u => u.Id_Ventas == id && u.elEstadoDeVenta == EstadoDeVenta.elEstadoDeVentaProceso).FirstOrDefault();
+            ventas = ElContextoBD.Ventas.Where(u => u.IdVentas == idVentas && u.EstadoDeVenta == EstadoDeVenta.EstadoDeVentaProceso).FirstOrDefault();
             return ventas;
         }
         public void ApregarElItemAVenta(Model.DetallesVenta detalleVentas)
@@ -74,26 +73,26 @@ namespace PuestoDeVentas.BL
             ElContextoBD.VentaDetalles.Add(detalleVentas);
             ElContextoBD.SaveChanges();
 
-            Model.Ventas ventaAactualizar = ObtenerVentaPorId(detalleVentas.Id_Venta);
-            ventaAactualizar.elSubTotal += detalleVentas.Precio * detalleVentas.Cantidad;
-            ventaAactualizar.elMontoDeDescuento += detalleVentas.MontoDesCuento;
+            Model.Ventas ventaAactualizar = ObtenerVentaPorId(detalleVentas.IdVenta);
+            ventaAactualizar.SubTotal += detalleVentas.Precio * detalleVentas.Cantidad;
+            ventaAactualizar.MontoDeDescuento += detalleVentas.MontoDesCuento;
             ElContextoBD.Ventas.Update(ventaAactualizar);
             ElContextoBD.SaveChanges();
 
 
         }
-        public void RegistraVenta(Model.Ventas venta, string user)
+        public void RegistraVenta(Model.Ventas venta, string usuario)
         {
-            Model.AperturasCaja caja = ObtenLaCajaDelUsuario(user);
+            Model.AperturasCaja caja = ObtenLaCajaDelUsuario(usuario);
             if (caja != null)
             {
-                venta.laFechaDeLaVenta = DateTime.Now;
+                venta.FechaDeLaVenta = DateTime.Now;
                 venta.IdAperturaDeCaja = caja.Id;
-                venta.elEstadoDeVenta = Model.EstadoDeVenta.elEstadoDeVentaProceso;
-                venta.elMontoDeDescuento = 0;
-                venta.elTotalDeLaVenta = 0;
-                venta.elSubTotal = 0;
-                venta.elTipoDePago = 0;
+                venta.EstadoDeVenta = Model.EstadoDeVenta.EstadoDeVentaProceso;
+                venta.MontoDeDescuento = 0;
+                venta.TotalDeLaVenta = 0;
+                venta.SubTotal = 0;
+                venta.TipoDePago = 0;
                 ElContextoBD.Ventas.Add(venta);
                 ElContextoBD.SaveChanges();
             }
@@ -106,13 +105,13 @@ namespace PuestoDeVentas.BL
         }
         public List<Model.DetallesVenta> ObtengaLaListaDeVentas()
         {
-            var resultado = from c in ElContextoBD.VentaDetalles select c;
+            var resultado = from venta in ElContextoBD.VentaDetalles select venta;
             return resultado.ToList();
         }
         public List<Model.DetallesVenta> ObtenerListaDeItemDeUnaVenta(int idVenta)
         {
             var lista = from item in ObtengaLaListaDeVentas()
-                        where item.Id_Venta == idVenta
+                        where item.IdVenta == idVenta
                         select item;
             return (List<Model.DetallesVenta>)lista.ToList();
         }
@@ -133,9 +132,9 @@ namespace PuestoDeVentas.BL
 
             Model.Ventas ventaAterminar = ObtenerVentaPorId(id);
 
-            ventaAterminar.elEstadoDeVenta = Model.EstadoDeVenta.elEstadoDeVentaTerminada;
-            ventaAterminar.elTipoDePago= venta.elTipoDePago;
-            ventaAterminar.elTotalDeLaVenta = ventaAterminar.elSubTotal;
+            ventaAterminar.EstadoDeVenta = Model.EstadoDeVenta.EstadoDeVentaTerminada;
+            ventaAterminar.TipoDePago= venta.TipoDePago;
+            ventaAterminar.TotalDeLaVenta = ventaAterminar.SubTotal;
             ElContextoBD.Ventas.Update(ventaAterminar);
             ElContextoBD.SaveChanges();
 

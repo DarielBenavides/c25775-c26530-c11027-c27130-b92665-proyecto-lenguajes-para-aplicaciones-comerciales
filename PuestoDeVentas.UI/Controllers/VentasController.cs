@@ -10,7 +10,6 @@ namespace PuestoDeVentas.UI.Controllers
     {
         private readonly IAdministradorDeVentas ElAdministrador;
         private readonly IAdministradorDeInventarios ElAdministradorInventario;
-        // GET: HistoricoVentasController
         public VentasController(PuestoDeVentas.BL.IAdministradorDeVentas administrador, PuestoDeVentas.BL.IAdministradorDeInventarios administradorInventario)
         {
             ElAdministrador = administrador;
@@ -34,7 +33,6 @@ namespace PuestoDeVentas.UI.Controllers
             List<Model.DetallesVenta> lista = ElAdministrador.ObtenerListaDeItemDeUnaVenta(id);
             return View(lista);
         }
-        // GET: VentasController/Details/5
         public ActionResult Details(int id)
         {
             return View();
@@ -52,21 +50,20 @@ namespace PuestoDeVentas.UI.Controllers
 
             var detalleVenta = new Model.DetallesVenta
             {
-                Id_Inventario = inventario.Id,
-                Id_Venta = venta.Id_Ventas
+                IdInventario = inventario.Id,
+                IdVenta = venta.IdVentas
             };
 
             return View(detalleVenta);
         }
 
-        // POST: VentasController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Agregar(Model.DetallesVenta item)
         {
             try
             {
-                var inventario = ElAdministradorInventario.ObtenerItemPorId(item.Id_Inventario);
+                var inventario = ElAdministradorInventario.ObtenerItemPorId(item.IdInventario);
                 var venta = ElAdministrador.ObtenerLaVenta((int)HttpContext.Session.GetInt32("NuevoIdVenta"));
 
                 if (inventario == null || venta == null)
@@ -75,7 +72,7 @@ namespace PuestoDeVentas.UI.Controllers
                     return View(item);
                 }
 
-                if (item.Cantidad > inventario.laCantidadDelItem)
+                if (item.Cantidad > inventario.CantidadDelItem)
                 {
                     TempData["ErrorMessage"] = "La cantidad solicitada excede el inventario disponible.";
                     return View(item);
@@ -83,12 +80,12 @@ namespace PuestoDeVentas.UI.Controllers
 
                 
                 item.Id = 0;
-                item.Id_Venta = venta.Id_Ventas;
+                item.IdVenta = venta.IdVentas;
                 item.Precio = inventario.Precio;
                 item.Monto = item.Cantidad * item.Precio;
 
           
-                inventario.laCantidadDelItem -= item.Cantidad;
+                inventario.CantidadDelItem -= item.Cantidad;
 
                 ElAdministrador.ApregarElItemAVenta(item);
                 ElAdministradorInventario.ActualizarInventario(inventario);
@@ -101,13 +98,11 @@ namespace PuestoDeVentas.UI.Controllers
                 return View(item);
             }
         }
-        // GET: VentasController/Create
         public ActionResult Create()
         {
             return View();
         }
 
-        // POST: VentasController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(Model.Ventas venta)
@@ -116,7 +111,7 @@ namespace PuestoDeVentas.UI.Controllers
             {
                 string nombreDeUsuario = HttpContext.Session.GetString("Username");
                 ElAdministrador.RegistraVenta(venta, nombreDeUsuario);
-                int nuevoIdVenta = venta.Id_Ventas;
+                int nuevoIdVenta = venta.IdVentas;
                 HttpContext.Session.SetInt32("NuevoIdVenta", nuevoIdVenta);
 
              
@@ -135,7 +130,6 @@ namespace PuestoDeVentas.UI.Controllers
             }
         }
 
-        // GET: VentasController/Edit/5
         public ActionResult Edit()
         {
                 
@@ -144,7 +138,6 @@ namespace PuestoDeVentas.UI.Controllers
             return View(venta);
         }
 
-        // POST: VentasController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Edit(Model.Ventas venta)
@@ -173,7 +166,6 @@ namespace PuestoDeVentas.UI.Controllers
             return View(detalleVenta);
         }
 
-        // POST: VentasController/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public ActionResult DeleteConfirmed(int id)
@@ -188,10 +180,10 @@ namespace PuestoDeVentas.UI.Controllers
                 }
 
                 
-                var inventario = ElAdministradorInventario.ObtenerItemPorId(detalleVenta.Id_Inventario);
+                var inventario = ElAdministradorInventario.ObtenerItemPorId(detalleVenta.IdInventario);
                 if (inventario != null)
                 {
-                    inventario.laCantidadDelItem += detalleVenta.Cantidad;
+                    inventario.CantidadDelItem += detalleVenta.Cantidad;
                     ElAdministradorInventario.ActualizarInventario(inventario);
                 }
 

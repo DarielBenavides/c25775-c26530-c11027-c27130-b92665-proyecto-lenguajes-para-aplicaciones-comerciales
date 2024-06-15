@@ -10,16 +10,16 @@
     <thead>
         <tr>
             <th>
-                @Html.DisplayNameFor(model => model.laCantidadActual)
+                @Html.DisplayNameFor(model => model.CantidadActual)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.elTipoDeAjuste)
+                @Html.DisplayNameFor(model => model.TipoDeAjuste)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.elAjuste)
+                @Html.DisplayNameFor(model => model.Ajuste)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.laFechaDelAjusteDeInventarios)
+                @Html.DisplayNameFor(model => model.FechaDelAjusteDeInventarios)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.UserId)
@@ -31,23 +31,23 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.laCantidadActual)
+                @Html.DisplayFor(modelItem => item.CantidadActual)
             </td>
             <td>
-                 @Html.DisplayFor(modelItem => item.elTipoDeAjuste)
+                 @Html.DisplayFor(modelItem => item.TipoDeAjuste)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.elAjuste)
+                @Html.DisplayFor(modelItem => item.Ajuste)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.laFechaDelAjusteDeInventarios)
+                @Html.DisplayFor(modelItem => item.FechaDelAjusteDeInventarios)
             </td>
                 <td>
                 @Html.DisplayFor(modelItem => item.UserId)
             </td>
            
             <td>
-                @Html.ActionLink("Detalle del Ajuste", "Details", new { id=item.Id_AjusteInventarios }) 
+                @Html.ActionLink("Detalle del Ajuste", "Details", new { id=item.IdAjusteInventarios }) 
             </td>
         </tr>
 }

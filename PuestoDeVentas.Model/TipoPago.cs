@@ -10,12 +10,12 @@ namespace PuestoDeVentas.Model
     public enum TipoPago
     {
         [Display(Name = "Efectivo")]
-        elTipoPagoEfectivo = 1,
+        TipoPagoEfectivo = 1,
 
         [Display(Name = "Tarjeta")]
-        elTipoPagoTarjeta = 2,
+        TipoPagoTarjeta = 2,
 
         [Display(Name = "SINPE Movil")]
-        elTipoPagoSINPE = 3,
+        TipoPagoSINPE = 3,
     }
 }

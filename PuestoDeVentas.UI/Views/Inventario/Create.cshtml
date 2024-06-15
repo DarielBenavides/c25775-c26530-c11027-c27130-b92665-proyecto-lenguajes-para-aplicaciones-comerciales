@@ -24,15 +24,15 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             
             <div class="form-group">
-                <label asp-for="elNombreDelItem" class="control-label"></label>
-                <input asp-for="elNombreDelItem" class="form-control" />
-                <span asp-validation-for="elNombreDelItem" class="text-danger"></span>
+                <label asp-for="NombreDelItem" class="control-label"></label>
+                <input asp-for="NombreDelItem" class="form-control" />
+                <span asp-validation-for="NombreDelItem" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="laCategoriaDelItem" class="control-label"></label>
-                <select asp-for="laCategoriaDelItem" class="form-select form-select-sm" asp-items="Html.GetEnumSelectList<CategoriaItem>()">
+                <label asp-for="CategoriaDelItem" class="control-label"></label>
+                <select asp-for="CategoriaDelItem" class="form-select form-select-sm" asp-items="Html.GetEnumSelectList<CategoriaItem>()">
                  </select>
-                <span asp-validation-for="laCategoriaDelItem" class="text-danger"></span>
+                <span asp-validation-for="CategoriaDelItem" class="text-danger"></span>
             </div>
             
             <div class="form-group">

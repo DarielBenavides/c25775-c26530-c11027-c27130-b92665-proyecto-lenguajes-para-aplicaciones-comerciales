@@ -23,28 +23,28 @@
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
                 <div class="form-group">
-                    <label asp-for="Id_Inventario" class="control-label" hidden></label>
-                    <input asp-for="Id_Inventario" class="form-control" hidden />
-                    <span asp-validation-for="Id_Inventario" class="text-danger"></span>
+                    <label asp-for="IdInventario" class="control-label" hidden></label>
+                    <input asp-for="IdInventario" class="form-control" hidden />
+                    <span asp-validation-for="IdInventario" class="text-danger"></span>
                 </div>
-                <label asp-for="laCantidadActual" class="control-label"></label>
-                <input asp-for="laCantidadActual" class="form-control" readonly />
-                <span asp-validation-for="laCantidadActual" class="text-danger"></span>
+                <label asp-for="CantidadActual" class="control-label"></label>
+                <input asp-for="CantidadActual" class="form-control" readonly />
+                <span asp-validation-for="CantidadActual" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="elAjuste" class="control-label"></label>
-                <input asp-for="elAjuste" class="form-control" />
-                <span asp-validation-for="elAjuste" class="text-danger"></span>
+                <label asp-for="Ajuste" class="control-label"></label>
+                <input asp-for="Ajuste" class="form-control" />
+                <span asp-validation-for="Ajuste" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="elTipoDeAjuste" class="control-label"></label>
-                <select asp-for="elTipoDeAjuste" class="form-select form-select-sm" asp-items="Html.GetEnumSelectList<TipoAjuste>()"></select>
-                <span asp-validation-for="elTipoDeAjuste" class="text-danger"></span>
+                <label asp-for="TipoDeAjuste" class="control-label"></label>
+                <select asp-for="TipoDeAjuste" class="form-select form-select-sm" asp-items="Html.GetEnumSelectList<TipoAjuste>()"></select>
+                <span asp-validation-for="TipoDeAjuste" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="lasObservaciones" class="control-label"></label>
-                <input asp-for="lasObservaciones" class="form-control" />
-                <span asp-validation-for="lasObservaciones" class="text-danger"></span>
+                <label asp-for="Observaciones" class="control-label"></label>
+                <input asp-for="Observaciones" class="form-control" />
+                <span asp-validation-for="Observaciones" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Agregar" class="btn btn-primary" />

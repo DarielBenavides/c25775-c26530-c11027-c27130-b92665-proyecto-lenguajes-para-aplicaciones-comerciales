@@ -11,10 +11,10 @@ namespace PuestoDeVentas.Model
     public class BloqueoDeUsuarios
     {
         [Key]
-        public int Id_Bloqueo { get; set; }
+        public int IdBloqueo { get; set; }
 
         public DateTime FechaDeDesbloqueo { get; set; }
-        [ForeignKey("Id_Usuario")]
-        public int Id_Usuario { get; set; }
+        [ForeignKey("IdUsuario")]
+        public int IdUsuario { get; set; }
     }
 }

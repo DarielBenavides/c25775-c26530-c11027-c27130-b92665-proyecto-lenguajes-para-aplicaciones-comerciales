@@ -17,19 +17,19 @@ namespace PuestoDeVentas.BL
         {
             ElContextoBD = contexto;
         }
-        public void AgregueElItem(Model.Inventario item)
+        public void AgregueElItem(Model.Inventario itemDelInventario)
         {
             Model.HistoricoInventario historicoInventario = new Model.HistoricoInventario();
 
             
-            item.laCantidadDelItem = 0;
-            ElContextoBD.Inventarios.Add(item);
+            itemDelInventario.CantidadDelItem = 0;
+            ElContextoBD.Inventarios.Add(itemDelInventario);
             ElContextoBD.SaveChanges();
 
-            historicoInventario.elNombreDelUsuario = item.ModificadoPor;
-            historicoInventario.laFechaYHoraDelHistorico = DateTime.Now;
-            historicoInventario.elTipoDeModificacion = Model.TipoModificacionHistorico.elTipoCreacion;
-            historicoInventario.Id_Inventario = item.Id;
+            historicoInventario.NombreDelUsuario = itemDelInventario.ModificadoPor;
+            historicoInventario.FechaYHoraDelHistorico = DateTime.Now;
+            historicoInventario.TipoDeModificacion = Model.TipoModificacionHistorico.TipoCreacion;
+            historicoInventario.IdInventario = itemDelInventario.Id;
 
             ElContextoBD.HistoricoInventario.Add(historicoInventario);
             ElContextoBD.SaveChanges();
@@ -37,60 +37,60 @@ namespace PuestoDeVentas.BL
         }
         public List<Model.Inventario> ObtengaElInventario()
         {
-            var resultado = from c in ElContextoBD.Inventarios select c;
+            var resultado = from inventario in ElContextoBD.Inventarios select inventario;
             return resultado.ToList();
         }
-        public void EditeElItem(Model.Inventario item)
+        public void EditeElItem(Model.Inventario itemInventario)
         {
             Model.HistoricoInventario historicoInventario = new Model.HistoricoInventario();
-            Model.Inventario ItemAModificar = ObtenerItemPorId(item.Id);
-            ItemAModificar.elNombreDelItem = item.elNombreDelItem;
-            ItemAModificar.laCategoriaDelItem = item.laCategoriaDelItem;
-            ItemAModificar.Precio = item.Precio;
+            Model.Inventario ItemAModificar = ObtenerItemPorId(itemInventario.Id);
+            ItemAModificar.NombreDelItem = itemInventario.NombreDelItem;
+            ItemAModificar.CategoriaDelItem = itemInventario.CategoriaDelItem;
+            ItemAModificar.Precio = itemInventario.Precio;
 
             ElContextoBD.Inventarios.Update(ItemAModificar);
             ElContextoBD.SaveChanges();
-            historicoInventario.elNombreDelUsuario = item.ModificadoPor;
-            historicoInventario.laFechaYHoraDelHistorico = DateTime.Now;
-            historicoInventario.elTipoDeModificacion = Model.TipoModificacionHistorico.elTipoEdicion;
-            historicoInventario.Id_Inventario = item.Id;
+            historicoInventario.NombreDelUsuario = itemInventario.ModificadoPor;
+            historicoInventario.FechaYHoraDelHistorico = DateTime.Now;
+            historicoInventario.TipoDeModificacion = Model.TipoModificacionHistorico.TipoEdicion;
+            historicoInventario.IdInventario = itemInventario.Id;
 
             ElContextoBD.HistoricoInventario.Add(historicoInventario);
             ElContextoBD.SaveChanges();
 
         }
-        public Model.Inventario ObtenerItemPorId(int Id)
+        public Model.Inventario ObtenerItemPorId(int idInventario)
         {
             Model.Inventario resultado;
-            resultado = ElContextoBD.Inventarios.Find(Id);
+            resultado = ElContextoBD.Inventarios.Find(idInventario);
             return resultado;
         }
 
-        public List<Model.HistoricoInventario> ObtengaElHistorialDeUnItem(int id_Inventario)
+        public List<Model.HistoricoInventario> ObtengaElHistorialDeUnItem(int idInventario)
         {
-            var lista = from item in ElContextoBD.HistoricoInventario
-                        where item.Id_Inventario == id_Inventario
-                        select item;
+            var lista = from itemInventario in ElContextoBD.HistoricoInventario
+                        where itemInventario.IdInventario == idInventario
+                        select itemInventario;
             return (List<Model.HistoricoInventario>)lista.ToList();
         }
 
-        public List<AjusteDeInventarios> ObtengaElHistorialDeAjustes(int id_Inventario)
+        public List<AjusteDeInventarios> ObtengaElHistorialDeAjustes(int idInventario)
         {
 
-            var lista = from item in ElContextoBD.AjusteDeInventarios
-                        where item.Id_Inventario == id_Inventario
-                        select item;
+            var lista = from itemInventario in ElContextoBD.AjusteDeInventarios
+                        where itemInventario.IdInventario == idInventario
+                        select itemInventario;
             return (List<Model.AjusteDeInventarios>)lista.ToList();
 
         }
 
-        public void AgregueUnAjuste(Model.AjusteDeInventarios elAjuste)
+        public void AgregueUnAjuste(Model.AjusteDeInventarios ajusteDeInventarios)
         {
-            
-            elAjuste.laFechaDelAjusteDeInventarios = DateTime.Now;
-            ElContextoBD.Add(elAjuste);
+
+            ajusteDeInventarios.FechaDelAjusteDeInventarios = DateTime.Now;
+            ElContextoBD.Add(ajusteDeInventarios);
             ElContextoBD.SaveChanges();
-            ActualiceLaCantidadDelItem(elAjuste);
+            ActualiceLaCantidadDelItem(ajusteDeInventarios);
 
         }
         public void ActualizarInventario(Model.Inventario inventario)
@@ -99,33 +99,33 @@ namespace PuestoDeVentas.BL
             ElContextoBD.SaveChanges();
         }
 
-        public void ActualiceLaCantidadDelItem( Model.AjusteDeInventarios elAjuste)
+        public void ActualiceLaCantidadDelItem( Model.AjusteDeInventarios ajusteInventarios)
         {
-            Model.Inventario elInventario = ObtenerItemPorId(elAjuste.Id_Inventario);
+            Model.Inventario inventario = ObtenerItemPorId(ajusteInventarios.IdInventario);
 
-            if(elAjuste.elTipoDeAjuste == TipoAjuste.elTipoAumento)
+            if(ajusteInventarios.TipoDeAjuste == TipoAjuste.TipoAumento)
             {
-                elInventario.laCantidadDelItem += elAjuste.elAjuste;
+                inventario.CantidadDelItem += ajusteInventarios.Ajuste;
             }
             else
             {
-                elInventario.laCantidadDelItem-= elAjuste.elAjuste;
+                inventario.CantidadDelItem-= ajusteInventarios.Ajuste;
             }
-            ElContextoBD.Update(elAjuste);
+            ElContextoBD.Update(ajusteInventarios);
             ElContextoBD.SaveChanges();
 
         }
 
         public bool SePuedeAjustar(Model.AjusteDeInventarios elAjuste)
         {
-            Model.Inventario elItemDeInventario = ObtenerItemPorId(elAjuste.Id_Inventario);
+            Model.Inventario elItemDeInventario = ObtenerItemPorId(elAjuste.IdInventario);
 
 
   
-            if (elAjuste.elTipoDeAjuste == TipoAjuste.elTipoDisminuye)
+            if (elAjuste.TipoDeAjuste == TipoAjuste.TipoDisminuye)
             
             {
-                if (elItemDeInventario.laCantidadDelItem - elAjuste.elAjuste < 0)
+                if (elItemDeInventario.CantidadDelItem - elAjuste.Ajuste < 0)
                 {
 
                     return false;

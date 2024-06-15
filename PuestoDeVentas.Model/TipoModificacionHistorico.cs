@@ -11,10 +11,10 @@ namespace PuestoDeVentas.Model
     public enum TipoModificacionHistorico
     {
         [Display(Name = "Creación")]
-        elTipoCreacion = 1,
+        TipoCreacion = 1,
 
         [Display(Name = "Edición")]
-        elTipoEdicion = 2,
+        TipoEdicion = 2,
 
        
     }
