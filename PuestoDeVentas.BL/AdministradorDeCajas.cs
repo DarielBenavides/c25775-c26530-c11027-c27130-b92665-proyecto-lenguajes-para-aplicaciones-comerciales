@@ -30,6 +30,9 @@ namespace PuestoDeVentas.BL
             {
                 cajaApertura.FechaDeInicio = DateTime.Now;
                 cajaApertura.EstadoDeLaCaja = Model.EstadoDeAperturaCaja.EstadoAbierto;
+                cajaApertura.Tarjeta = 0;
+                cajaApertura.Sinpe = 0;
+                cajaApertura.Efectivo=0;
                 ElContextoBD.AperturasDeCaja.Add(cajaApertura);
                 ElContextoBD.SaveChanges();
             }

@@ -4,7 +4,8 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Administrador de caja</h1>
+<h1>Index</h1>
+
 @if (!Model.Any())
 {
     <p>
@@ -12,52 +13,51 @@
     </p>
 }
 
-
 <table class="table">
     <thead>
         <tr>
-
+           
             <th>
                 @Html.DisplayNameFor(model => model.FechaDeInicio)
             </th>
             <th>
-                Efectivo
+                @Html.DisplayNameFor(model => model.Sinpe)
             </th>
             <th>
-                Tarjeta
+                @Html.DisplayNameFor(model => model.Tarjeta)
             </th>
             <th>
-                SINPEMóvil
+                @Html.DisplayNameFor(model => model.Efectivo)
             </th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaDeInicio)
+            </td>
 
-                <td>
-                    @Html.DisplayFor(modelItem => item.FechaDeInicio)
-                </td>
-                <td>
-                    0
-                </td>
-                <td>
-                    0
-                </td>
-                <td>
-                    0
-                </td>
-                <td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Sinpe)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Tarjeta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Efectivo)
+            </td>
+            <td>
                     @if (item.EstadoDeLaCaja == PuestoDeVentas.Model.EstadoDeAperturaCaja.EstadoAbierto)
                     {
                         @Html.ActionLink("Cerrar caja", "Edit", new { id = item.Id })
 
                     }
 
-                </td>
-            </tr>
-        }
+              
+            </td>
+        </tr>
+}
     </tbody>
 </table>

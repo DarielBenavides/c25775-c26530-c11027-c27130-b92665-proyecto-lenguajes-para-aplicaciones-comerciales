@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
 namespace PuestoDeVentas.UI.Controllers
@@ -45,13 +46,19 @@ namespace PuestoDeVentas.UI.Controllers
                 caja.UserId = nombreDeUsuario;
 
                 ElAdministrador.AbreLaCaja(caja);
+                int idCaja = caja.Id;
+                HttpContext.Session.SetInt32("IdCaja", idCaja);
+
+               
+                CookieOptions options = new CookieOptions();
+                options.Expires = DateTime.Now.AddMonths(1); 
+                Response.Cookies.Append("IdCaja", idCaja.ToString(), options);
 
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception excepcion)
             {
                 TempData["ErrorAbrirCaja"] = excepcion.Message;
-
                 return View();
             }
         }
@@ -74,6 +81,8 @@ namespace PuestoDeVentas.UI.Controllers
                 string nombreDeUsuario = HttpContext.Session.GetString("Username");
                 caja.UserId = nombreDeUsuario;
                 ElAdministrador.CerrarCaja(caja);
+                HttpContext.Session.Remove("IdCaja");
+                Response.Cookies.Delete("IdCaja");
                 return RedirectToAction(nameof(Index));
             }
             catch (Exception excepcion)

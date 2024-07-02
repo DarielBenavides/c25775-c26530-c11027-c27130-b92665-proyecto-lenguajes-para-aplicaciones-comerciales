@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using PuestoDeVentas.BL;
 using PuestoDeVentas.Model;
@@ -102,7 +103,7 @@ namespace PuestoDeVentas.UI.Controllers
         {
             return View();
         }
-
+        [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult Create(Model.Ventas venta)
@@ -110,12 +111,20 @@ namespace PuestoDeVentas.UI.Controllers
             try
             {
                 string nombreDeUsuario = HttpContext.Session.GetString("Username");
-                ElAdministrador.RegistraVenta(venta, nombreDeUsuario);
+                int? idCaja = HttpContext.Session.GetInt32("IdCaja");
+
+                if (!idCaja.HasValue)
+                {
+                    TempData["ErrorMessage"] = "No tiene una caja abierta.";
+                    return View(venta);
+                }
+
+                ElAdministrador.RegistraVenta(venta, idCaja.Value);
+
                 int nuevoIdVenta = venta.IdVentas;
                 HttpContext.Session.SetInt32("NuevoIdVenta", nuevoIdVenta);
 
-             
-                if (ElAdministrador.ObtenLaCajaDelUsuario(nombreDeUsuario) != null)
+                if (ElAdministrador.ObtenLaCajaDelUsuarioPorIdCaja(idCaja.Value) != null)
                 {
                     return RedirectToAction(nameof(Index));
                 }
@@ -124,9 +133,8 @@ namespace PuestoDeVentas.UI.Controllers
             }
             catch (Exception ex)
             {
-                
                 TempData["ErrorMessage"] = ex.Message;
-                return View();
+                return View(venta);
             }
         }
 
@@ -145,12 +153,25 @@ namespace PuestoDeVentas.UI.Controllers
             try
             {
                 int id = (int)HttpContext.Session.GetInt32("NuevoIdVenta");
-                ElAdministrador.TerminarVenta(venta,id);
+                int idCaja = (int)HttpContext.Session.GetInt32("IdCaja");
+
+                var cajaAModificar = ElAdministrador.ObtenLaCajaDelUsuarioPorIdCaja(idCaja);
+
+                if (cajaAModificar == null)
+                {
+                    TempData["ErrorMessage"] = "La caja no existe o no está abierta.";
+                    return View(venta);
+                }
+
+                ElAdministrador.TerminarVenta(venta, id);
+                ElAdministrador.ActualizarCaja(cajaAModificar, id);
+
                 return RedirectToAction(nameof(Create));
             }
-            catch
+            catch (Exception ex)
             {
-                return View();
+                TempData["ErrorMessage"] = ex.Message;
+                return View(venta);
             }
         }
 

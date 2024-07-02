@@ -51,7 +51,7 @@ namespace PuestoDeVentas.UI.Controllers
 
             return LocalRedirect(devolverURL);
         }
-        public ActionResult InicioDeSesionConFacebook(string codigo)
+        public ActionResult InicioDeSesionConFacebook(string code)
         {
 
             var facebook = new FacebookClient();
@@ -61,7 +61,7 @@ namespace PuestoDeVentas.UI.Controllers
                 client_id = "1795556190924809",
                 client_secret = "63ed063d771da4da68d1ebcc15dd93b5",
                 redirect_uri = "https://localhost:7210/Usuarios/InicioDeSesionConFacebook",
-                code = codigo
+                code = code
 
             });
 
@@ -70,9 +70,9 @@ namespace PuestoDeVentas.UI.Controllers
 
 
 
-            dynamic yo = facebook.Get("/yo?fields=nombre,email");
-            string nombre = yo.name;
-            string email = yo.email;
+            dynamic me = facebook.Get("/me?fields=name,email");
+            string nombre = me.name;
+            string email = me.email;
 
             var claims = new List<Claim>
               {
@@ -138,6 +138,11 @@ namespace PuestoDeVentas.UI.Controllers
                     {
                            new Claim(ClaimTypes.Name, nombreDeUsuario),
                     };
+                    var idCaja = Request.Cookies["IdCaja"];
+                    if (!string.IsNullOrEmpty(idCaja))
+                    {
+                        HttpContext.Session.SetInt32("IdCaja", int.Parse(idCaja));
+                    }
 
                     var reclamaIdentidad = new ClaimsIdentity(reclamos, CookieAuthenticationDefaults.AuthenticationScheme);
                     var propiedadesDeAutor = new AuthenticationProperties();

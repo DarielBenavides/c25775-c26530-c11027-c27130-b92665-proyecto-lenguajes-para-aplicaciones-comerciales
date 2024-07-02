@@ -47,13 +47,12 @@ namespace PuestoDeVentas.BL
             }
             return false;
         }
-        public Model.AperturasCaja ObtenLaCajaDelUsuario(string usuario)
+     
+        public Model.AperturasCaja ObtenLaCajaDelUsuarioPorIdCaja(int idCaja)
         {
-            Model.AperturasCaja caja;
-            caja = ElContextoBD.AperturasDeCaja
-                .Where(u => u.EstadoDeLaCaja == Model.EstadoDeAperturaCaja.EstadoAbierto && u.UserId == usuario)
-                .FirstOrDefault();
-            return caja;
+            return ElContextoBD.AperturasDeCaja
+     .FirstOrDefault(c => c.EstadoDeLaCaja == Model.EstadoDeAperturaCaja.EstadoAbierto && c.Id == idCaja);
+
         }
         public Model.Inventario ObtenerItemPorId(int idInventario)
         {
@@ -82,9 +81,30 @@ namespace PuestoDeVentas.BL
 
 
         }
-        public void RegistraVenta(Model.Ventas venta, string usuario)
+        public void ActualizarCaja(Model.AperturasCaja caja, int idVenta)
         {
-            Model.AperturasCaja caja = ObtenLaCajaDelUsuario(usuario);
+            Model.Ventas venta = ObtenerVentaPorId(idVenta);
+            
+            if (venta.TipoDePago == TipoPago.TipoPagoTarjeta)
+            {
+                caja.Tarjeta += venta.TotalDeLaVenta;
+            }
+            else if (venta.TipoDePago == TipoPago.TipoPagoSINPE)
+            {
+                caja.Sinpe += venta.TotalDeLaVenta;
+            }
+            else if (venta.TipoDePago == TipoPago.TipoPagoEfectivo)
+            {
+                caja.Efectivo += venta.TotalDeLaVenta;
+            }
+
+            ElContextoBD.AperturasDeCaja.Update(caja);
+            ElContextoBD.SaveChanges();
+        }
+       
+        public void RegistraVenta(Model.Ventas venta, int idCaja)
+        {
+            Model.AperturasCaja caja = ObtenLaCajaDelUsuarioPorIdCaja(idCaja);
             if (caja != null)
             {
                 venta.FechaDeLaVenta = DateTime.Now;
@@ -94,6 +114,7 @@ namespace PuestoDeVentas.BL
                 venta.TotalDeLaVenta = 0;
                 venta.SubTotal = 0;
                 venta.TipoDePago = 0;
+                venta.PorcentajeDeDescuento = 0;
                 ElContextoBD.Ventas.Add(venta);
                 ElContextoBD.SaveChanges();
             }
@@ -152,6 +173,7 @@ namespace PuestoDeVentas.BL
             ElContextoBD.VentaDetalles.Remove(detalleVenta);
 
             ElContextoBD.SaveChanges();
+
         }
 
 
