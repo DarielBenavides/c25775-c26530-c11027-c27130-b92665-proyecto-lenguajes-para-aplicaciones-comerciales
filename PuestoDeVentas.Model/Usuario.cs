@@ -38,6 +38,8 @@ namespace PuestoDeVentas.Model
         [Column("Rol")]
         public string RolDelUsuaurio { get; set; }
         
+        public EstadoDeUsuario Estado { get; set; }
+
         public Usuario()
         {
             

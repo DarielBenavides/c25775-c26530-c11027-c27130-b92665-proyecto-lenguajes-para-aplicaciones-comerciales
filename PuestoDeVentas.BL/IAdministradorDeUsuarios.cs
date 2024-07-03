@@ -17,6 +17,11 @@ namespace PuestoDeVentas.BL
         public void NotifiqueElIngresoAlUsuario(Model.Usuario usuario);
         public void NotifiqueElBloqueoAlUsuario(Model.Usuario usuario);
         public void NotifiqueLaCreacionDelNuevoUsuario(Model.Usuario usuario);
+        public List<Model.Usuario> ObtengaLaListaDeUsuariosDesautorizados();
+        public void Autorizar(int id);
+        public Model.Usuario ObtenUsuarioPorCorreoElectronico(string correo, string nombre);
+        public void AgregarUsuarioExterno(Usuario usuario);
+
 
         public void NotifiqueElCambioDeClave(Model.Usuario usuario);
 

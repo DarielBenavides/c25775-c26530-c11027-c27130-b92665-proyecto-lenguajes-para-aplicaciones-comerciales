@@ -33,20 +33,29 @@ namespace PuestoDeVentas.BL
         }
         public void AgregaElUsuario(Usuario usuario)
         {
-            if (usuario.ClaveDelUsuario == usuario.ConfirmarLaClave)
+           if (usuario.ClaveDelUsuario == usuario.ConfirmarLaClave)
             {
                 usuario.RolDelUsuaurio = "Usuario Normal";
+                usuario.Estado=EstadoDeUsuario.Desautorizado;
                 ElContextoBD.Usuarios.Add(usuario);
                 ElContextoBD.SaveChanges();
                 NotifiqueLaCreacionDelNuevoUsuario(usuario);
 
-            }
-            else
-            {
-                throw new Exception("Las contraseñas no coinciden.");
-            }
+           }
+           else
+          {
+               throw new Exception("Las contraseñas no coinciden.");
+           }
 
 
+        }
+        public void AgregarUsuarioExterno(Usuario usuario)
+        {
+            usuario.RolDelUsuaurio = "Usuario Normal";
+            usuario.Estado = EstadoDeUsuario.Desautorizado;
+            ElContextoBD.Usuarios.Add(usuario);
+            ElContextoBD.SaveChanges();
+           // NotifiqueLaCreacionDelNuevoUsuario(usuario);
         }
 
         public void CambieLaClaveDelUsuario(Usuario usuario, string laClaveDelUsuario)
@@ -86,9 +95,34 @@ namespace PuestoDeVentas.BL
             elUsuario = ElContextoBD.Usuarios
                 .Where(u => u.NombreDelUsuario == nombre && u.ClaveDelUsuario == clave)
                 .FirstOrDefault();
+            
             return elUsuario;
         }
+        public Model.Usuario ObtenerElUsuarioPorId(int id)
+        {
+            Model.Usuario usuario;
+            usuario = ElContextoBD.Usuarios.Find(id);
+            return usuario;
+        }
+        public void Autorizar(int id)
+        {
+            Model.Usuario usuario;
+            usuario = ObtenerElUsuarioPorId(id);
+            usuario.Estado = EstadoDeUsuario.Autorizado;
+            ElContextoBD.Usuarios.Update(usuario);
+            ElContextoBD.SaveChanges();
+        }
+        public List<Model.Usuario> ObtengaLaListaDeUsuariosDesautorizados()
+        {
+           var resultado= from c in ElContextoBD.Usuarios where c.Estado == Model.EstadoDeUsuario.Desautorizado select c;
+            return (List<Model.Usuario>) resultado.ToList();
 
+        }
+
+        public Model.Usuario ObtenUsuarioPorCorreoElectronico(string correo,string nombre)
+        {
+            return ElContextoBD.Usuarios.FirstOrDefault(u => u.CorreoElectronicoDelUsuario == correo&&u.NombreDelUsuario==nombre);
+        }
 
         public bool ExisteElUsuario(string nombreDeUsuario)
         {
