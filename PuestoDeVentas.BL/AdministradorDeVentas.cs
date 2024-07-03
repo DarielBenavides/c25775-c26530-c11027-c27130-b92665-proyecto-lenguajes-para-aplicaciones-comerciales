@@ -122,8 +122,6 @@ namespace PuestoDeVentas.BL
             {
                 throw new Exception("No puede inicar una venta porque no tiene una caja abierta.");
             }
-
-
         }
         public List<Model.DetallesVenta> ObtengaLaListaDeVentas()
         {
@@ -151,12 +149,18 @@ namespace PuestoDeVentas.BL
         }
         public void TerminarVenta(Model.Ventas venta, int id)
         {
-
+            decimal subtotal = venta.SubTotal;
+            decimal porcentajeDeDescuento = venta.PorcentajeDeDescuento;
+            decimal montoDelDescuento = subtotal * (porcentajeDeDescuento / 100);
             Model.Ventas ventaAterminar = ObtenerVentaPorId(id);
 
             ventaAterminar.EstadoDeVenta = Model.EstadoDeVenta.EstadoDeVentaTerminada;
             ventaAterminar.TipoDePago= venta.TipoDePago;
-            ventaAterminar.TotalDeLaVenta += venta.SubTotal-venta.MontoDeDescuento;
+
+            ventaAterminar.PorcentajeDeDescuento = venta.PorcentajeDeDescuento;
+            ventaAterminar.MontoDeDescuento = montoDelDescuento;  
+            ventaAterminar.TotalDeLaVenta = venta.SubTotal - montoDelDescuento;
+
             ElContextoBD.Ventas.Update(ventaAterminar);
             ElContextoBD.SaveChanges();
 
@@ -173,7 +177,7 @@ namespace PuestoDeVentas.BL
             ElContextoBD.VentaDetalles.Remove(detalleVenta);
 
             ElContextoBD.SaveChanges();
-
+            
         }
 
 

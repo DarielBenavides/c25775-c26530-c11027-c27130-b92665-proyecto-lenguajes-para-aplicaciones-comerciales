@@ -28,7 +28,7 @@ namespace PuestoDeVentas.Model
         public int CantidadDelItem { get; set; }
 
         [RegularExpression(@"^\d+(\.\d{1,2})?$", ErrorMessage = "El campo \"Precio\" debe ser un número decimal válido.")]
-        [Column("Precio", TypeName = "money")]
+        [Column("Precio")]
         [Display(Name = "Precio")]
         [Required(ErrorMessage = "El campo \"Precio\" no puede quedar vacío ")]
         [DisplayFormat(DataFormatString = "{0:C}", ApplyFormatInEditMode = false)]

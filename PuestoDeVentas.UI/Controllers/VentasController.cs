@@ -162,6 +162,7 @@ namespace PuestoDeVentas.UI.Controllers
                     TempData["ErrorMessage"] = "La caja no existe o no está abierta.";
                     return View(venta);
                 }
+               
 
                 ElAdministrador.TerminarVenta(venta, id);
                 ElAdministrador.ActualizarCaja(cajaAModificar, id);
