@@ -8,9 +8,7 @@ using Microsoft.AspNetCore.Localization;
 
 
 var builder = WebApplication.CreateBuilder(args);
-var cultureInfo = new CultureInfo("es-CR");
-CultureInfo.DefaultThreadCurrentCulture = cultureInfo;
-CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
+
 // Add services to the container.
 builder.Services.AddControllersWithViews();
 
@@ -18,6 +16,22 @@ builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeUsuarios, PuestoDeV
 builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeInventarios, PuestoDeVentas.BL.AdministradorDeInventarios>();
 builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeCajas, PuestoDeVentas.BL.AdministradorDeCajas>();
 builder.Services.AddScoped<PuestoDeVentas.BL.IAdministradorDeVentas, PuestoDeVentas.BL.AdministradorDeVentas>();
+
+
+builder.Services.AddControllersWithViews()
+           .AddMvcOptions(options =>
+           {
+               options.ModelBindingMessageProvider.SetValueMustBeANumberAccessor(
+                   _ => "El campo debe ser un número.");
+           });
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    var supportedCultures = new[] { new CultureInfo("en-US") };
+    options.DefaultRequestCulture = new RequestCulture("en-US");
+    options.SupportedCultures = supportedCultures;
+    options.SupportedUICultures = supportedCultures;
+});
 
 builder.Services.AddSession(options =>
 {
@@ -60,12 +74,15 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-app.UseRequestLocalization(new RequestLocalizationOptions
+var supportedCultures = new[] { new CultureInfo("en-US") };
+var localizationOptions = new RequestLocalizationOptions
 {
-    DefaultRequestCulture = new RequestCulture(cultureInfo),
-    SupportedCultures = new List<CultureInfo> { cultureInfo },
-    SupportedUICultures = new List<CultureInfo> { cultureInfo }
-});
+    DefaultRequestCulture = new RequestCulture("en-US"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures
+};
+
+app.UseRequestLocalization(localizationOptions);
 app.UseSession();
 app.UseHttpsRedirection();
 app.UseStaticFiles();

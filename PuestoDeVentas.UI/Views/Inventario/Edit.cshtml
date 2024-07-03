@@ -3,6 +3,7 @@
 @model PuestoDeVentas.Model.Inventario
 
 @{
+    var decimalSeparator = ".";
     ViewData["Title"] = "Edit";
 }
 
@@ -26,10 +27,11 @@
                 </select>
                 <span asp-validation-for="CategoriaDelItem" class="text-danger"></span>
             </div>
-            
+
             <div class="form-group">
                 <label asp-for="Precio" class="control-label"></label>
-                <input asp-for="Precio" class="form-control" value="@Model.Precio.ToString("F2", CultureInfo.InvariantCulture)" />
+                <input asp-for="Precio" class="form-control" type="number" step="0.01" value="@Model.Precio.ToString("F2", CultureInfo.InvariantCulture).Replace(',', '.')" />
+                <span asp-validation-for="Precio" class="text-danger"></span>
                 <span asp-validation-for="Precio" class="text-danger"></span>
             </div>
             <div class="form-group">

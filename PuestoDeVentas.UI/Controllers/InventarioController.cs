@@ -97,11 +97,15 @@ namespace PuestoDeVentas.UI.Controllers
         {
             try
             {
-                string nombreDeUsuario = HttpContext.Session.GetString("Username");
-                item.ModificadoPor = nombreDeUsuario;
-                ElAdministrador.EditeElItem(item);
-                return RedirectToAction(nameof(Index));
-         
+                
+                    string nombreDeUsuario = HttpContext.Session.GetString("Username");
+                    item.ModificadoPor = nombreDeUsuario;
+                    ElAdministrador.EditeElItem(item);
+                    return RedirectToAction(nameof(Index));
+             
+            
+
+
             }
             catch
             {
