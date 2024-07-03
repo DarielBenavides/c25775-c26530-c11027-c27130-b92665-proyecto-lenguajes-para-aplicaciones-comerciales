@@ -12,7 +12,7 @@ namespace PuestoDeVentas.BL
         public void RegistraVenta(Model.Ventas venta, int idCaja);
         public void ActualizarCaja(Model.AperturasCaja caja, int id);
 
-        void ApregarElItemAVenta(Model.DetallesVenta detalleVentas);
+        void AgregarElItemAVenta(Model.DetallesVenta detalleVentas);
         Model.Ventas ObtenerLaVenta(int id);
         List<Model.DetallesVenta> ObtenerListaDeItemDeUnaVenta(int idVenta);
         List<Model.DetallesVenta> ObtengaLaListaDeVentas();

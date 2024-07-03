@@ -66,9 +66,11 @@ namespace PuestoDeVentas.BL
             ventas = ElContextoBD.Ventas.Where(u => u.IdVentas == idVentas && u.EstadoDeVenta == EstadoDeVenta.EstadoDeVentaProceso).FirstOrDefault();
             return ventas;
         }
-        public void ApregarElItemAVenta(Model.DetallesVenta detalleVentas)
-        {
 
+        public void AgregarElItemAVenta(Model.DetallesVenta detalleVentas)
+        {
+            Model.Inventario itemAgregado = ObtenerItemPorId(detalleVentas.Id_Inventario);
+            detalleVentas.Nombre = itemAgregado.NombreDelItem;
             ElContextoBD.VentaDetalles.Add(detalleVentas);
             ElContextoBD.SaveChanges();
 
@@ -101,7 +103,8 @@ namespace PuestoDeVentas.BL
             ElContextoBD.AperturasDeCaja.Update(caja);
             ElContextoBD.SaveChanges();
         }
-       
+      
+
         public void RegistraVenta(Model.Ventas venta, int idCaja)
         {
             Model.AperturasCaja caja = ObtenLaCajaDelUsuarioPorIdCaja(idCaja);
@@ -160,6 +163,20 @@ namespace PuestoDeVentas.BL
             ventaAterminar.PorcentajeDeDescuento = venta.PorcentajeDeDescuento;
             ventaAterminar.MontoDeDescuento = montoDelDescuento;  
             ventaAterminar.TotalDeLaVenta = venta.SubTotal - montoDelDescuento;
+
+            // Obtener los detalles de la venta
+            List<Model.DetallesVenta> detallesVenta = ObtenerListaDeItemDeUnaVenta(id);
+
+            // Actualizar las cantidades en el inventario
+            foreach (var detalle in detallesVenta)
+            {
+                Model.Inventario item = ObtenerItemPorId(detalle.Id_Inventario);
+                if (item != null)
+                {
+                    item.CantidadDelItem -= detalle.Cantidad;
+                    ElContextoBD.Inventarios.Update(item);
+                }
+            }
 
             ElContextoBD.Ventas.Update(ventaAterminar);
             ElContextoBD.SaveChanges();

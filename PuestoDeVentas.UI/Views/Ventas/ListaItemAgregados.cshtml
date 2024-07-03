@@ -12,21 +12,20 @@
 <table class="table">
     <thead>
         <tr>
-            
+
             <th>
-                @Html.DisplayNameFor(model => model.Id_Inventario)
+                @Html.DisplayNameFor(model => model.Nombre)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Cantidad)
             </th>
+            
+            
             <th>
-                @Html.DisplayNameFor(model => model.Precio)
+                @Html.DisplayNameFor(model => model.MontoDesCuento)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Monto)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.MontoDesCuento)
             </th>
             <th></th>
         </tr>
@@ -35,20 +34,18 @@
 @foreach (var item in Model) {
         <tr>
             <td>
-                @Html.DisplayFor(modelItem => item.Id_Inventario)
+                @Html.DisplayFor(modelItem => item.Nombre)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.Cantidad)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Precio)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Monto)
-            </td>
-            <td>
                 @Html.DisplayFor(modelItem => item.MontoDesCuento)
             </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Monto)
+                </td>
+
             
             <td>
                 @Html.ActionLink("Eliminar de lista", "Delete", new { id=item.Id})

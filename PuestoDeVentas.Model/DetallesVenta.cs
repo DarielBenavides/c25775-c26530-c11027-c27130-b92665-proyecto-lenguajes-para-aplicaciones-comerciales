@@ -29,5 +29,7 @@ namespace PuestoDeVentas.Model
         public decimal MontoDesCuento { get; set; }
         [NotMapped]
         public string NombreCliente { get; set; }
+        public string? Nombre { get; set; }
+
     }
 }

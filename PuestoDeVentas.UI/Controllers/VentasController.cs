@@ -84,12 +84,10 @@ namespace PuestoDeVentas.UI.Controllers
                 item.Id_Venta = venta.IdVentas;
                 item.Precio = inventario.Precio;
                 item.Monto = item.Cantidad * item.Precio;
+                
 
-          
-                inventario.CantidadDelItem -= item.Cantidad;
-
-                ElAdministrador.ApregarElItemAVenta(item);
-                ElAdministradorInventario.ActualizarInventario(inventario);
+                ElAdministrador.AgregarElItemAVenta(item);
+               
 
                 return RedirectToAction(nameof(Index));
             }
