@@ -1,9 +1,11 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using Newtonsoft.Json;
 using PuestoDeVentas.Model;
 using System;
+using System.Net.Http.Headers;
 using System.Security.Principal;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -55,15 +57,46 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
         [Authorize]
-        public ActionResult Details(int id)
+        public async Task<IActionResult> Details(int id)
         {
-            var item = ElAdministrador.ObtenerItemPorId(id);
-            var historial = ElAdministrador.ObtengaElHistorialDeUnItem(id);
+
+
+            Model.Inventario inventario;
+            List<Model.HistoricoInventario> historial;
+     
+
+            var cliente = new HttpClient();
+            var query = new Dictionary<string, string>()
+            {
+                ["id"] = id.ToString()
+            };
+
+            var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeInventarios/ObtenerItemPorId", query);
+
+            var respuesta = await cliente.GetAsync(uri);
+            string respuestaDelApi = await respuesta.Content.ReadAsStringAsync();
+
+            inventario = JsonConvert.DeserializeObject<PuestoDeVentas.Model.Inventario>(respuestaDelApi);
+
+
+            var queryparaWiewModel = new Dictionary<string, string>()
+            {
+                ["idInventario"] = id.ToString()
+            };
+
+
+            var uriParaViewModel = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeInventarios/ObtengaElHistorialDeUnItem", queryparaWiewModel);
+            var respuestaDeWiewModel = await cliente.GetAsync(uriParaViewModel);
+            string respuestaDelApiParaWiewModel = await respuestaDeWiewModel.Content.ReadAsStringAsync();
+
+            historial = JsonConvert.DeserializeObject<List<PuestoDeVentas.Model.HistoricoInventario>>(respuestaDelApiParaWiewModel);
+
+
 
             var viewModel = new DetalleDeInventario
             {
-                Item = item,
-                Historico = historial
+                Item = inventario,
+                Historico = historial,
             };
 
             return View(viewModel);
@@ -79,45 +112,77 @@ namespace PuestoDeVentas.UI.Controllers
         [Authorize]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(Model.Inventario item)
+        public async Task<IActionResult> Create(Model.Inventario item)
         {
+            string nombreDeUsuario = HttpContext.Session.GetString("Username");
+            item.ModificadoPor = nombreDeUsuario;
+
+
             try
             {
-                string nombreDeUsuario = HttpContext.Session.GetString("Username");
-                item.ModificadoPor = nombreDeUsuario;
-                
-                ElAdministrador.AgregueElItem(item);
+                var cliente = new HttpClient();
+
+                string json = JsonConvert.SerializeObject(item);
+                var buffer = System.Text.Encoding.UTF8.GetBytes(json);
+                var byteContent = new ByteArrayContent(buffer);
+
+                byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+                await cliente.PostAsync("https://localhost:7019/api/ServicioDeInventarios/AgregueElItem", byteContent);
 
                 return RedirectToAction(nameof(Index));
             }
-            catch(Exception excepcion)
+            catch(Exception ex)
             {
-                TempData["ErrorMessage"] = excepcion.Message;
+                TempData["ErrorMessage"] = ex.Message;
 
                 return View();
             }
         }
 
-        public ActionResult Edit(int id)
+
+
+        public async Task<ActionResult> Edit(int id)
         {
             Model.Inventario item;
-            item = ElAdministrador.ObtenerItemPorId(id);
+
+            var cliente = new HttpClient();
+            var query = new Dictionary<string, string>()
+            {
+                ["id"] = id.ToString()
+            };
+
+            var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeInventarios/ObtenerItemPorId", query);
+
+            var respuesta = await cliente.GetAsync(uri);
+            string respuestaDelApi = await respuesta.Content.ReadAsStringAsync();
+
+            item = JsonConvert.DeserializeObject<PuestoDeVentas.Model.Inventario>(respuestaDelApi);
+
+           
             return View(item);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(Model.Inventario item)
+        public async Task<ActionResult> Edit(Model.Inventario item)
         {
             try
             {
                 
                     string nombreDeUsuario = HttpContext.Session.GetString("Username");
                     item.ModificadoPor = nombreDeUsuario;
-                    ElAdministrador.EditeElItem(item);
-                    return RedirectToAction(nameof(Index));
-             
-            
+
+                var cliente = new HttpClient();
+                string json = JsonConvert.SerializeObject(item);
+
+                var buffer = System.Text.Encoding.UTF8.GetBytes(json);
+                var byteContent = new ByteArrayContent(buffer);
+
+                byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+
+                var respuesta = await cliente.PutAsync("https://localhost:7019/api/ServicioDeInventarios/EditeElItem", byteContent);
+
+                return RedirectToAction(nameof(Index));
 
 
             }
