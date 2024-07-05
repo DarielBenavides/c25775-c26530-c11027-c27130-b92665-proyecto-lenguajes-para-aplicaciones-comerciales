@@ -30,6 +30,20 @@ namespace PuestoDeVentas.SI.Controllers
             return ElAdministrador.ObtenElUsuario (nombre, clave);
             
             }
+        [HttpGet("ObtengaLaListaDeUsuariosDesautorizados")]
+        public List<Model.Usuario> ObtengaLaListaDeUsuariosDesautorizados()
+        {
+            return ElAdministrador.ObtengaLaListaDeUsuariosDesautorizados();
+        }
+        [HttpPost("AgregaElUsuario")]
+        public IActionResult AgregaElUsuario([FromBody]Model.Usuario usuario)
+        {
+            ElAdministrador.AgregaElUsuario(usuario);
+            return Ok(usuario);
+        }
+
+
+
 
 
     }

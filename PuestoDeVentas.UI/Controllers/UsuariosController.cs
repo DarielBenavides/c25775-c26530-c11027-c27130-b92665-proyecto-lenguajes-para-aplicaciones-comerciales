@@ -10,6 +10,8 @@ using PuestoDeVentas.Model;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.WebUtilities;
 using Newtonsoft.Json;
+using System.Net.Http.Headers;
+using Azure;
 
 namespace PuestoDeVentas.UI.Controllers
 {
@@ -23,11 +25,25 @@ namespace PuestoDeVentas.UI.Controllers
             ElAdministrador = administrador;
         }
         [Authorize(Roles = "Administrador del sistema")]
-        public ActionResult ListaDeDesautorizados()
+        public async Task<IActionResult> ListaDeDesautorizados()
         {
-           List<Model.Usuario> lista= ElAdministrador.ObtengaLaListaDeUsuariosDesautorizados();
+            try
+            {
+                List<Model.Usuario> lista;
+                var httpClient = new HttpClient();
+                var respuesta = await httpClient.GetAsync("https://localhost:7019/api/ServicioDeUsuarios/ObtengaLaListaDeUsuariosDesautorizados");
+                string apiResponse = await respuesta.Content.ReadAsStringAsync();
+                lista = JsonConvert.DeserializeObject<List<Model.Usuario>>(apiResponse);
+                return View(lista);
 
-            return View(lista);
+
+            }
+            catch
+            {
+                return View();
+
+            }
+
         }
         public ActionResult Autorizar(int id)
         {
@@ -284,97 +300,7 @@ namespace PuestoDeVentas.UI.Controllers
 
             }
 
-            /* var usuario = ElAdministrador.ObtenElUsuario(nombreDeUsuario, clave);
 
-                 if (TempData["IntentosFallidos"] == null)
-                 {
-                     TempData["IntentosFallidos"] = 0;
-                 }
-
-                 int intentosFallidos = (int)TempData["IntentosFallidos"];
-
-                 if (nombreDeUsuario == "google" && clave == "google")
-                 {
-                     var propiedades = new AuthenticationProperties
-                     {
-                         RedirectUri = Url.Action("GoogleLoginCallback")
-                     };
-                     return Challenge(propiedades, "Google");
-                 }
-
-                 if (intentosFallidos < 3)
-                 {
-                     if (usuario != null && !ElAdministrador.CompruebeSiEstaBloqueado(nombreDeUsuario))
-                     {
-                         if (usuario.Estado == EstadoDeUsuario.Autorizado)
-                         {
-
-
-                             ElAdministrador.NotifiqueElIngresoAlUsuario(usuario);
-                             TempData.Remove("IntentosFallidos");
-                             ElAdministrador.ElimineElBloqueoDelUsuario(usuario);
-                             HttpContext.Session.SetString("Username", nombreDeUsuario);
-
-                             var reclamos = new List<Claim>
-                         {
-                                new Claim(ClaimTypes.Name, nombreDeUsuario),
-                                new Claim(ClaimTypes.Role, usuario.RolDelUsuaurio)
-                         };
-                             var idCaja = Request.Cookies["IdCaja"];
-                             if (!string.IsNullOrEmpty(idCaja))
-                             {
-                                 HttpContext.Session.SetInt32("IdCaja", int.Parse(idCaja));
-                             }
-
-                             var reclamaIdentidad = new ClaimsIdentity(reclamos, CookieAuthenticationDefaults.AuthenticationScheme);
-                             var propiedadesDeAutor = new AuthenticationProperties();
-                             HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(reclamaIdentidad), propiedadesDeAutor);
-                             return RedirectToAction("Index", "Home");
-                         }
-                         else
-                         {
-
-                             TempData["ErrorMessage"]= "Su usuario aún no ha sido autorizado por el administrador";
-                             return RedirectToAction("Login");
-
-                         }
-                     }
-                     else if (ElAdministrador.ExisteElUsuario(nombreDeUsuario) && !ElAdministrador.CompruebeSiEstaBloqueado(nombreDeUsuario))
-                     {
-                         intentosFallidos++;
-                         TempData["IntentosFallidos"] = intentosFallidos;
-                         TempData.Keep("IntentosFallidos");
-
-                         if (intentosFallidos == 3)
-                         {
-                             ElAdministrador.BloqueaElUsuario(nombreDeUsuario);
-                             TempData["ErrorMessage"] = "Usuario bloqueado.";
-                             TempData["IntentosFallidos"] = 0;
-                             return RedirectToAction("Login");
-                         }
-                         else
-                         {
-                             TempData["ErrorMessage"] = "Nombre de usuario o contraseña incorrectos.";
-                             return RedirectToAction("Login");
-                         }
-                     }
-                     else if (ElAdministrador.CompruebeSiEstaBloqueado(nombreDeUsuario))
-                     {
-                         ElAdministrador.NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(nombreDeUsuario);
-
-                         TempData["ErrorMessage"] = "Usuario bloqueado.";
-                         return RedirectToAction("Login");
-                     }
-                     else
-                     {
-                         TempData["ErrorMessage"] = "Nombre de usuario o contraseña incorrectos.";
-                         return RedirectToAction("Login");
-                     }
-                 }
-                 else
-                 {
-                     return RedirectToAction("Login");
-                 }*/
         }
         [HttpGet]
         public IActionResult Logout()
@@ -392,12 +318,28 @@ namespace PuestoDeVentas.UI.Controllers
         [HttpPost]
 
         [ValidateAntiForgeryToken]
-        public ActionResult Create(Model.Usuario usuario)
+        public async Task<IActionResult> Create(Model.Usuario usuario)
         {
             try
             {
-                ElAdministrador.AgregaElUsuario(usuario);
-                return RedirectToAction(nameof(Login));
+                var httpClient = new HttpClient();
+                string json = JsonConvert.SerializeObject(usuario);
+                var buffer = System.Text.Encoding.UTF8.GetBytes(json);
+                var byteContent = new ByteArrayContent(buffer);
+                byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+                var response = await httpClient.PostAsync("https://localhost:7019/api/ServicioDeUsuarios/AgregaElUsuario", byteContent);
+
+                if (response.IsSuccessStatusCode)
+                {
+                    return RedirectToAction(nameof(Login));
+                }
+                else
+                {
+                    var errorContent = await response.Content.ReadAsStringAsync();
+                    TempData["ErrorMessage"] = $"Error: {response.StatusCode}, {errorContent}";
+                    return View();
+                }
+
             }
             catch (Exception excepcion)
             {

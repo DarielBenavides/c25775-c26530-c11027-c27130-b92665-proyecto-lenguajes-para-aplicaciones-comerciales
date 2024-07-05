@@ -36,8 +36,8 @@ namespace PuestoDeVentas.Model
         public string CorreoElectronicoDelUsuario { get; set; }
 
         [Column("Rol")]
-        public string RolDelUsuaurio { get; set; }
-        
+        public string RolDelUsuaurio { get; set; } = "Usuario Normal";
+
         public EstadoDeUsuario Estado { get; set; }
 
         public Usuario()
