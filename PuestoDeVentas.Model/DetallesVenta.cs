@@ -19,7 +19,8 @@ namespace PuestoDeVentas.Model
         [Column(TypeName = "money")]
         public decimal Precio { get; set; }
         [Column(TypeName = "money")]
-        
+        [Display(Name = "Total")]
+
 
         public decimal Monto { get; set; }
         [Column(TypeName = "money")]

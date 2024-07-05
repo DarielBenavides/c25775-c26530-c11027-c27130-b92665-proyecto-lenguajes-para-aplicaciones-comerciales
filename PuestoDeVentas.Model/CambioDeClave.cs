@@ -10,7 +10,7 @@ namespace PuestoDeVentas.Model
     public class CambioDeClave
     {
         [Required(ErrorMessage = "El nombre de usuario es obligatorio, no debe quedar vacío.")]
-        [Display(Name = "Nombre de usuario")]
+        [Display(Name = "Nombre")]
         public string NombreDelUsuario { get; set; }
 
         [Required(ErrorMessage = "La clave es requerida.")]

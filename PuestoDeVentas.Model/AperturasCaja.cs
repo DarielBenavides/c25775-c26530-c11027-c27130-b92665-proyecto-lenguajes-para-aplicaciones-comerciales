@@ -25,6 +25,7 @@ namespace PuestoDeVentas.Model
         public string? Observaciones { get; set; }
         [Column("Estado")]
         public EstadoDeAperturaCaja EstadoDeLaCaja { get; set; }
+        [Display(Name = "SINPEMóvil")]
         public decimal? Sinpe { get;  set; }
         public decimal? Tarjeta { get; set; }
         public decimal? Efectivo { get; set; }
