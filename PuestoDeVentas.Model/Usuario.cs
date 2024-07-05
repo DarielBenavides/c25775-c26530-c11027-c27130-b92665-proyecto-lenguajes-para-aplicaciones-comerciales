@@ -11,28 +11,28 @@ namespace PuestoDeVentas.Model
         public int Id_Usuario { get; set; }
 
         [Column("NombreDelUsuario")]
-        [Required(ErrorMessage = "El campo \"Nombre de usario\"  no puede quedar vacío ")]
-        [Display(Name = "Nombre de usario")]
+        [Required(ErrorMessage = "El campo \"Nombre\"  no puede quedar vacío ")]
+        [Display(Name = "Nombre")]
         public string NombreDelUsuario { get; set; }
 
         [Column("ClaveDelUsuario")]
         [DataType(DataType.Password)]
-        [Required(ErrorMessage = "El campo \"Clave de usario\"  no puede quedar vacío ")]
-        [Display(Name = "Clave de usario")]
+        [Required(ErrorMessage = "El campo \"Clave\"  no puede quedar vacío ")]
+        [Display(Name = "Clave")]
         public string ClaveDelUsuario { get; set; }
 
 
         [NotMapped]
         [DataType(DataType.Password)]
-        [Required(ErrorMessage = "El campo \"Confirmar clave de usario\"  no puede quedar vacío ")]
-        [Display(Name = "Confirmar clave de usario")]
+        [Required(ErrorMessage = "El campo \"Confirmar clave\"  no puede quedar vacío ")]
+        [Display(Name = "Confirmar clave")]
         [Compare("ClaveDelUsuario", ErrorMessage = "Las claves no coinciden.")]
         public string ConfirmarLaClave { get; set; }
 
         [Column("CorreoElectronico")]
-        [EmailAddress(ErrorMessage = "El correo electrónico no es válido.")]
-        [Required(ErrorMessage = "El campo \"Correo electronico\"  no puede quedar vacío ")]
-        [Display(Name = "Correo electronico")]
+        [EmailAddress(ErrorMessage = "El Correo Electrónico no es válido.")]
+        [Required(ErrorMessage = "El campo \"Correo Electrónico\"  no puede quedar vacío ")]
+        [Display(Name = "Correo Electrónico")]
         public string CorreoElectronicoDelUsuario { get; set; }
 
         [Column("Rol")]

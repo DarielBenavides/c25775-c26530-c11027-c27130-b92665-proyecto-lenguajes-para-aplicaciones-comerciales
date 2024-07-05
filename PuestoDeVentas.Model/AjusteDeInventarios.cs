@@ -25,14 +25,14 @@ namespace PuestoDeVentas.Model
         [Column("CantidadActual")]
         public int CantidadActual { get; set;}
 
-        [Display(Name = "Nuevo Ajuste")]
+        [Display(Name = "Ajuste")]
         [Column("Ajuste")]
         [RegularExpression(@"^\d+$", ErrorMessage = "El campo \"Nuevo Ajuste\" debe ser un número entero válido.")]
         [Required(ErrorMessage = "El campo \"Nuevo Ajuste\" no puede quedar vacío ")]
         public int Ajuste {  get; set; }
 
         [Column("Tipo")]
-        [Display(Name = "Tipo de Ajuste")]
+        [Display(Name = "Tipo")]
         public TipoAjuste TipoDeAjuste { get; set; }
 
         [Column("Observaciones")]
@@ -41,10 +41,10 @@ namespace PuestoDeVentas.Model
         public string Observaciones { get; set; }
 
 
-        [Display(Name = "Nombre de usuario")]
+        [Display(Name = "Usuario")]
         [ForeignKey("UserId")]
         public string UserId { get; set; }
-        [Display(Name = "Fecha del ajuste")]
+        [Display(Name = "Fecha")]
         [Column("Fecha")]
         public DateTime FechaDelAjusteDeInventarios { get; set; }
 

@@ -41,13 +41,15 @@
     <thead>
         <tr>
             <th>
-                Nombre del usuario
+                Tipo de modificación
+
             </th>
             <th>
                 Fecha y hora
             </th>
             <th>
-                Tipo de modificación 
+                Nombre del usuario
+
             </th>
         </tr>
     </thead>
@@ -56,13 +58,15 @@
         {
             <tr>
                 <td>
-                    @Html.DisplayFor(modelItem => item.NombreDelUsuario)
+                    @Html.DisplayFor(modelItem => item.TipoDeModificacion)
+
                 </td>
                 <td>
                     @Html.DisplayFor(modelItem => item.FechaYHoraDelHistorico)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.TipoDeModificacion)
+                    @Html.DisplayFor(modelItem => item.NombreDelUsuario)
+
                 </td>
             </tr>
         }
