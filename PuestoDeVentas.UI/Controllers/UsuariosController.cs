@@ -8,6 +8,8 @@ using Facebook;
 using System.Security.Claims;
 using PuestoDeVentas.Model;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.WebUtilities;
+using Newtonsoft.Json;
 
 namespace PuestoDeVentas.UI.Controllers
 {
@@ -167,10 +169,21 @@ namespace PuestoDeVentas.UI.Controllers
             }
 
             [HttpPost]
-            public IActionResult Login(string nombreDeUsuario, string clave)
+            public async Task<IActionResult> Login(string nombreDeUsuario, string clave)
             {
-                var usuario = ElAdministrador.ObtenElUsuario(nombreDeUsuario, clave);
-
+            var httpClient = new HttpClient();
+            Model.Usuario usuario;
+            try
+            {
+                var query = new Dictionary<string, string>()
+                {
+                    ["nombre"] = nombreDeUsuario.ToString(),
+                    ["clave"] = clave.ToString()
+                };  
+                var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeUsuarios/ObtenElUsuario", query);
+                var response = await httpClient.GetAsync(uri);
+                string apiResponse = await response.Content.ReadAsStringAsync();
+                usuario = JsonConvert.DeserializeObject<Model.Usuario>(apiResponse);
                 if (TempData["IntentosFallidos"] == null)
                 {
                     TempData["IntentosFallidos"] = 0;
@@ -201,10 +214,10 @@ namespace PuestoDeVentas.UI.Controllers
                             HttpContext.Session.SetString("Username", nombreDeUsuario);
 
                             var reclamos = new List<Claim>
-                        {
-                               new Claim(ClaimTypes.Name, nombreDeUsuario),
-                               new Claim(ClaimTypes.Role, usuario.RolDelUsuaurio)
-                        };
+                         {
+                                new Claim(ClaimTypes.Name, nombreDeUsuario),
+                                new Claim(ClaimTypes.Role, usuario.RolDelUsuaurio)
+                         };
                             var idCaja = Request.Cookies["IdCaja"];
                             if (!string.IsNullOrEmpty(idCaja))
                             {
@@ -219,7 +232,7 @@ namespace PuestoDeVentas.UI.Controllers
                         else
                         {
 
-                            TempData["ErrorMessage"]= "Su usuario aún no ha sido autorizado por el administrador";
+                            TempData["ErrorMessage"] = "Su usuario aún no ha sido autorizado por el administrador";
                             return RedirectToAction("Login");
 
                         }
@@ -260,7 +273,109 @@ namespace PuestoDeVentas.UI.Controllers
                 {
                     return RedirectToAction("Login");
                 }
+
+
             }
+            catch(Exception ex)
+            {
+                TempData["ErrorMessage"] = "Algo salio mal "+ex;
+
+                return RedirectToAction("Login");
+
+            }
+
+            /* var usuario = ElAdministrador.ObtenElUsuario(nombreDeUsuario, clave);
+
+                 if (TempData["IntentosFallidos"] == null)
+                 {
+                     TempData["IntentosFallidos"] = 0;
+                 }
+
+                 int intentosFallidos = (int)TempData["IntentosFallidos"];
+
+                 if (nombreDeUsuario == "google" && clave == "google")
+                 {
+                     var propiedades = new AuthenticationProperties
+                     {
+                         RedirectUri = Url.Action("GoogleLoginCallback")
+                     };
+                     return Challenge(propiedades, "Google");
+                 }
+
+                 if (intentosFallidos < 3)
+                 {
+                     if (usuario != null && !ElAdministrador.CompruebeSiEstaBloqueado(nombreDeUsuario))
+                     {
+                         if (usuario.Estado == EstadoDeUsuario.Autorizado)
+                         {
+
+
+                             ElAdministrador.NotifiqueElIngresoAlUsuario(usuario);
+                             TempData.Remove("IntentosFallidos");
+                             ElAdministrador.ElimineElBloqueoDelUsuario(usuario);
+                             HttpContext.Session.SetString("Username", nombreDeUsuario);
+
+                             var reclamos = new List<Claim>
+                         {
+                                new Claim(ClaimTypes.Name, nombreDeUsuario),
+                                new Claim(ClaimTypes.Role, usuario.RolDelUsuaurio)
+                         };
+                             var idCaja = Request.Cookies["IdCaja"];
+                             if (!string.IsNullOrEmpty(idCaja))
+                             {
+                                 HttpContext.Session.SetInt32("IdCaja", int.Parse(idCaja));
+                             }
+
+                             var reclamaIdentidad = new ClaimsIdentity(reclamos, CookieAuthenticationDefaults.AuthenticationScheme);
+                             var propiedadesDeAutor = new AuthenticationProperties();
+                             HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(reclamaIdentidad), propiedadesDeAutor);
+                             return RedirectToAction("Index", "Home");
+                         }
+                         else
+                         {
+
+                             TempData["ErrorMessage"]= "Su usuario aún no ha sido autorizado por el administrador";
+                             return RedirectToAction("Login");
+
+                         }
+                     }
+                     else if (ElAdministrador.ExisteElUsuario(nombreDeUsuario) && !ElAdministrador.CompruebeSiEstaBloqueado(nombreDeUsuario))
+                     {
+                         intentosFallidos++;
+                         TempData["IntentosFallidos"] = intentosFallidos;
+                         TempData.Keep("IntentosFallidos");
+
+                         if (intentosFallidos == 3)
+                         {
+                             ElAdministrador.BloqueaElUsuario(nombreDeUsuario);
+                             TempData["ErrorMessage"] = "Usuario bloqueado.";
+                             TempData["IntentosFallidos"] = 0;
+                             return RedirectToAction("Login");
+                         }
+                         else
+                         {
+                             TempData["ErrorMessage"] = "Nombre de usuario o contraseña incorrectos.";
+                             return RedirectToAction("Login");
+                         }
+                     }
+                     else if (ElAdministrador.CompruebeSiEstaBloqueado(nombreDeUsuario))
+                     {
+                         ElAdministrador.NotifiqueElIntentoDeIngresoAlUsuarioBloqueado(nombreDeUsuario);
+
+                         TempData["ErrorMessage"] = "Usuario bloqueado.";
+                         return RedirectToAction("Login");
+                     }
+                     else
+                     {
+                         TempData["ErrorMessage"] = "Nombre de usuario o contraseña incorrectos.";
+                         return RedirectToAction("Login");
+                     }
+                 }
+                 else
+                 {
+                     return RedirectToAction("Login");
+                 }*/
+        }
         [HttpGet]
         public IActionResult Logout()
         {

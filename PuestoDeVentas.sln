@@ -9,7 +9,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PuestoDeVentas.DA", "Puesto
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PuestoDeVentas.BL", "PuestoDeVentas.BL\PuestoDeVentas.BL.csproj", "{CA41FEA1-A3C7-42E8-95A1-9083704F4FA7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PuestoDeVentas.UI", "PuestoDeVentas.UI\PuestoDeVentas.UI.csproj", "{E338F568-9CBD-4B12-9242-8B092495DD73}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "PuestoDeVentas.UI", "PuestoDeVentas.UI\PuestoDeVentas.UI.csproj", "{E338F568-9CBD-4B12-9242-8B092495DD73}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PuestoDeVentas.SI", "PuestoDeVentas.SI\PuestoDeVentas.SI.csproj", "{7BD33D47-AB08-4B49-9073-977FC4D7A908}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -33,6 +35,10 @@ Global
 		{E338F568-9CBD-4B12-9242-8B092495DD73}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E338F568-9CBD-4B12-9242-8B092495DD73}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{E338F568-9CBD-4B12-9242-8B092495DD73}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7BD33D47-AB08-4B49-9073-977FC4D7A908}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7BD33D47-AB08-4B49-9073-977FC4D7A908}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7BD33D47-AB08-4B49-9073-977FC4D7A908}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7BD33D47-AB08-4B49-9073-977FC4D7A908}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
