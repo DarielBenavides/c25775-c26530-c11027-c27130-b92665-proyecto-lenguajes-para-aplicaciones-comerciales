@@ -1,8 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
+using Newtonsoft.Json;
 using PuestoDeVentas.Model;
 using System;
+using System.Net.Http.Headers;
 
 namespace PuestoDeVentas.UI.Controllers
 {
@@ -18,41 +22,87 @@ namespace PuestoDeVentas.UI.Controllers
 
         [Authorize]
         
-        public ActionResult Index(String nombre)
+        public  async Task <ActionResult> Index(String nombre)
         {
-            List<Model.Inventario> lista = ElAdministrador.ObtengaElInventario();
+
+
+            List<Model.Inventario> lista;
             bool filtroRealizado = !string.IsNullOrEmpty(nombre);
 
-            if (filtroRealizado)
+            var httpClient = new HttpClient();
+            try
             {
-                List<Model.Inventario> listaFiltrado = lista
-                    .Where(x => x.NombreDelItem.Contains(nombre, StringComparison.OrdinalIgnoreCase))
-                    .ToList();
-                ViewBag.FiltroRealizado = true;
-                return View(listaFiltrado);
-
-             }
-            else
-            {
-
-                ViewBag.FiltroRealizado = false;
-                return View(lista);
+                var respuesta = await httpClient.GetAsync("https://localhost:7019/api/ServicioDeInventarios/ObtengaElInventario");
+                string apiResponse = await respuesta.Content.ReadAsStringAsync();
+                lista = JsonConvert.DeserializeObject<List<Model.Inventario>>(apiResponse);
+                if (filtroRealizado)
+                {
+                    List<Model.Inventario> listaFiltrado = lista
+                        .Where(x => x.NombreDelItem.Contains(nombre, StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                    ViewBag.FiltroRealizado = true;
+                    return View(listaFiltrado);
+                }
+                else
+                {
+                    ViewBag.FiltroRealizado = false;
+                    return View(lista);
+                }
             }
+            catch
+            {
+                return View();
+            }
+
 
         }
 
-        public ActionResult Details(int id)
+
+        public async Task<ActionResult> Details(int id)
         {
-            Model.AjusteDeInventarios elAjuste = ElAdministrador.ObtenerAjustePorId(id);
-            return View(elAjuste);
+
+            Model.AjusteDeInventarios ajuste;
+            var cliente = new HttpClient();
+
+            var query = new Dictionary<string, string>()
+            {
+
+                ["id"] = id.ToString(),
+            };
+
+            var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeAjusteDeInventarios/ObtenerAjustePorId", query);
+
+            var response = await cliente.GetAsync(uri);
+            string apiResponse = await response.Content.ReadAsStringAsync();
+            ajuste = JsonConvert.DeserializeObject<Model.AjusteDeInventarios>(apiResponse);
+            return View(ajuste);
         }
 
         [Authorize]
-        public ActionResult Create(int id)
+
+        public async Task<ActionResult> Create(int id)
         {
-            Model.Inventario inventario = ElAdministrador.ObtenerItemPorId(id);
-            Model.AjusteDeInventarios ajuste= new Model.AjusteDeInventarios();
-            
+
+            Model.Inventario inventario;
+            Model.AjusteDeInventarios ajuste;
+
+
+            var clientehttp = new HttpClient();
+
+            var query = new Dictionary<string, string>()
+            {
+
+                ["id"] = id.ToString()
+            };
+
+            var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeInventarios/ObtenerItemPorId", query);
+
+            var respuesta = await clientehttp.GetAsync(uri);
+            string respuestaDelApi = await respuesta.Content.ReadAsStringAsync();
+
+            inventario = JsonConvert.DeserializeObject<Model.Inventario>(respuestaDelApi);
+
+            ajuste = new Model.AjusteDeInventarios();
             ajuste.CantidadActual = inventario.CantidadDelItem;
             ajuste.Id_Inventario = inventario.Id;
 
@@ -62,28 +112,38 @@ namespace PuestoDeVentas.UI.Controllers
         
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(Model.AjusteDeInventarios item)
+        public async Task<IActionResult> Create(Model.AjusteDeInventarios item)
         {
+            var cliente = new HttpClient();
+            bool sePuedeAjustar = ElAdministrador.SePuedeAjustar(item);
+
+
             try
             {
+
                 if (ElAdministrador.SePuedeAjustar(item))
                 {
                     string nombreDeUsuario = HttpContext.Session.GetString("Username");
                     item.UserId = nombreDeUsuario;
+                    string json = JsonConvert.SerializeObject(item);
+                    var buffer = System.Text.Encoding.UTF8.GetBytes(json);
+                    var byteContent = new ByteArrayContent(buffer);
 
+                    byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json"); 
 
-                    ElAdministrador.AgregueUnAjuste(item);
+                    await cliente.PostAsync("https://localhost:7019/api/ServicioDeAjusteDeInventarios/AgregueUnAjuste", byteContent);
 
-                    return RedirectToAction(nameof(Index));
 
                 }
                 else
                 {
                   
                     TempData["ErrorMessage"] = "No hay suficiente inventario";
+                    return View();
                 }
-                return RedirectToAction(nameof(Create));
 
+
+                return RedirectToAction(nameof(Index));
             }
             catch (Exception excepcion)
             {
@@ -91,14 +151,32 @@ namespace PuestoDeVentas.UI.Controllers
 
                 return View();
             }
+
+
+
         }
 
         [Authorize]
-        public ActionResult HistorialDeAjustes(int id)
+        public async Task<ActionResult> HistorialDeAjustes(int id)
         {
-            List<Model.AjusteDeInventarios> historial = ElAdministrador.ObtengaElHistorialDeAjustes(id);
 
+            var cliente = new HttpClient();
+            List<Model.AjusteDeInventarios> historial;
+
+
+            var query = new Dictionary<string, string>()
+            {
+
+                ["id"] = id.ToString(),
+            };
+
+            var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeAjusteDeInventarios/HistorialDeAjustes", query);
+
+            var response = await cliente.GetAsync(uri);
+            string apiResponse = await response.Content.ReadAsStringAsync();
+            historial = JsonConvert.DeserializeObject<List<Model.AjusteDeInventarios>>(apiResponse);
             return View(historial);
+
         }
 
 
