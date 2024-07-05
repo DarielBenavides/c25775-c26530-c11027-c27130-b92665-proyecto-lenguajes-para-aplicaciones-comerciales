@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Newtonsoft.Json;
 using PuestoDeVentas.Model;
 using System;
 using System.Security.Principal;
@@ -20,24 +21,37 @@ namespace PuestoDeVentas.UI.Controllers
         }
 
         [Authorize]
-        public ActionResult Index(string nombre)
+        public async Task<IActionResult> Index(string nombre)
         {
-            List<Model.Inventario> lista = ElAdministrador.ObtengaElInventario();
+            List<Model.Inventario> lista ;
             bool filtroRealizado = !string.IsNullOrEmpty(nombre);
 
-            if (filtroRealizado)
+            var httpClient = new HttpClient();
+            try
             {
-                List<Model.Inventario> listaFiltrado = lista
-                    .Where(x => x.NombreDelItem.Contains(nombre, StringComparison.OrdinalIgnoreCase))
-                    .ToList();
-                ViewBag.FiltroRealizado = true;
-                return View(listaFiltrado);
+                var respuesta = await httpClient.GetAsync("https://localhost:7019/api/ServicioDeInventarios/ObtengaElInventario");
+                string apiResponse = await respuesta.Content.ReadAsStringAsync();
+                lista = JsonConvert.DeserializeObject<List<Model.Inventario>>(apiResponse);
+                if (filtroRealizado)
+                {
+                    List<Model.Inventario> listaFiltrado = lista
+                        .Where(x => x.NombreDelItem.Contains(nombre, StringComparison.OrdinalIgnoreCase))
+                        .ToList();
+                    ViewBag.FiltroRealizado = true;
+                    return View(listaFiltrado);
+                }
+                else
+                {
+                    ViewBag.FiltroRealizado = false;
+                    return View(lista);
+                }
             }
-            else
+            catch
             {
-                ViewBag.FiltroRealizado = false;
-                return View(lista);
+                return View();
+
             }
+
         }
 
         [Authorize]

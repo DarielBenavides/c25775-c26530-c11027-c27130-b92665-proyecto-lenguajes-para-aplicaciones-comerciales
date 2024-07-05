@@ -8,21 +8,23 @@ namespace PuestoDeVentas.SI.Controllers
     [ApiController]
     public class ServicioDeInventariosController : ControllerBase
     {
-        PuestoDeVentas.DA.DBContexto DBContexto;
-        PuestoDeVentas.BL.AdministradorDeInventarios ServiciosDelComercio;
+        
+        private readonly BL.IAdministradorDeInventarios ElAdministrador;
 
-        public ServicioDeInventariosController(PuestoDeVentas.DA.DBContexto elContexto)
+        public ServicioDeInventariosController(PuestoDeVentas.BL.IAdministradorDeInventarios administrador)
         {
-
-            DBContexto = elContexto;
-
-            ServiciosDelComercio = new PuestoDeVentas.BL.AdministradorDeInventarios(elContexto);
+            ElAdministrador = administrador;
 
         }
-        [HttpGet("ObtengaElInventario")]
-        public Model.Inventario ObtengaElInventario(int id)
+        [HttpGet("ObtenerItemPorId")]
+        public Model.Inventario ObtenerItemPorId(int id)
         {
-          return  ServiciosDelComercio.ObtenerItemPorId(id);
+          return  ElAdministrador.ObtenerItemPorId(id);
+        }
+        [HttpGet("ObtengaElInventario")]
+        public List<Model.Inventario> ObtengaElInventario()
+        {
+            return ElAdministrador.ObtengaElInventario();
         }
     }
 }
