@@ -213,7 +213,7 @@ namespace PuestoDeVentas.UI.Controllers
                 {
 
                     client_id = "1795556190924809",
-                    redirect_uri = "https://puestodeventasui20240705210925.azurewebsites.net/InicioDeSesionConFacebook",
+                    redirect_uri = "https://puestodeventasui20240705210925.azurewebsites.net/Usuarios/InicioDeSesionConFacebook",
                     scope = "public_profile, email"
                 });
 
