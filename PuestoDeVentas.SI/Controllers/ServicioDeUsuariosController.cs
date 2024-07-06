@@ -75,5 +75,12 @@ namespace PuestoDeVentas.SI.Controllers
             }
         }
 
+        [HttpGet("ObtenElUsuarioPorNombreDeUsuario")]
+        public Model.Usuario ObtenElUsuarioPorNombreDeUsuario(string nombre)
+        {
+            return ElAdministrador.ObtenElUsuarioPorNombreDeUsuario(nombre);
+
+        }
+
     }
 }

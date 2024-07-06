@@ -413,13 +413,25 @@ namespace PuestoDeVentas.UI.Controllers
         [HttpPost]
 
         [ValidateAntiForgeryToken]
-        public ActionResult CambioDeClave(CambioDeClave cambioDeClave)
+        public async Task <IActionResult> CambioDeClave(CambioDeClave cambioDeClave)
         {
             if (ModelState.IsValid)
             {
+                var httpClient = new HttpClient();
+
                 try
                 {
-                    Model.Usuario elUsuario = ElAdministrador.ObtenElUsuarioPorNombreDeUsuario(cambioDeClave.NombreDelUsuario);
+                    Model.Usuario elUsuario;
+                    var query = new Dictionary<string, string>()
+                    {
+                        ["nombre"] = cambioDeClave.NombreDelUsuario
+                    };
+
+                    var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeUsuarios/ObtenElUsuarioPorNombreDeUsuario", query);
+                    var response = await httpClient.GetAsync(uri);
+                    string apiResponse = await response.Content.ReadAsStringAsync();
+                    elUsuario = JsonConvert.DeserializeObject<Model.Usuario>(apiResponse);
+                    
                     if (elUsuario == null)
                     {
                         ModelState.AddModelError("", "Usuario no encontrado.");
