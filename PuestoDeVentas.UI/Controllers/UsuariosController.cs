@@ -427,7 +427,7 @@ namespace PuestoDeVentas.UI.Controllers
                         ["nombre"] = cambioDeClave.NombreDelUsuario
                     };
 
-                    var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeUsuarios/ObtenElUsuarioPorNombreDeUsuario", query);
+                    var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeUsuarios/ObtenElUsuarioPorNombreDeUsuario", query);
                     var response = await httpClient.GetAsync(uri);
                     string apiResponse = await response.Content.ReadAsStringAsync();
                     elUsuario = JsonConvert.DeserializeObject<Model.Usuario>(apiResponse);
