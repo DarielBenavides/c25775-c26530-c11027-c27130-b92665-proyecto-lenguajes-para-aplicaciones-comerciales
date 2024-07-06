@@ -5,6 +5,8 @@ using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
 using Microsoft.AspNetCore.Localization;
+using System;
+
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,8 +29,8 @@ builder.Services.AddControllersWithViews()
 
 builder.Services.Configure<RequestLocalizationOptions>(options =>
 {
-    var supportedCultures = new[] { new CultureInfo("en-US") };
-    options.DefaultRequestCulture = new RequestCulture("en-US");
+    var supportedCultures = new[] { new CultureInfo("es-CR") };
+    options.DefaultRequestCulture = new RequestCulture("es-CR");
     options.SupportedCultures = supportedCultures;
     options.SupportedUICultures = supportedCultures;
 });
@@ -74,10 +76,10 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-var supportedCultures = new[] { new CultureInfo("en-US") };
+var supportedCultures = new[] { new CultureInfo("es-CR") };
 var localizationOptions = new RequestLocalizationOptions
 {
-    DefaultRequestCulture = new RequestCulture("en-US"),
+    DefaultRequestCulture = new RequestCulture("es-CR"),
     SupportedCultures = supportedCultures,
     SupportedUICultures = supportedCultures
 };

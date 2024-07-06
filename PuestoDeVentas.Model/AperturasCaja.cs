@@ -16,10 +16,14 @@ namespace PuestoDeVentas.Model
         [Column("UserId")]
         public string UserId { get; set; }
         [Column("FechaDeInicio")]
+        [DataType(DataType.Date)]
+
         [Display(Name ="Fecha de inicio")]
 
         public DateTime FechaDeInicio { get; set; }
         [Column("FechaDeCierre")]
+        [DataType(DataType.Date)]
+
         public DateTime? FechaDeCierre { get; set; }
         [Column("Observaciones")]
         public string? Observaciones { get; set; }

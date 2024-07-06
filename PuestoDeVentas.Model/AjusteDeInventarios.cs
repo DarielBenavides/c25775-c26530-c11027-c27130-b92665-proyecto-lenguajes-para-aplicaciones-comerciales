@@ -45,6 +45,7 @@ namespace PuestoDeVentas.Model
         [ForeignKey("UserId")]
         public string UserId { get; set; }
         [Display(Name = "Fecha")]
+        [DataType(DataType.Date)]
         [Column("Fecha")]
         public DateTime FechaDelAjusteDeInventarios { get; set; }
 
