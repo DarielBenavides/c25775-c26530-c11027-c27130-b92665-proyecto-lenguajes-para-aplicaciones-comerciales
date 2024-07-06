@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.WebUtilities;
 using Newtonsoft.Json;
 using System.Net.Http.Headers;
 using Azure;
+using System.Net.Http;
 
 namespace PuestoDeVentas.UI.Controllers
 {
@@ -147,7 +148,7 @@ namespace PuestoDeVentas.UI.Controllers
 
         }
 
-        public ActionResult InicioDeSesionConFacebook(string code)
+        public async Task<IActionResult> InicioDeSesionConFacebook(string code)
         {
 
             var facebook = new FacebookClient();
@@ -161,49 +162,67 @@ namespace PuestoDeVentas.UI.Controllers
 
             });
 
+            var httpClient = new HttpClient();
 
             facebook.AccessToken = result.access_token;
 
-
+          
 
             dynamic me = facebook.Get("/me?fields=name,email");
             string nombre = me.name;
             string email = me.email;
-
-            var usuario = ElAdministrador.ObtenUsuarioPorCorreoElectronico(email,nombre);
-            if (usuario == null)
+            Model.Usuario usuario;
+            try
             {
-                usuario = new Usuario
+                var query = new Dictionary<string, string>()
                 {
-                    NombreDelUsuario = nombre,
-                    CorreoElectronicoDelUsuario = email,
-                    Estado = EstadoDeUsuario.Desautorizado,
-                    ClaveDelUsuario = Guid.NewGuid().ToString()
+                    ["correo"] = email.ToString(),
+                    ["nombre"] = nombre.ToString()
                 };
-                ElAdministrador.AgregarUsuarioExterno(usuario);
-            }
+                var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeUsuarios/ObtenUsuarioPorCorreoElectronico", query);
+                var response = await httpClient.GetAsync(uri);
+                string apiResponse = await response.Content.ReadAsStringAsync();
+                usuario = JsonConvert.DeserializeObject<Model.Usuario>(apiResponse);
+                if (usuario == null)
+                {
+                    usuario = new Usuario
+                    {
+                        NombreDelUsuario = nombre,
+                        CorreoElectronicoDelUsuario = email,
+                        Estado = EstadoDeUsuario.Desautorizado,
+                        ClaveDelUsuario = Guid.NewGuid().ToString()
+                    };
+                    ElAdministrador.AgregarUsuarioExterno(usuario);
+                }
 
-            if (usuario.Estado == EstadoDeUsuario.Autorizado)
-            {
-                var claims = new List<Claim>
+                if (usuario.Estado == EstadoDeUsuario.Autorizado)
+                {
+                    var claims = new List<Claim>
         {
             new Claim(ClaimTypes.Name, nombre),
             new Claim(ClaimTypes.Email, email)
         };
 
-                var identidad = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                var propiedadesDeAutor = new AuthenticationProperties();
+                    var identidad = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                    var propiedadesDeAutor = new AuthenticationProperties();
 
-                HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identidad), propiedadesDeAutor);
+                    HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identidad), propiedadesDeAutor);
 
-                HttpContext.Session.SetString("Username", nombre);
-                return RedirectToAction("Index", "Home");
+                    HttpContext.Session.SetString("Username", nombre);
+                    return RedirectToAction("Index", "Home");
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = "Su usuario aún no ha sido autorizado por el administrador";
+                    return RedirectToAction("Login");
+                }
             }
-            else
+            catch
             {
-                TempData["ErrorMessage"] = "Su usuario aún no ha sido autorizado por el administrador";
-                return RedirectToAction("Login");
+                return View();
             }
+
+         
         }
             public ActionResult Login()
             {

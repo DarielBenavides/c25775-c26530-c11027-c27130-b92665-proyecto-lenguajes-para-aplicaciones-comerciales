@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using PuestoDeVentas.Model;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -55,7 +56,24 @@ namespace PuestoDeVentas.SI.Controllers
             return ElAdministrador.ObtenUsuarioPorCorreoElectronico(correo, nombre);
         }
 
+        [HttpPost("AgregaUsuarioExterno")]
+        public IActionResult AgregaUsuarioExterno([FromBody]Model.Usuario usuario)
+        {
+            if (!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
 
+            try
+            {
+                ElAdministrador.AgregarUsuarioExterno(usuario);
+                return Ok(usuario);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { error = "Ocurrió un error al agregar el usuario externo", detalles = ex.ToString() });
+            }
+        }
 
     }
 }

@@ -51,11 +51,18 @@ namespace PuestoDeVentas.BL
         }
         public void AgregarUsuarioExterno(Usuario usuario)
         {
-            usuario.RolDelUsuaurio = "Usuario Normal";
-            usuario.Estado = EstadoDeUsuario.Desautorizado;
-            ElContextoBD.Usuarios.Add(usuario);
-            ElContextoBD.SaveChanges();
-           // NotifiqueLaCreacionDelNuevoUsuario(usuario);
+            try
+            {
+                usuario.RolDelUsuaurio = "Usuario Normal";
+                usuario.Estado = EstadoDeUsuario.Desautorizado;
+                ElContextoBD.Usuarios.Add(usuario);
+                ElContextoBD.SaveChanges();
+            }
+            catch (Exception ex)
+            {
+                // Registrar el error
+                throw new Exception("Error al agregar usuario externo: " + ex.Message, ex);
+            }
         }
 
         public void CambieLaClaveDelUsuario(Usuario usuario, string laClaveDelUsuario)
