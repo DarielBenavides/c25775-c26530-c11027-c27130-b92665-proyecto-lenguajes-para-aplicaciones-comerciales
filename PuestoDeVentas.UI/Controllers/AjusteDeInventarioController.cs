@@ -32,7 +32,7 @@ namespace PuestoDeVentas.UI.Controllers
             var httpClient = new HttpClient();
             try
             {
-                var respuesta = await httpClient.GetAsync("https://localhost:7019/api/ServicioDeInventarios/ObtengaElInventario");
+                var respuesta = await httpClient.GetAsync("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeInventarios/ObtengaElInventario");
                 string apiResponse = await respuesta.Content.ReadAsStringAsync();
                 lista = JsonConvert.DeserializeObject<List<Model.Inventario>>(apiResponse);
                 if (filtroRealizado)
@@ -70,7 +70,7 @@ namespace PuestoDeVentas.UI.Controllers
                 ["id"] = id.ToString(),
             };
 
-            var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeAjusteDeInventarios/ObtenerAjustePorId", query);
+            var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeAjusteDeInventarios/ObtenerAjustePorId", query);
 
             var response = await cliente.GetAsync(uri);
             string apiResponse = await response.Content.ReadAsStringAsync();
@@ -95,7 +95,7 @@ namespace PuestoDeVentas.UI.Controllers
                 ["id"] = id.ToString()
             };
 
-            var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeInventarios/ObtenerItemPorId", query);
+            var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeInventarios/ObtenerItemPorId", query);
 
             var respuesta = await clientehttp.GetAsync(uri);
             string respuestaDelApi = await respuesta.Content.ReadAsStringAsync();
@@ -131,7 +131,7 @@ namespace PuestoDeVentas.UI.Controllers
 
                     byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json"); 
 
-                    await cliente.PostAsync("https://localhost:7019/api/ServicioDeAjusteDeInventarios/AgregueUnAjuste", byteContent);
+                    await cliente.PostAsync("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeAjusteDeInventarios/AgregueUnAjuste", byteContent);
 
 
                 }
@@ -170,7 +170,7 @@ namespace PuestoDeVentas.UI.Controllers
                 ["id"] = id.ToString(),
             };
 
-            var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeAjusteDeInventarios/HistorialDeAjustes", query);
+            var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeAjusteDeInventarios/HistorialDeAjustes", query);
 
             var response = await cliente.GetAsync(uri);
             string apiResponse = await response.Content.ReadAsStringAsync();

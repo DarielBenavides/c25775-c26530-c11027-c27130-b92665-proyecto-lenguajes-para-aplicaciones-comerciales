@@ -31,7 +31,7 @@ namespace PuestoDeVentas.UI.Controllers
             var httpClient = new HttpClient();
             try
             {
-                var respuesta = await httpClient.GetAsync("https://localhost:7019/api/ServicioDeInventarios/ObtengaElInventario");
+                var respuesta = await httpClient.GetAsync("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeInventarios/ObtengaElInventario");
                 string apiResponse = await respuesta.Content.ReadAsStringAsync();
                 lista = JsonConvert.DeserializeObject<List<Model.Inventario>>(apiResponse);
                 if (filtroRealizado)
@@ -71,7 +71,7 @@ namespace PuestoDeVentas.UI.Controllers
                 ["id"] = id.ToString()
             };
 
-            var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeInventarios/ObtenerItemPorId", query);
+            var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeInventarios/ObtenerItemPorId", query);
 
             var respuesta = await cliente.GetAsync(uri);
             string respuestaDelApi = await respuesta.Content.ReadAsStringAsync();
@@ -85,7 +85,7 @@ namespace PuestoDeVentas.UI.Controllers
             };
 
 
-            var uriParaViewModel = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeInventarios/ObtengaElHistorialDeUnItem", queryparaWiewModel);
+            var uriParaViewModel = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeInventarios/ObtengaElHistorialDeUnItem", queryparaWiewModel);
             var respuestaDeWiewModel = await cliente.GetAsync(uriParaViewModel);
             string respuestaDelApiParaWiewModel = await respuestaDeWiewModel.Content.ReadAsStringAsync();
 
@@ -127,7 +127,7 @@ namespace PuestoDeVentas.UI.Controllers
                 var byteContent = new ByteArrayContent(buffer);
 
                 byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-                await cliente.PostAsync("https://localhost:7019/api/ServicioDeInventarios/AgregueElItem", byteContent);
+                await cliente.PostAsync("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeInventarios/AgregueElItem", byteContent);
 
                 return RedirectToAction(nameof(Index));
             }
@@ -151,7 +151,7 @@ namespace PuestoDeVentas.UI.Controllers
                 ["id"] = id.ToString()
             };
 
-            var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeInventarios/ObtenerItemPorId", query);
+            var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeInventarios/ObtenerItemPorId", query);
 
             var respuesta = await cliente.GetAsync(uri);
             string respuestaDelApi = await respuesta.Content.ReadAsStringAsync();
@@ -180,7 +180,7 @@ namespace PuestoDeVentas.UI.Controllers
 
                 byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
 
-                var respuesta = await cliente.PutAsync("https://localhost:7019/api/ServicioDeInventarios/EditeElItem", byteContent);
+                var respuesta = await cliente.PutAsync("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeInventarios/EditeElItem", byteContent);
 
                 return RedirectToAction(nameof(Index));
 

@@ -26,7 +26,7 @@ namespace PuestoDeVentas.UI.Controllers
             var httpClient = new HttpClient();
 
             string nombreDeUsuario = HttpContext.Session.GetString("Username");
-            var uriCajaAbierta = $"https://localhost:7019/api/ServicioDeCajas/ElUsuarioTieneUnaCajaAbierta?usuarioId={nombreDeUsuario}";
+            var uriCajaAbierta = $"https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeCajas/ElUsuarioTieneUnaCajaAbierta?usuarioId={nombreDeUsuario}";
             var responseCajaAbierta = await httpClient.GetAsync(uriCajaAbierta);
             responseCajaAbierta.EnsureSuccessStatusCode();
             ViewBag.UsuarioTieneCajaAbierta = JsonConvert.DeserializeObject<bool>(await responseCajaAbierta.Content.ReadAsStringAsync());
@@ -38,7 +38,7 @@ namespace PuestoDeVentas.UI.Controllers
                 {
                     ["nombre"] = nombreDeUsuario
                 };
-                var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeCajas/ObtengaLaListaDeCajasAbiertas", query);
+                var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeCajas/ObtengaLaListaDeCajasAbiertas", query);
                 var response = await httpClient.GetAsync(uri);
                 string apiResponse = await response.Content.ReadAsStringAsync();
                 lista = JsonConvert.DeserializeObject<List<Model.AperturasCaja>>(apiResponse);
@@ -79,7 +79,7 @@ namespace PuestoDeVentas.UI.Controllers
                 var byteContent = new ByteArrayContent(buffer);
                 byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
 
-                var response = await httpClient.PostAsync("https://localhost:7019/api/ServicioDeCajas/AbreLaCaja", byteContent);
+                var response = await httpClient.PostAsync("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeCajas/AbreLaCaja", byteContent);
 
                 if (response.IsSuccessStatusCode)
                 {
@@ -133,7 +133,7 @@ namespace PuestoDeVentas.UI.Controllers
             try
             {
                 string nombreDeUsuario = HttpContext.Session.GetString("Username");
-                caja.UserId = nombreDeUsuario; // Asegúrate de establecer el UserId aquí
+                caja.UserId = nombreDeUsuario; 
 
                 var httpClient = new HttpClient();
                 string json = JsonConvert.SerializeObject(caja);
@@ -141,7 +141,7 @@ namespace PuestoDeVentas.UI.Controllers
                 var byteContent = new ByteArrayContent(buffer);
                 byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
 
-                var response = await httpClient.PutAsync("https://localhost:7019/api/ServicioDeCajas/CerrarCaja", byteContent);
+                var response = await httpClient.PutAsync("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeCajas/CerrarCaja", byteContent);
 
                 if (response.IsSuccessStatusCode)
                 {

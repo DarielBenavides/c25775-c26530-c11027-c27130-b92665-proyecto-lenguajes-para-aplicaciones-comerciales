@@ -31,7 +31,7 @@ namespace PuestoDeVentas.UI.Controllers
             {
                 List<Model.Usuario> lista;
                 var httpClient = new HttpClient();
-                var respuesta = await httpClient.GetAsync("https://localhost:7019/api/ServicioDeUsuarios/ObtengaLaListaDeUsuariosDesautorizados");
+                var respuesta = await httpClient.GetAsync("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeUsuarios/ObtengaLaListaDeUsuariosDesautorizados");
                 string apiResponse = await respuesta.Content.ReadAsStringAsync();
                 lista = JsonConvert.DeserializeObject<List<Model.Usuario>>(apiResponse);
                 return View(lista);
@@ -196,7 +196,7 @@ namespace PuestoDeVentas.UI.Controllers
                     ["nombre"] = nombreDeUsuario.ToString(),
                     ["clave"] = clave.ToString()
                 };  
-                var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeUsuarios/ObtenElUsuario", query);
+                var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeUsuarios/ObtenElUsuario", query);
                 var response = await httpClient.GetAsync(uri);
                 string apiResponse = await response.Content.ReadAsStringAsync();
                 usuario = JsonConvert.DeserializeObject<Model.Usuario>(apiResponse);
@@ -327,7 +327,7 @@ namespace PuestoDeVentas.UI.Controllers
                 var buffer = System.Text.Encoding.UTF8.GetBytes(json);
                 var byteContent = new ByteArrayContent(buffer);
                 byteContent.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-                var response = await httpClient.PostAsync("https://localhost:7019/api/ServicioDeUsuarios/AgregaElUsuario", byteContent);
+                var response = await httpClient.PostAsync("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeUsuarios/AgregaElUsuario", byteContent);
 
                 if (response.IsSuccessStatusCode)
                 {
