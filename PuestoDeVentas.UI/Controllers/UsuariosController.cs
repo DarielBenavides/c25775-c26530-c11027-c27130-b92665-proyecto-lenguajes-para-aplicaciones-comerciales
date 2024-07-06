@@ -100,7 +100,7 @@ namespace PuestoDeVentas.UI.Controllers
                     ["correo"] = email.ToString(),
                     ["nombre"] = nombreDeUsuario.ToString()
                 };
-                var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeUsuarios/ObtenUsuarioPorCorreoElectronico", query);
+                var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeUsuarios/ObtenUsuarioPorCorreoElectronico", query);
                 var response = await httpClient.GetAsync(uri);
                 string apiResponse = await response.Content.ReadAsStringAsync();
                 usuario = JsonConvert.DeserializeObject<Model.Usuario>(apiResponse);
