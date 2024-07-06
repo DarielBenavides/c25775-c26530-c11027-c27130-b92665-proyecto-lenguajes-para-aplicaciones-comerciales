@@ -35,6 +35,7 @@ namespace PuestoDeVentas.Model
         [Display(Name = "Correo Electrónico")]
         public string CorreoElectronicoDelUsuario { get; set; }
 
+        [Display(Name = "Rol del Usuario")]
         [Column("Rol")]
         public string RolDelUsuaurio { get; set; } = "Usuario Normal";
 

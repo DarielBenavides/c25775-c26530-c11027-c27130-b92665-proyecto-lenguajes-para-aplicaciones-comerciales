@@ -45,10 +45,28 @@ namespace PuestoDeVentas.UI.Controllers
             }
 
         }
-        public ActionResult Autorizar(int id)
+        public async Task<IActionResult> Autorizar(int id)
         {
-            ElAdministrador.Autorizar(id);
-            return RedirectToAction("ListaDeDesautorizados");
+            var httpClient = new HttpClient();
+
+            try
+            {
+                var query = new Dictionary<string, string>()
+                {
+
+                    ["id"] = id.ToString()
+                };
+                var uri = QueryHelpers.AddQueryString("https://puestodeventassi20240705212012.azurewebsites.net/api/ServicioDeUsuarios/Autorizar", query);
+
+                var response = await httpClient.PutAsync(uri, null);
+                return RedirectToAction("ListaDeDesautorizados");
+
+            }
+            catch
+            {
+                return View();
+            }
+
         }
 
         [HttpGet]
@@ -59,11 +77,13 @@ namespace PuestoDeVentas.UI.Controllers
                 RedirectUri = Url.Action("ExternalLoginCallback", "Usuarios", new { ReturnUrl = devolverURL })
             };
             return Challenge(propiedades, GoogleDefaults.AuthenticationScheme);
-        }
+        } 
 
         [HttpGet]
         public async Task<IActionResult> ExternalLoginCallback(string devolverURL = "/Home/Index")
         {
+            var httpClient = new HttpClient();
+            Model.Usuario usuario;
             var resultadoDeAutenticacion = await HttpContext.AuthenticateAsync(CookieAuthenticationDefaults.AuthenticationScheme);
             if (!resultadoDeAutenticacion.Succeeded)
             {
@@ -73,43 +93,60 @@ namespace PuestoDeVentas.UI.Controllers
             var identidad = resultadoDeAutenticacion.Principal.Identity as ClaimsIdentity;
             var nombreDeUsuario = identidad.FindFirst(ClaimTypes.Name)?.Value;
             var email = identidad.FindFirst(ClaimTypes.Email)?.Value;
-
-            var usuario = ElAdministrador.ObtenUsuarioPorCorreoElectronico(email,nombreDeUsuario);
-            if (usuario == null)
+            try
             {
-                
-                usuario = new Usuario
+                var query = new Dictionary<string, string>()
                 {
-                    NombreDelUsuario = nombreDeUsuario,
-                    CorreoElectronicoDelUsuario = email,
-                    Estado = EstadoDeUsuario.Desautorizado,
-                    ClaveDelUsuario = Guid.NewGuid().ToString(), 
+                    ["correo"] = email.ToString(),
+                    ["nombre"] = nombreDeUsuario.ToString()
                 };
-                ElAdministrador.AgregarUsuarioExterno(usuario);
-            }
+                var uri = QueryHelpers.AddQueryString("https://localhost:7019/api/ServicioDeUsuarios/ObtenUsuarioPorCorreoElectronico", query);
+                var response = await httpClient.GetAsync(uri);
+                string apiResponse = await response.Content.ReadAsStringAsync();
+                usuario = JsonConvert.DeserializeObject<Model.Usuario>(apiResponse);
 
-            if (usuario.Estado == EstadoDeUsuario.Autorizado)
-            {
-                var claims = new List<Claim>
+                if (usuario == null)
+                {
+
+                    usuario = new Usuario
+                    {
+                        NombreDelUsuario = nombreDeUsuario,
+                        CorreoElectronicoDelUsuario = email,
+                        Estado = EstadoDeUsuario.Desautorizado,
+                        ClaveDelUsuario = Guid.NewGuid().ToString(),
+                    };
+                    ElAdministrador.AgregarUsuarioExterno(usuario);
+                }
+
+                if (usuario.Estado == EstadoDeUsuario.Autorizado)
+                {
+                    var claims = new List<Claim>
         {
             new Claim(ClaimTypes.Name, nombreDeUsuario),
             new Claim(ClaimTypes.Email, email)
         };
 
-                var identidadUsuario = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                var propiedadesDeAutor = new AuthenticationProperties();
+                    var identidadUsuario = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                    var propiedadesDeAutor = new AuthenticationProperties();
 
-                await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identidadUsuario), propiedadesDeAutor);
+                    await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identidadUsuario), propiedadesDeAutor);
 
-                HttpContext.Session.SetString("Username", nombreDeUsuario);
-                return LocalRedirect(devolverURL);
+                    HttpContext.Session.SetString("Username", nombreDeUsuario);
+                    return LocalRedirect(devolverURL);
+                }
+                else
+                {
+                    TempData["ErrorMessage"] = "Su usuario aún no ha sido autorizado por el administrador";
+                    return RedirectToAction("Login");
+                }
             }
-            else
+            catch
             {
-                TempData["ErrorMessage"] = "Su usuario aún no ha sido autorizado por el administrador";
-                return RedirectToAction("Login");
+                return View();
             }
+
         }
+
         public ActionResult InicioDeSesionConFacebook(string code)
         {
 

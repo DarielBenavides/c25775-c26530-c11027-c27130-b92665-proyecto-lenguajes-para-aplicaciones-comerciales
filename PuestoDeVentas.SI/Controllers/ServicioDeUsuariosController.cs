@@ -42,7 +42,18 @@ namespace PuestoDeVentas.SI.Controllers
             return Ok(usuario);
         }
 
+        [HttpPut("Autorizar")]
+        public IActionResult Autorizar(int id)
+        {
+            ElAdministrador.Autorizar(id);
+            return Ok();
+        }
 
+        [HttpGet("ObtenUsuarioPorCorreoElectronico")]
+        public Model.Usuario ObtenUsuarioPorCorreoElectronico(string correo, string nombre)
+        {
+            return ElAdministrador.ObtenUsuarioPorCorreoElectronico(correo, nombre);
+        }
 
 
 
