@@ -17,26 +17,26 @@ namespace PuestoDeVentas.SI.Controllers
         {
 
             DBContexto = elContexto;
-            ElAdministrador= administrador;
+            ElAdministrador = administrador;
 
             ServiciosDelComercio = new PuestoDeVentas.BL.AdministradorDeUsuarios(elContexto);
 
         }
 
 
-            [HttpGet("ObtenElUsuario")]
-            public Model.Usuario ObtenElUsuario(string nombre, string clave)
-            {
-            return ElAdministrador.ObtenElUsuario (nombre, clave);
-            
-            }
+        [HttpGet("ObtenElUsuario")]
+        public Model.Usuario ObtenElUsuario(string nombre, string clave)
+        {
+            return ElAdministrador.ObtenElUsuario(nombre, clave);
+
+        }
         [HttpGet("ObtengaLaListaDeUsuariosDesautorizados")]
         public List<Model.Usuario> ObtengaLaListaDeUsuariosDesautorizados()
         {
             return ElAdministrador.ObtengaLaListaDeUsuariosDesautorizados();
         }
         [HttpPost("AgregaElUsuario")]
-        public IActionResult AgregaElUsuario([FromBody]Model.Usuario usuario)
+        public IActionResult AgregaElUsuario([FromBody] Model.Usuario usuario)
         {
             ElAdministrador.AgregaElUsuario(usuario);
             return Ok(usuario);

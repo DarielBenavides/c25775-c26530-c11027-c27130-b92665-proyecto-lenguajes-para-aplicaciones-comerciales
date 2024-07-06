@@ -119,7 +119,7 @@ namespace PuestoDeVentas.UI.Controllers
 
                 client_id = "1795556190924809",
                 client_secret = "63ed063d771da4da68d1ebcc15dd93b5",
-                redirect_uri = "https://puestodeventasui20240704211651.azurewebsites.net//Usuarios/InicioDeSesionConFacebook",
+                redirect_uri = "https://puestodeventasui20240705210925.azurewebsites.net/Usuarios/InicioDeSesionConFacebook",
                 code = code
 
             });
@@ -176,7 +176,7 @@ namespace PuestoDeVentas.UI.Controllers
                 {
 
                     client_id = "1795556190924809",
-                    redirect_uri = "https://localhost:7019/Usuarios/InicioDeSesionConFacebook",
+                    redirect_uri = "https://puestodeventasui20240705210925.azurewebsites.net/InicioDeSesionConFacebook",
                     scope = "public_profile, email"
                 });
 
